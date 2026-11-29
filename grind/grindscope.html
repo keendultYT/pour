@@ -2381,6 +2381,7 @@ $('#recList').addEventListener('click', async e => {
   });
   if (!v) return;
   Object.assign(r, { grinder: v[0].trim(), burr: v[1].trim(), setting: v[2].trim(), beans: v[3].trim(), note: v[4].trim() });
+  if (gcShared()[r.id]) setTimeout(() => toast('커뮤니티에 올린 기록이에요 · 그라인더 탭 \'내 기록 올리기\'에서 다시 올리면 고친 값으로 바뀌어요'), 600);
   if (!memoryOnly) { try { await DB.put(r); } catch (err) { } }
   refreshRecords();
 });
@@ -3766,10 +3767,20 @@ function gcDraw(cv, g) {
 async function gcPick() {
   const hid = hiddenOrig(), sh = gcShared();
   const recs = S.records.filter(r => !hid.has(r.id) && r.grinder && r.setting && gdD50(r)).slice(0, 80);
+  /* 2.57: 올린 뒤 이름·분쇄도를 고쳤거나 커뮤니티에서 내려간 기록은 다시 올릴 수 있게 */
+  const alive = GRD.comm ? new Map(GRD.comm.map(e => [e.id, e])) : null;
+  const sigOf = r => [gKey(r.grinder), gKey(r.burr), String(r.setting).trim(), Math.round((gdD50(r) || {}).d50 || 0)].join('|');
+  const stOf = r => {
+    const x = sh[r.id]; if (!x) return '';
+    const e = alive && alive.get(x.id);
+    if (alive && !e) return '';                                   // 커뮤니티에서 내려감 → 안 올린 것과 같음
+    const was = x.sig || (e ? [gKey(e.grinder), gKey(e.burr), String(e.setting).trim(), Math.round(e.d50)].join('|') : null);
+    return was && was !== sigOf(r) ? 'changed' : 'up';
+  };
   if (!recs.length) { toast('그라인더·분쇄도를 적어 저장한 기록이 있어야 올릴 수 있어요'); return; }
   const m = $('#modal'), box = $('#modalBox');
   box.innerHTML = `<h2>내 기록 올리기</h2><p class="hint" style="margin:0">올라가는 것: 그라인더 · 버 · 분쇄도 · 크기 숫자(D10·D50·D90·미분) · 잰 방법. 사진과 원두·메모는 안 올라가요. 같은 그라인더·분쇄도를 다시 올리면 새 기록으로 바뀌어요.</p>
-    <div class="gcpick">${recs.map(r => `<label><input type="checkbox" value="${esc(r.id)}" ${sh[r.id] ? 'disabled' : ''}><span>${esc(metaLabel(r))}${r.burr ? ` · ${esc(r.burr)}` : ''}</span><small>${Math.round(gdD50(r).d50)}µm · ${fmtDate(r.ts).slice(5, 10)}${r.merged ? ` · ${r.merged}장` : ''}</small>${sh[r.id] ? '<em>올림</em>' : ''}</label>`).join('')}</div>
+    <div class="gcpick">${recs.map(r => { const t = stOf(r); return `<label><input type="checkbox" value="${esc(r.id)}" ${t === 'up' ? 'disabled' : t === 'changed' ? 'checked' : ''}><span>${esc(metaLabel(r))}${r.burr ? ` · ${esc(r.burr)}` : ''}</span><small>${Math.round(gdD50(r).d50)}µm · ${fmtDate(r.ts).slice(5, 10)}${r.merged ? ` · ${r.merged}장` : ''}</small>${t === 'up' ? '<em>올림</em>' : t === 'changed' ? '<em style="color:var(--warn)">고침 · 다시 올리기</em>' : ''}</label>`; }).join('')}</div>
     <div class="btns"><button class="btn primary" id="mOk">올리기</button><button class="btn" id="mCancel">닫기</button></div>`;
   m.classList.remove('hidden');
   const close = () => m.classList.add('hidden');
@@ -3787,7 +3798,11 @@ async function gcPick() {
         const res = await fetch(GC_API + '/grind-share', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nick: me.nick, tag: me.tag,
           rec: { grinder: r.grinder, burr: r.burr || '', setting: r.setting, d10: +st.d10.toFixed(1), d50: +st.d50.toFixed(1), d90: +st.d90.toFixed(1), fines: +st.fines.toFixed(1), n: r.d.length, method: r.method || 'coaster', merged: r.merged || 0, src: 'grindscope' } }) });
         const o = await res.json(); if (!res.ok) throw new Error(o.message || res.status);
-        const all = gcShared(); all[id] = { id: o.id, key: o.key, at: Date.now() }; gcSetShared(all); ok++;
+        const all = gcShared(), old = all[id];
+        all[id] = { id: o.id, key: o.key, at: Date.now(), sig: sigOf(r) }; gcSetShared(all); ok++;
+        if (old && old.id !== o.id) {                                  // 고치기 전에 올린 것은 내림 (이름이 바뀌면 서버가 새 기록으로 받아서)
+          try { await fetch(GC_API + '/grind-delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: old.id, key: old.key }) }); } catch (e) { }
+        }
       } catch (e) { err = String(e.message || e); break; }
     }
     spin(false);
