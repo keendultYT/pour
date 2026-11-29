@@ -195,6 +195,7 @@ table.cmp small.burr{color:var(--mute)}
 .gcpick label span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcpick label small{color:var(--mute);white-space:nowrap}
 .gcpick label em{font-style:normal;font-size:11px;color:var(--good);white-space:nowrap}
+.cmpfloat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
 .caldone{margin:2px 0 12px;padding:18px 16px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--good) 55%,transparent);background:color-mix(in srgb,var(--good) 8%,var(--panel));text-align:center}
 .caldone.empty{border-color:color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
 .caldone .ck{font-size:13px;font-weight:800;color:var(--good)}.caldone.empty .ck{color:var(--warn)}
@@ -356,6 +357,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
 </head>
 <body>
 <header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em>📖</em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="전문가 모드 · 레시피북과 같이 바뀌어요"><em>⚡</em>전문가</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<button type="button" class="cmpfloat" id="cmpFloat" hidden>비교 →</button>
 <div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em>🔬</em>분석</button><button data-tab="records" aria-selected="false"><em>🗂️</em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><b>📷</b></button><button data-tab="compare" aria-selected="false"><em>📊</em>비교</button><button data-tab="grinders" aria-selected="false"><em>⚙️</em>그라인더</button></nav></div>
 <div class="status" id="status">⏳ 앱 준비 중…</div>
 <main>
@@ -1826,13 +1828,18 @@ function drawChart(cv, cfg, opt = {}) {
     const st = Core.stats(o.s.d, 250, mode);
     const marks = [['D10', st.d10], ['D50', st.d50], ['D90', st.d90]];
     g.setLineDash([4, 4]); g.lineWidth = 1.2; g.textBaseline = 'bottom';
+    const placed = [];   // 2.56: 글자가 옆 글자와 겹치면 한 줄씩 아래로 (세 줄까지)
     marks.forEach(([nm, v], i) => {
       if (!(v >= edges[0] && v <= edges[nb])) return;
-      const x = X(v), ty = m.t + (FS + 3) * (1 + (i % 2));   // 라벨 위아래로 엇갈리게
+      const tw = g.measureText(`${nm} ${Math.round(v)}`).width + 8, xl = Math.max(m.l + tw / 2, Math.min(m.l + pw - tw / 2, X(v)));
+      let row = 0; while (row < 2 && placed.some(q => q.row === row && Math.abs(q.x - xl) < (q.w + tw) / 2)) row++;
+      placed.push({ x: xl, w: tw, row });
+      const x = X(v), ty = m.t + (FS + 3) * (1 + row);
       g.strokeStyle = theme.ink; g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke();
       const txt = `${nm} ${Math.round(v)}`;
-      g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = theme.bg; g.setLineDash([]); g.strokeText(txt, x, ty);
-      g.fillStyle = theme.ink; g.fillText(txt, x, ty);
+      const lx = placed[placed.length - 1].x;
+      g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = theme.bg; g.setLineDash([]); g.strokeText(txt, lx, ty);
+      g.fillStyle = theme.ink; g.fillText(txt, lx, ty);
       g.setLineDash([4, 4]); g.lineWidth = 1.2;
     });
     g.setLineDash([]);
@@ -2258,11 +2265,11 @@ function refreshRecords() {
   S.records.sort((a, b) => b.ts - a.ts);
   const hid = new Set(S.records.flatMap(m => m.mergedFrom || [])), nVis = S.records.filter(r => !hid.has(r.id)).length;
   $('#recCount').textContent = nVis ? String(nVis) : '';
-  const grinders = Array.from(new Set(S.records.map(r => r.grinder).filter(Boolean)));
+  const vis = S.records.filter(r => !hid.has(r.id)), grinders = Array.from(new Set(vis.map(r => r.grinder).filter(Boolean)));
   const f = $('#fGrinder'), cur = f.value;
-  f.innerHTML = '<option value="">모든 그라인더</option>' + grinders.map(g => `<option>${esc(g)}</option>`).join('');
+  f.innerHTML = '<option value="">모든 그라인더</option>' + grinders.map(g => `<option value="${esc(g)}">${esc(g)} (${vis.filter(r => r.grinder === g).length})</option>`).join('');
   f.value = grinders.includes(cur) ? cur : '';
-  const beans = Array.from(new Set(S.records.map(r => r.beans).filter(Boolean))), fb = $('#fBean'), cb = fb.value;
+  const beans = Array.from(new Set(vis.filter(r => !f.value || r.grinder === f.value).map(r => r.beans).filter(Boolean))), fb = $('#fBean'), cb = fb.value;
   fb.innerHTML = '<option value="">모든 원두</option>' + beans.map(b => `<option>${esc(b)}</option>`).join('');
   fb.value = beans.includes(cb) ? cb : '';
   renderRecords(); renderGuide();
@@ -2308,9 +2315,14 @@ function renderRecords() {
     </div>`;
   }).join('');
 }
+/* 기록을 골라 놓고 아래로 내리면 '비교 N →'가 화면 아래에 떠서 따라옴 (2.56) */
+let cmpToolVis = true;
+try { new IntersectionObserver(es => { cmpToolVis = es[0].isIntersecting; updCmpFloat(); }).observe($('#btnToCompare')); } catch (e) { }
+function updCmpFloat() { const b = $('#cmpFloat'), n = S.sel.size; b.hidden = !(n && !cmpToolVis && !$('#tab-records').classList.contains('hidden')); b.textContent = `비교 ${n} →`; }
+$('#cmpFloat').onclick = () => $('#btnToCompare').click();
 function updSelBtns() {
   const n = S.sel.size;
-  $('#btnToCompare').textContent = n ? `비교 ${n} →` : '비교 →';
+  $('#btnToCompare').textContent = n ? `비교 ${n} →` : '비교 →'; updCmpFloat();
   $('#btnMerge').disabled = n < 2 || n > 3;
   $('#btnFixPx').disabled = !n;
 }
@@ -2372,7 +2384,7 @@ $('#recList').addEventListener('click', async e => {
   if (!memoryOnly) { try { await DB.put(r); } catch (err) { } }
   refreshRecords();
 });
-$('#fGrinder').onchange = renderRecords;
+$('#fGrinder').onchange = refreshRecords;
 for (const id of ['#fMethod', '#fBean', '#fSort', '#fMerged']) $(id).onchange = renderRecords;
 $('#recList').addEventListener('click', e => {           // 줄을 누르면 자세히
   if (e.target.closest('input,button,label,[data-kids]')) return;
@@ -3442,6 +3454,7 @@ function switchTab(name) {
   for (const b of $$('nav.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === name);
   for (const n of ['analyze', 'records', 'compare', 'grinders']) $('#tab-' + n).classList.toggle('hidden', n !== name);
   if (name === 'grinders') renderGrinders();
+  if (typeof updCmpFloat === 'function') setTimeout(updCmpFloat, 0);
   if (name === 'records') renderRecords();
   if (name === 'compare') { renderCompare(); if (isPro()) renderMap(); }
   if (name === 'analyze') { resizeView(); if (S.full) { draw(); } drawSingle(); }
@@ -3766,9 +3779,10 @@ async function gcPick() {
     if (!ids.length) { toast('올릴 기록을 골라 주세요'); return; }
     close();
     const me = await gcEnsureIdent(); if (!me) return;
-    let ok = 0, err = '';
+    let ok = 0, err = '', k = 0;
     for (const id of ids) {
-      const r = S.records.find(x => x.id === id), st = gdD50(r); if (!r || !st) continue;
+      const r = S.records.find(x => x.id === id), st = gdD50(r); k++; if (!r || !st) continue;
+      spin(true, `커뮤니티에 올리는 중… ${k}/${ids.length}`);
       try {
         const res = await fetch(GC_API + '/grind-share', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nick: me.nick, tag: me.tag,
           rec: { grinder: r.grinder, burr: r.burr || '', setting: r.setting, d10: +st.d10.toFixed(1), d50: +st.d50.toFixed(1), d90: +st.d90.toFixed(1), fines: +st.fines.toFixed(1), n: r.d.length, method: r.method || 'coaster', merged: r.merged || 0, src: 'grindscope' } }) });
@@ -3776,7 +3790,8 @@ async function gcPick() {
         const all = gcShared(); all[id] = { id: o.id, key: o.key, at: Date.now() }; gcSetShared(all); ok++;
       } catch (e) { err = String(e.message || e); break; }
     }
-    toast(ok ? `${ok}개를 올렸어요` + (err ? ` · 나머지는 실패: ${err}` : '') : `올리지 못했어요: ${err || '알 수 없는 오류'}`);
+    spin(false);
+    toast(ok ? `✓ ${ok}개를 올렸어요` + (err ? ` · 나머지는 실패: ${err}` : '') : `올리지 못했어요: ${err || '알 수 없는 오류'}`);
     GRD.commAt = 0; gcLoad();
   };
 }
