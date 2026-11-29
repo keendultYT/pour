@@ -1667,8 +1667,8 @@ function includedDiameters() {
 /* ---------- 결과 표시 ---------- */
 function statCard(val, label, cls = '') { return `<div class="stat ${cls}"><b>${val}</b><small>${label}</small></div>`; }
 // 결과 수치 카드 목록 (화면과 결과 카드 PNG가 같이 씀)
-function resultItems(st) {
-  const BL = { vol: '부피', area: '면적', num: '개수' }[S.mode];
+function resultItems(st, mode, saved) {
+  const BL = { vol: '부피', area: '면적', num: '개수' }[mode || S.mode];
   return [
     { v: fmt(st.d50) + ' µm', l: `D50 · ${BL} 중앙값`, big: true },
     { v: fmt(st.d10) + ' / ' + fmt(st.d90), l: `D10 / D90 (µm · ${BL})` },
@@ -1677,7 +1677,7 @@ function resultItems(st) {
     S.mode === 'vol' ? { v: fmt(st.d50n) + ' µm', l: 'D50 · 개수 기준' } : { v: fmt(st.d50v) + ' µm', l: 'D50 · 부피 기준' },
     { v: fmt(st.d32) + ' µm', l: 'Sauter 평균 D[3,2]' },
     { v: fmt(st.fines, 1) + '%', l: `미분 <${finesUm()}µm (${BL})` },
-    { v: st.n + ' / ' + S.res.particles.length, l: '입자 수 (포함 / 검출)' },
+    saved || !S.res ? { v: String(st.n), l: '입자 수' } : { v: st.n + ' / ' + S.res.particles.length, l: '입자 수 (포함 / 검출)' },
   ];
 }
 
@@ -2816,26 +2816,27 @@ if (GD.ok()) GD.load().catch(() => { });    // 미리 불러둬야 버튼을 눌
 /* ---------- 분석 탭 버튼들 ---------- */
 $('#btnSave').onclick = saveRecord;
 // 결과 화면처럼 수치 카드 + 분포 그래프를 한 장으로 (세로형 1080px)
-function exportResultCard(how) {
-  const st = S.lastStats;
+function exportResultCard(how, src) {           // src {d, rec, mode}: 저장된 기록 하나를 카드 모양으로 (비교 탭에서 하나만 볼 때, 2.58)
+  const mode = src ? src.mode : S.mode, R = src && src.rec;
+  const st = src ? Core.stats(src.d, finesUm(), mode) : S.lastStats;
   const FONT = '-apple-system,"Pretendard","Noto Sans KR",system-ui,sans-serif';
   const C = { bg: '#ffffff', card: '#f4f5f7', ink: '#101418', mute: '#5d6875', accent: '#0f766e', line: '#dde1e7' };
   const W = 1080, P = 48, GAP = 20, CH = 150, CW = (W - 2 * P - GAP) / 2;
   const chartH = 640;
-  const items = resultItems(st), rows = Math.ceil(items.length / 2);
-  const val = id => $(id).value.trim();
-  const title = [val('#mGrinder'), val('#mSetting')].filter(Boolean).join(' ') || '입자 분포';
-  const BL = { vol: '부피', area: '면적', num: '개수' }[S.mode];
-  const pr = params();
+  const items = resultItems(st, mode, !!R), rows = Math.ceil(items.length / 2);
+  const val = (id, k) => R ? String(R[k] == null ? '' : R[k]).trim() : $(id).value.trim();
+  const title = [val('#mGrinder', 'grinder'), val('#mSetting', 'setting')].filter(Boolean).join(' ') || '입자 분포';
+  const BL = { vol: '부피', area: '면적', num: '개수' }[mode];
+  const pr = R ? { T: R.T || 0.65, split: R.split || 0.5 } : params();
   // 항목별 정보 표 (빈 칸은 뺌) — 그라인더·분쇄도는 크게
   const info = [
-    ['그라인더', val('#mGrinder'), true], ['분쇄도', val('#mSetting'), true], ['버', val('#mBurr')],
-    ['원두', val('#mBeans')], ['메모', val('#mNote')],
-    ['측정', `${fmtDate(Date.now())} · ${BL} 기준 · 감도 ${Math.round(pr.T * 100)} / 분리 ${Math.round(pr.split * 100)}`],
+    ['그라인더', val('#mGrinder', 'grinder'), true], ['분쇄도', val('#mSetting', 'setting'), true], ['버', val('#mBurr', 'burr')],
+    ['원두', val('#mBeans', 'beans')], ['메모', val('#mNote', 'note')],
+    ['측정', `${fmtDate(R ? R.ts : Date.now())} · ${BL} 기준${R && R.merged ? ` · ${R.merged}장 합침` : ` · 감도 ${Math.round(pr.T * 100)} / 분리 ${Math.round(pr.split * 100)}`}`],
   ].filter(r => r[1]);
   const rowH = r => r[2] ? 66 : 46;
   const infoH = info.reduce((a, r) => a + rowH(r), 0);
-  const foot = (S.lastNotes || []).join(' · ');
+  const foot = R ? [R.umPerPx ? `1픽셀 ≈ ${R.umPerPx}µm` : '', `입자 ${st.n}개`, R.method === 'sheet' ? '인쇄 시트' : '코스터'].filter(Boolean).join(' · ') : (S.lastNotes || []).join(' · ');
   const yInfo = P + 44, yCards = yInfo + infoH + 24, yNote = yCards + rows * (CH + GAP) + 6, yChart = yNote + 50, H = yChart + chartH + 90;
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -2868,14 +2869,14 @@ function exportResultCard(how) {
   g.fillStyle = C.mute; g.font = `24px ${FONT}`; g.fillText(foot, P, yNote, W - 2 * P);  // 1픽셀·제외·분석 영역
 
   const ch = document.createElement('canvas');
-  drawChart(ch, singleCfg(), {
+  drawChart(ch, R ? { series: [{ d: src.d, label: '' }], mode, kind: 'dist', bars: true, showCum: true } : singleCfg(), {
     w: W - 2 * P, h: chartH, dpr: 1, font: 22, lw: 3,
     theme: { bg: C.bg, ink: C.ink, mute: C.mute, grid: '#e6e9ee' },
   });
   g.drawImage(ch, P, yChart);
   g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(P, H - 60); g.lineTo(W - P, H - 60); g.stroke();
   g.fillStyle = C.mute; g.font = `22px ${FONT}`;
-  g.fillText('코스터 104mm 기준 이미지 분석 · 해상도 이하 미분은 참고용', P, H - 46, W - 2 * P);
+  g.fillText(`${(R ? R.method === 'sheet' : !!S.sheet) ? 'Pour 인쇄 시트' : '코스터 104mm'} 기준 이미지 분석 · 해상도 이하 미분은 참고용`, P, H - 46, W - 2 * P);
   const fname = ('grindscope-' + title.replace(/[\\/:*?"<>|\s]+/g, '_')).slice(0, 60) + '.png';
   cv.toBlob(b => downloadBlob(b, fname, how), 'image/png');
 }
@@ -2893,6 +2894,7 @@ function pngCmp(how) {
   const ser = cmpSeries(); if (!ser.length) return;
   const cfg = cmpCfg(ser);
   const rows = cfg.focus ? [cfg.focus] : ser;
+  if (rows.length === 1) { exportResultCard(how, { d: rows[0].d, rec: rows[0].rec, mode: S.cmpMode }); return; }   // 하나만이면 카드 모양 (2.58)
   const FONT = '-apple-system,"Pretendard","Noto Sans KR",system-ui,sans-serif';
   const C = { bg: '#ffffff', ink: '#101418', mute: '#5d6875', line: '#dde1e7', head: '#f4f5f7' };
   const W = 1600, P = 40, chartH = 820, RH = 56, HH = 52;
