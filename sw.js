@@ -1,3 +1,4 @@
+/* Pour — 제작: 킨덜트 (Keendult) · © 2026 · 무단 수정·복제·재배포 금지 (Unauthorized copying, modification, or redistribution is prohibited.) */
 // Pour 서비스워커 (통합 2단계): 푸어 가이드와 입자 분석(grind/)을 같이 오프라인 지원
 // 인터넷이 되면 항상 최신 파일, 안 되면 저장해 둔 파일로 열기
 const CACHE = 'pour-v1';
