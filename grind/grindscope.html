@@ -132,6 +132,7 @@ summary{cursor:pointer;color:var(--mute);font-size:13px}
 .rec .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec .meta small{color:var(--mute)}
 .rec.child{margin-left:22px;opacity:.85;border-style:dashed}
+@media (max-width:360px){.rec{gap:7px;padding:8px}.rec img{width:46px;height:46px}.rec [data-edit]{padding:8px 9px}.rec.child{margin-left:12px}}   /* 2.80 좁은 폰에서 제목이 '9…'처럼 잘리지 않게 */
 table.cmp small.burr{color:var(--mute)}
 .rectool{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rectool select{flex:1 1 140px;width:auto;min-width:0;padding:7px 10px;font-size:13px}
