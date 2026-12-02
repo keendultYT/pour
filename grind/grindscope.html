@@ -3690,15 +3690,23 @@ function gcShared() { try { return JSON.parse(localStorage.getItem('gs_gshared')
 function gcSetShared(o) { try { localStorage.setItem('gs_gshared', JSON.stringify(o)); } catch (e) { } gsDirty(); }
 /* 이름: 레시피북 커뮤니티와 같은 닉네임#태그 (localStorage pourGuide.v1 flags) */
 function gcIdent() { try { const f = (JSON.parse(localStorage.getItem('pourGuide.v1') || '{}').flags) || {}; return f.nick && /^\d{4}$/.test(f.tag || '') ? { nick: f.nick, tag: f.tag } : null; } catch (e) { return null; } }
+function gcSetIdent(nick, tag, fixed) {
+  const o = JSON.parse(localStorage.getItem('pourGuide.v1') || '{}') || {}; o.flags = o.flags || {};
+  o.flags.nick = nick; o.flags.tag = /^\d{4}$/.test(tag || '') ? tag : (/^\d{4}$/.test(o.flags.tag || '') ? o.flags.tag : String(1000 + Math.floor(Math.random() * 9000)));
+  if (fixed) o.flags.nickFixed = true;
+  localStorage.setItem('pourGuide.v1', JSON.stringify(o)); return { nick, tag: o.flags.tag };
+}
+/* 2.81 확정된 이름이 없으면 먼저 내가 올렸던 그라인더 기록(gs_gshared)에서 이름을 되찾음 · 직접 적을 때도 '닉네임#숫자'면 그대로 */
 async function gcEnsureIdent() {
-  const me = gcIdent(); if (me) return me;
-  const v = await askModal({ title: '커뮤니티 이름', message: '그라인더 기록에 붙을 이름이에요. 레시피북 커뮤니티와 같은 이름(닉네임#태그)을 써요.', fields: [{ label: '닉네임 (16자까지)', value: '' }], ok: '정하기' });
-  const nick = v && String(v[0] || '').replace(/\s+/g, '').slice(0, 16); if (!nick) return null;
-  try {
-    const o = JSON.parse(localStorage.getItem('pourGuide.v1') || '{}') || {}; o.flags = o.flags || {};
-    o.flags.nick = nick; if (!/^\d{4}$/.test(o.flags.tag || '')) o.flags.tag = String(1000 + Math.floor(Math.random() * 9000));
-    localStorage.setItem('pourGuide.v1', JSON.stringify(o)); return { nick, tag: o.flags.tag };
-  } catch (e) { toast('이름을 저장하지 못했어요'); return null; }
+  let fixed = false; try { fixed = !!((JSON.parse(localStorage.getItem('pourGuide.v1') || '{}').flags) || {}).nickFixed; } catch (e) { }
+  const me = gcIdent(); if (me && fixed) return me;
+  const ids = new Set(Object.values(gcShared()).map(x => x && x.id).filter(Boolean));
+  if (ids.size) { try { const r = await fetch(GC_API + '/grinders'); const o = await r.json(); const e = (o.entries || []).find(e => ids.has(e.id) && e.nick && /^\d{4}$/.test(String(e.tag || ''))); if (e) { const id = gcSetIdent(e.nick, String(e.tag), true); toast(`커뮤니티 이름 ${id.nick}#${id.tag}를 다시 찾았어요`); return id; } } catch (e) { } }
+  if (me) return me;
+  const v = await askModal({ title: '커뮤니티 이름', message: '그라인더 기록에 붙을 이름이에요. 레시피북 커뮤니티와 같은 이름을 써요. 전에 쓰던 이름이 있으면 닉네임#숫자 4자리로 적어 주세요 (예: 제이#4821).', fields: [{ label: '닉네임 (16자까지)', value: '' }], ok: '정하기' });
+  const raw = v && String(v[0] || '').replace(/\s+/g, ''); if (!raw) return null;
+  const m = raw.match(/^(.+?)#(\d{4})$/), nick = (m ? m[1] : raw).slice(0, 16);
+  try { return gcSetIdent(nick, m ? m[2] : '', !!m); } catch (e) { toast('이름을 저장하지 못했어요'); return null; }
 }
 async function gcLoad() {
   try {
@@ -3825,6 +3833,7 @@ async function gcPick() {
       } catch (e) { err = String(e.message || e); break; }
     }
     spin(false);
+    if (ok) try { gcSetIdent(me.nick, me.tag, true); } catch (e) { }   // 2.81 한 번 올리면 이름 확정 (레시피북과 같음)
     toast(ok ? `✓ ${ok}개를 올렸어요` + (err ? ` · 나머지는 실패: ${err}` : '') : `올리지 못했어요: ${err || '알 수 없는 오류'}`);
     GRD.commAt = 0; gcLoad();
   };
