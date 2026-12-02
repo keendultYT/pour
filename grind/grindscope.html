@@ -3694,7 +3694,7 @@ function gcSetIdent(nick, tag, fixed) {
   const o = JSON.parse(localStorage.getItem('pourGuide.v1') || '{}') || {}; o.flags = o.flags || {};
   o.flags.nick = nick; o.flags.tag = /^\d{4}$/.test(tag || '') ? tag : (/^\d{4}$/.test(o.flags.tag || '') ? o.flags.tag : String(1000 + Math.floor(Math.random() * 9000)));
   if (fixed) o.flags.nickFixed = true;
-  localStorage.setItem('pourGuide.v1', JSON.stringify(o)); return { nick, tag: o.flags.tag };
+  localStorage.setItem('pourGuide.v1', JSON.stringify(o)); try { localStorage.setItem('pourGuide.rev', 'g' + Date.now().toString(36)); } catch (e) { } return { nick, tag: o.flags.tag };   // 2.85 레시피북이 바뀐 걸 알게 판 번호
 }
 /* 2.81 확정된 이름이 없으면 먼저 내가 올렸던 그라인더 기록(gs_gshared)에서 이름을 되찾음 · 직접 적을 때도 '닉네임#숫자'면 그대로 */
 async function gcEnsureIdent() {
