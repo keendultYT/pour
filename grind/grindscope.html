@@ -462,9 +462,9 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
     <h2>결과</h2>
     <div class="easysum easy-only" id="easySum"></div>
     <div class="grid-stats" id="statsGrid"></div>
-    <details class="tips d50tip"><summary>처음엔 D50 1000µm 안팎으로 내려 보고, 맛을 보며 조절해 보세요 ⓘ</summary>
-      <p>앱의 D50은 사진으로 잰 <b>부피 기준</b> 크기예요. 체로 거른 크기나 그라인더 표의 µm와는 재는 방법이 달라 숫자가 다르게 나와요.</p>
-      <p>그래서 다른 곳의 숫자와 맞추기보다 <b>앱 숫자 1000µm 안팎에서 한 번 내려 보고</b>, 진하거나 쓰면 굵게, 연하거나 시면 곱게 조절하면 분쇄도 감을 잡기 좋아요. 그라인더마다 맛이 맞는 숫자는 조금씩 달라요.</p>
+    <details class="tips d50tip"><summary>D50으로 보세요 · 핸드드립은 1000~1300µm에서 시작 ⓘ</summary>
+      <p><b>D50으로 보세요.</b> 이 앱은 사진으로 재서 체·전문 측정기보다 숫자가 <b>약 1.4배 크게</b> 나와요. 핸드드립은 <b>D50 1000~1300µm</b> 사이에서 시작해 맛으로 조절해 보세요. 짧은 레시피·약배전은 1000 쪽, 긴 레시피·원두가 많을 땐 1300 쪽이에요. 진하거나 쓰면 굵게, 연하거나 시면 곱게요.</p>
+      <p><b>미분(250µm 아래)은 참고만 하세요.</b> 고운 가루는 사진에 잘 안 잡혀서 실제보다 훨씬 적게 나와요. 같은 시트·같은 폰으로 찍은 기록끼리 비교할 때만 쓰세요.</p>
     </details>
     <div class="hint" id="statsNote" style="margin-top:8px"></div>
     <div class="row pro-only" style="margin-top:12px;align-items:end">
@@ -1688,7 +1688,7 @@ function resultItems(st, mode, saved) {
     { v: fmt(st.mean) + ' µm', l: '평균 지름 (개수 기준)' },
     S.mode === 'vol' ? { v: fmt(st.d50n) + ' µm', l: 'D50 · 개수 기준' } : { v: fmt(st.d50v) + ' µm', l: 'D50 · 부피 기준' },
     { v: fmt(st.d32) + ' µm', l: 'Sauter 평균 D[3,2]' },
-    { v: fmt(st.fines, 1) + '%', l: `미분 <${finesUm()}µm (${BL})` },
+    { v: fmt(st.fines, 1) + '%', l: `미분 <${finesUm()}µm (${BL}) · 참고` },
     saved || !S.res ? { v: String(st.n), l: '입자 수' } : { v: st.n + ' / ' + S.res.particles.length, l: '입자 수 (포함 / 검출)' },
   ];
 }
@@ -1707,7 +1707,7 @@ function easyItems(st) {
   return [
     { v: `${fmt(st.d10)}~${fmt(st.d90)}`, l: '대부분의 크기 (µm, 작은·큰 10% 뺌)' },
     { v: spanWord(st.span), l: `크기 고르기 (span ${fmt(st.span, 2)})` },
-    { v: fmt(st.fines, 1) + '%', l: `미분 (${finesUm()}µm보다 작은 가루)` },
+    { v: fmt(st.fines, 1) + '%', l: `미분 (${finesUm()}µm보다 작은 가루) · 참고` },
     { v: String(st.n), l: '잰 입자 수' },
   ];
 }
