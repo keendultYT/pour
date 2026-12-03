@@ -2,7 +2,7 @@
 // Pour 서비스워커 (통합 2단계): 푸어 가이드와 입자 분석(grind/)을 같이 오프라인 지원
 // 인터넷이 되면 항상 최신 파일, 안 되면 저장해 둔 파일로 열기
 const CACHE = 'pour-v1';
-const FILES = ['./', './manifest.json', './icon-192.png', './icon-512.png', './grind/grindscope.html'];
+const FILES = ['./', './manifest.json', './icon-192.png', './icon-512.png', './grind/grindscope.html', './fonts/pretendard.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
