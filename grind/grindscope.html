@@ -53,6 +53,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .tips{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:2px 12px}
 .tips summary{cursor:pointer;padding:9px 0;font-size:13.5px;font-weight:700;color:var(--ink)}
 .tips ol{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.aline{margin:6px 0 4px;font-size:12.5px;color:var(--mute)}.aline b{color:var(--ink)}
 .d50tip summary{font-weight:600;font-size:13px}.d50tip p{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:var(--mute)}.d50tip p b{color:var(--ink)}
 .tips li{margin-bottom:4px}.tips li b{color:var(--ink)}
 .tips[data-mode="sheet"] .tip-coaster,.tips[data-mode="coaster"] .tip-sheet{display:none}
@@ -465,7 +466,8 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
     <div class="easysum easy-only" id="easySum"></div>
     <div class="grid-stats" id="statsGrid"></div>
     <details class="tips d50tip"><summary>D50으로 보세요 · 핸드드립은 1000~1300µm에서 시작 ⓘ</summary>
-      <p><b>D50으로 보세요.</b> 이 앱은 사진으로 재서 체·전문 측정기보다 숫자가 <b>약 1.4배 크게</b> 나와요. 핸드드립은 <b>D50 1000~1300µm</b> 사이에서 시작해 맛으로 조절해 보세요. 짧은 레시피·약배전은 1000 쪽, 긴 레시피·원두가 많을 땐 1300 쪽이에요. 진하거나 쓰면 굵게, 연하거나 시면 곱게요.</p>
+      <p><b>D50으로 보세요.</b> D50은 장비마다 세는 기준이 달라요. 이 앱 기본은 <b>부피 기준</b>이에요. DiFluid 옴니와 비교할 땐 아래 <b>'면적 기준 D50'</b>을 보세요. 레이저·연구실 측정기보다는 크게 나올 수 있어요.</p>
+      <p>핸드드립은 <b>D50 1000~1300µm</b> 사이에서 시작해 맛으로 조절해 보세요. 짧은 레시피·약배전은 1000 쪽, 긴 레시피·원두가 많을 땐 1300 쪽이에요. 진하거나 쓰면 굵게, 연하거나 시면 곱게요.</p>
       <p><b>미분(250µm 아래)은 참고만 하세요.</b> 고운 가루는 사진에 잘 안 잡혀서 실제보다 훨씬 적게 나와요. 같은 시트·같은 폰으로 찍은 기록끼리 비교할 때만 쓰세요.</p>
     </details>
     <div class="hint" id="statsNote" style="margin-top:8px"></div>
@@ -1713,6 +1715,11 @@ function easyItems(st) {
     { v: String(st.n), l: '잰 입자 수' },
   ];
 }
+// 2.90 면적 기준 D50 한 줄 (DiFluid 옴니는 면적 기준에 가까움, S5 5~8 비교에서 ±6%)
+function areaLine(d) {
+  const a = Core.stats(d, finesUm(), 'area');
+  return a.n ? `<div class="aline">면적 기준 D50 <b>${fmt(a.d50)} µm</b> · DiFluid 비교용</div>` : '';
+}
 function updateResults() {
   const d = includedDiameters(), st = Core.stats(d, finesUm(), S.mode);
   S.lastD = d; S.lastStats = st;
@@ -1731,7 +1738,8 @@ function updateResults() {
   if (st.n < 150) extra += '<div class="warn">입자 수가 적어요. 가루를 조금 더 뿌리거나 같은 조건으로 두세 장 찍어 합치면 더 안정적이에요.</div>';
   else if (cover > 9) extra += '<div class="warn">가루가 많아서 입자가 겹쳤을 가능성이 커요. 얇게 펴서 다시 찍어보세요.</div>';
   S.lastNotes = notes;
-  $('#statsNote').innerHTML = `<span class="pro-only">${notes.join(' · ')}</span>` + extra;
+  const aLine = S.mode === 'area' ? '' : areaLine(d);   // 2.90 DiFluid 옴니 비교용
+  $('#statsNote').innerHTML = aLine + `<span class="pro-only">${notes.join(' · ')}</span>` + extra;
   drawSingle(); updSaveBar();
 }
 
@@ -2422,6 +2430,7 @@ function showDetail(r) {
     <div class="dsub">${[sheet ? '인쇄 시트' : 'DiFluid 코스터', r.burr, r.beans, fmtDate(r.ts)].filter(Boolean).map(esc).join(' · ')}</div>
     ${r.thumb ? `<img src="${r.thumb}" alt="">` : ''}
     <div class="grid-stats">${statCard(fmt(st.d50) + ' µm', `D50 · ${grindBand(st.d50)}`, 'big')}${statCard(`${fmt(st.d10)}~${fmt(st.d90)}`, 'D10~D90 (µm)')}${statCard(`${fmt(st.span, 2)}`, `span · ${spanWord(st.span)}`)}${statCard(fmt(st.fines, 1) + '%', `미분 <${fu}µm`)}</div>
+    ${areaLine(r.d)}
     ${r.merged ? `<div class="hint" style="margin-top:8px">${esc(mergedNote(r).replace(' ▲는 D50 위치예요.', ''))}</div>` : ''}
     ${r.note ? `<div class="hint" style="margin-top:8px">메모: ${esc(r.note)}</div>` : ''}
     <table class="kv pro-only">${kv('1픽셀', r.umPerPx ? r.umPerPx + ' µm' + (r.umPerPx > 60 ? ' (멀리서 찍음)' : '') : r.merged && r.mergedFrom ? r.mergedFrom.map(id => (S.records.find(x => x.id === id) || {}).umPerPx).filter(Boolean).join(' / ') + ' µm (원본 장별)' : '')}${kv('인쇄 배율', sheet && r.printScale ? (r.printScale * 100).toFixed(1) + '%' + (r.scaleBy && r.scaleBy.length ? ` (${esc(r.scaleBy.join('·'))})` : '') : '')}${kv('코스터 지름', !sheet && r.coasterMm ? r.coasterMm + ' mm' : '')}${kv('검출 민감도', r.T != null ? Math.round(r.T * 100) + '%' : '')}${kv('뭉침 분리', r.split != null ? Math.round(r.split * 100) : '')}${kv('입자', `포함 ${st.n}${r.nTotal ? ` / 검출 ${r.nTotal} (제외 ${r.nExcl || 0})` : ''}`)}${kv('평균 · D[3,2]', `${fmt(st.mean)} · ${fmt(st.d32)} µm`)}</table>
