@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pour 개인정보처리방침</title>
+<meta name="color-scheme" content="dark light">
+<style>
+:root{--bg:#0b0d10;--card:#151a21;--txt:#e8edf3;--sub:#9aa6b2;--acc:#ff8a1f;--line:#252c36}
+@media (prefers-color-scheme:light){:root{--bg:#f6f4f0;--card:#fff;--txt:#1a1d22;--sub:#5b6570;--acc:#c2620a;--line:#e2ded6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:680px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:24px;margin:0 0 4px}
+.d{color:var(--sub);font-size:14px;margin:0 0 24px}
+h2{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+p,li{margin:6px 0}
+ul{padding-left:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Pour 개인정보처리방침</h1>
+<p class="d">시행일 2026년 12월 4일 · 제작 킨덜트(Keendult)</p>
+
+<div class="box">Pour는 회원 가입이 없고, 기록은 기본적으로 <b>사용자 기기 안에만</b> 저장돼요. 아래는 사용자가 직접 켜거나 누른 기능일 때만 밖으로 나가는 정보예요.</div>
+
+<h2>1. 기기 안에만 저장되는 것</h2>
+<ul>
+<li>추출 기록, 원두, 레시피, 그라인더, 입자 분석 기록과 사진, 설정</li>
+<li>브라우저 저장소(localStorage·IndexedDB)에 있고 저희 서버로 보내지 않아요. 브라우저 데이터를 지우면 함께 지워져요.</li>
+</ul>
+
+<h2>2. 구글 드라이브 백업 (켰을 때만)</h2>
+<ul>
+<li>사용자의 구글 드라이브에 <b>Pour 폴더와 백업 파일 하나</b>를 만들고 그 파일만 읽고 써요.</li>
+<li>권한은 <code>drive.file</code>(이 앱이 만든 파일만)이라 드라이브의 다른 파일은 볼 수 없어요.</li>
+<li>로그인과 파일 주고받기는 브라우저와 구글 사이에서만 일어나고, 저희 서버는 거치지 않아요. 구글 계정 정보나 백업 내용을 저희가 받거나 보관하지 않아요.</li>
+<li>언제든 앱에서 끄거나, <a href="https://myaccount.google.com/permissions">구글 계정 › 서드파티 앱 연결</a>에서 권한을 없앨 수 있어요.</li>
+</ul>
+
+<h2>3. 커뮤니티에 올릴 때 (누를 때만)</h2>
+<ul>
+<li>올리는 것: 닉네임#태그, 레시피 이름, 시간·무게·점수 같은 추출 숫자, 고른 맛·메모, 그라인더 측정값(그라인더·분쇄도·입자 크기)</li>
+<li>올린 기록은 <b>누구나 볼 수 있는 공개 기록</b>이에요(GitHub 공개 저장소에 저장). 사진·원두·이메일은 올리지 않아요.</li>
+<li>너무 많이 올리는 것을 막으려고 접속 주소(IP)를 되돌릴 수 없게 바꾼 값(해시)만 기록과 함께 남겨요. IP 자체는 저장하지 않아요.</li>
+<li>올린 기기에서 언제든 내릴 수 있어요.</li>
+</ul>
+
+<h2>4. 원두 사진으로 채우기 (누를 때만)</h2>
+<ul>
+<li>고른 사진을 저희 서버(Cloudflare)를 거쳐 Anthropic의 AI(Claude)에 보내 원두 이름·로스팅 날짜 같은 글자를 읽어요.</li>
+<li>사진과 결과는 저희 서버에 저장하지 않아요. 하루 사용 횟수를 세려고 기기 번호와 접속 주소를 해시로 바꾼 값만 이틀 동안 보관해요.</li>
+</ul>
+
+<h2>5. 블루투스 저울</h2>
+<ul>
+<li>저울 무게를 브라우저에서 바로 읽어요. 저울 정보는 기기 밖으로 나가지 않아요.</li>
+</ul>
+
+<h2>6. 광고·분석</h2>
+<ul>
+<li>광고, 방문 분석, 추적 도구를 쓰지 않아요.</li>
+</ul>
+
+<h2>7. 문의</h2>
+<ul>
+<li>유튜브 <a href="https://youtube.com/@keendult">youtube.com/@keendult</a></li>
+<li>이 방침이 바뀌면 이 페이지에 날짜와 함께 고쳐 둘게요.</li>
+</ul>
+</main>
+</body>
+</html>
