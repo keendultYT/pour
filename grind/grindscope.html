@@ -377,7 +377,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
 </style>
 </head>
 <body>
-<header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em>📖</em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="전문가 모드 · 레시피북과 같이 바뀌어요"><em>⚡</em>전문가</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em>📖</em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em>⚡</em>모든 기능</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
 <button type="button" class="cmpfloat" id="cmpFloat" hidden>비교 →</button>
 <div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em>🔬</em>분석</button><button data-tab="records" aria-selected="false"><em>🗂️</em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><b>📷</b></button><button data-tab="compare" aria-selected="false"><em>📊</em>비교</button><button data-tab="grinders" aria-selected="false"><em>⚙️</em>그라인더</button></nav></div>
 <div class="status" id="status">⏳ 앱 준비 중…</div>
@@ -3470,7 +3470,7 @@ function applyPro(on, user) {
   if (S.res) { if (T0 !== $('#rT').value || S0 !== $('#rS').value) reAnalyze(); else updateResults(); }
   renderRecords(); renderGuide();
   if (!$('#tab-compare').classList.contains('hidden')) { renderCompare(); if (on) renderMap(); }
-  if (user !== 'sync') toast(on ? '전문가 모드 켬: 세부 설정·지도·차이 열이 보여요 (레시피북도 같이)' : '전문가 모드 끔: 쉬운 화면으로 돌아왔어요 (레시피북도 같이)');
+  if (user !== 'sync') toast(on ? '모든 기능 켬: 세부 설정·지도·차이 열이 보여요 (레시피북도 같이)' : '모든 기능 끔: 쉬운 화면으로 돌아왔어요 (레시피북도 같이)');
 }
 $('#proTog').onclick = () => applyPro(!isPro(), true);
 // 레시피북과 같은 토글: 다른 쪽에서 바꾸고 돌아오면 맞춤
