@@ -61,10 +61,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 #recList .pbw{color:var(--accent)}
 /* 촬영 팁 (2.18) */
 .tips{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:2px 12px}
-.tips summary{cursor:pointer;padding:9px 0;font-size:13.5px;font-weight:700;color:var(--ink)}
-.tips ol{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--mute)}
-.aline{margin:6px 0 4px;font-size:12.5px;color:var(--mute)}.aline b{color:var(--ink)}
-.d50tip summary{font-weight:600;font-size:13px}.d50tip p{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:var(--mute)}.d50tip p b{color:var(--ink)}
+.tips summary{cursor:pointer;padding:9px 0;font-size:14px;font-weight:700;color:var(--ink)}
+.tips ol{margin:0 0 10px;padding-left:18px;font-size:13px;line-height:1.6;color:var(--mute)}
+.aline{margin:6px 0 4px;font-size:13px;color:var(--mute)}.aline b{color:var(--ink)}
+.d50tip summary{font-weight:600;font-size:13px}.d50tip p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--mute)}.d50tip p b{color:var(--ink)}
 .tips li{margin-bottom:4px}.tips li b{color:var(--ink)}
 .tips[data-mode="sheet"] .tip-coaster,.tips[data-mode="coaster"] .tip-sheet{display:none}
 /* 측정 방법 선택 (2.17) */
@@ -75,7 +75,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 /* Pour 책갈피 탭 (레시피북 ↔ 입자 분석). 앱 설치 버튼은 Pour 앱 안이라 숨김 */
 header .install{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.01em}
 header > span{color:var(--mute);font-size:12px}
 header .install{margin-left:auto;align-self:center;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .modal .box ol{margin:4px 0 8px;padding-left:20px;line-height:1.7}
@@ -95,7 +95,7 @@ main{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-rig
 /* 분석/기록/비교: 레시피북의 레시피/기록/커뮤니티와 같은 모양으로 위쪽에 */
 .segwrap{max-width:980px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 nav.tabs{display:flex;gap:6px;background:var(--panel);border-radius:12px;padding:4px}
-nav.tabs button{flex:1;height:36px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:600;line-height:normal;padding:0}
+nav.tabs button{flex:1;height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:600;line-height:normal;padding:0}
 nav.tabs button[aria-selected="true"]{background:var(--raise);color:var(--ink)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
 .panel h2{font-size:14px;margin:0 0 10px;font-weight:700}
@@ -121,7 +121,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .stage{position:relative;background:#111;border-radius:12px;overflow:hidden;touch-action:none}
 .stage canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
 .stage .tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-.stage .tools button{width:36px;height:36px;border-radius:9px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+.stage .tools button{width:36px;height:36px;border-radius:10px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
 .stage .legend{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#fff}
 .stage .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .stage .legend span{background:rgba(0,0,0,.5);padding:2px 6px;border-radius:6px}
@@ -131,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .stat{background:var(--bg);border-radius:10px;padding:8px 10px}
 .stat b{display:block;font-size:20px;letter-spacing:-.02em}
 .stat small{color:var(--mute);font-size:11px}
-.stat.big b{font-size:26px;color:var(--accent)}
+.stat.big b{font-size:24px;color:var(--accent)}
 details{margin-top:10px}
 summary{cursor:pointer;color:var(--mute);font-size:13px}
 .chart-wrap{background:var(--chartbg);border-radius:12px;padding:6px}
@@ -153,10 +153,10 @@ table.cmp small.burr{color:var(--mute)}
 .seg.acts button:first-child{border-left:0}
 .seg.acts button.go{background:var(--accent);color:var(--accent-ink)}
 .seg.acts button:disabled{opacity:.4}
-.mtag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;margin-right:5px;vertical-align:1px}
+.mtag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;margin-right:5px;vertical-align:1px}
 .mtag.sheet{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
 .mtag.coaster{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.calline{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--good) 10%,transparent);font-size:12.5px;line-height:1.55;color:var(--ink)}
+.calline{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--good) 10%,transparent);font-size:13px;line-height:1.55;color:var(--ink)}
 .stp{display:flex;align-items:stretch;gap:4px}
 .stp input{flex:1;min-width:0;text-align:center}
 .stp button{flex:none;width:40px;border:1px solid var(--line);border-radius:10px;background:var(--raise);color:var(--ink);font:inherit;font-size:20px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -169,11 +169,11 @@ table.cmp small.burr{color:var(--mute)}
 .gdhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .gdhead b{font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gdhead button{flex:none;border:1px solid var(--line);background:var(--raise);color:var(--mute);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;white-space:nowrap}
-.gdsub{font-size:11.5px;color:var(--mute);margin:2px 0 0}
+.gdsub{font-size:12px;color:var(--mute);margin:2px 0 0}
 .gdcfg{background:var(--raise);border-radius:12px;padding:10px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .gdcfg[hidden]{display:none}
 .gdcfg .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.gdcfg label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mute);margin:0;white-space:nowrap}
+.gdcfg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);margin:0;white-space:nowrap}
 .gdcfg input{width:100%;min-width:0;text-align:center}
 .gdcfg p{margin:0;font-size:12px;color:var(--mute);line-height:1.55}
 .gddial{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
@@ -185,18 +185,18 @@ table.cmp small.burr{color:var(--mute)}
 .gdrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
 .gdrow .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gdrow .nm small{font-weight:400;color:var(--mute);margin-left:5px}
-.gdrow .v{font-size:19px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gdrow .v{font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gdrow .bar{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--raise);margin-top:4px}
 .gdrow .bar .rg{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
 .gdrow .bar .dt{position:absolute;top:1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--good)}
 .gdrow .bar .nd{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
-.gdrow .tg{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdrow .tg{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gdrow .tr{text-align:right;color:var(--mute)}
 .gdrow.dim{cursor:default}.gdrow.dim .nm{color:var(--mute)}
 .gdrow .why{grid-column:1/-1;font-size:12px;color:var(--mute)}
 .tg.m{color:var(--good)}.tg.e{color:var(--accent)}.tg.o{color:var(--warn)}
 .gdlh{font-size:12px;color:var(--mute);margin:14px 0 2px}
-.gcme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:-2px 0 10px}
+.gcme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-2px 0 10px}
 .gcme b{color:var(--ink)}
 .gcme .btn{margin-left:auto}
 .gcq{width:100%;margin:0 0 6px}
@@ -207,7 +207,7 @@ table.cmp small.burr{color:var(--mute)}
 .gcrow>button em{font-style:normal;font-size:11px;font-weight:700;color:var(--good);white-space:nowrap}
 .gcdet{padding:0 2px 12px}
 .gcdet canvas{width:100%;height:220px;display:block;border-radius:10px}
-.gcdet p{margin:8px 0 0;font-size:12.5px;line-height:1.6}
+.gcdet p{margin:8px 0 0;font-size:13px;line-height:1.6}
 .gcdet table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums;table-layout:fixed}
 .gcdet td{padding:4px 2px;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcdet td:first-child{width:44%}.gcdet td:nth-child(2){width:14%}.gcdet td:nth-child(3){width:20%}
@@ -216,23 +216,23 @@ table.cmp small.burr{color:var(--mute)}
 .gcpick label span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcpick label small{color:var(--mute);white-space:nowrap}
 .gcpick label em{font-style:normal;font-size:11px;color:var(--good);white-space:nowrap}
-.cmpfloat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.cmpfloat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
 .caldone{margin:2px 0 12px;padding:18px 16px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--good) 55%,transparent);background:color-mix(in srgb,var(--good) 8%,var(--panel));text-align:center}
 .caldone.empty{border-color:color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
-.caldone .ck{font-size:13px;font-weight:800;color:var(--good)}.caldone.empty .ck{color:var(--warn)}
+.caldone .ck{font-size:13px;font-weight:700;color:var(--good)}.caldone.empty .ck{color:var(--warn)}
 .caldone b{display:block;font-size:40px;line-height:1.15;margin:4px 0 2px;color:var(--ink);font-variant-numeric:tabular-nums}
 .caldone p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}
-.caldone small{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
+.caldone small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
 .caldone .btn{margin-top:14px;width:100%}
 .calline.todo{background:color-mix(in srgb,var(--warn) 14%,transparent)}
-.calline button{margin-left:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px}
+.calline button{margin-left:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 9px;font:inherit;font-size:12px}
 .rec .kids{margin-top:4px;border:1px solid var(--line);background:var(--bg);color:var(--accent);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600}
 .rec .childnote{color:var(--mute);font-size:11px}
 .rec input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
-table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;margin-top:4px}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:4px}
 table.cmp th,table.cmp td{padding:5px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 table.cmp th{font-size:11px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
-table.cmp th small{font-size:9px;margin-left:1px}
+table.cmp th small{font-size:10px;margin-left:1px}
 table.cmp tr.nm td{text-align:left;padding:9px 2px 0}
 table.cmp tr.nm .lb{font-weight:700}
 table.cmp tr.nm .burr{display:inline;margin-left:6px;font-size:11px}
@@ -242,7 +242,7 @@ table.cmp tr.nv td{border-bottom:1px solid var(--line);padding-bottom:8px}
 #zoomOv.on{display:flex}
 #zoomOv p{margin:0;font-size:12px;color:var(--mute);position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center}
 .chart-wrap canvas{cursor:zoom-in}
-table.cmp.many{font-size:11.5px}table.cmp.many th,table.cmp.many td{padding-left:1px;padding-right:1px}
+table.cmp.many{font-size:12px}table.cmp.many th,table.cmp.many td{padding-left:1px;padding-right:1px}
 .seg button{white-space:nowrap}
 #zoomOv canvas.rot{transform:rotate(90deg)}
 .cmpunit{margin-top:12px;font-size:11px;color:var(--mute);text-align:right}
@@ -285,7 +285,7 @@ html:not(.pro) .calline.dup{display:none}
 .es-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .es-top>b{font-size:32px;letter-spacing:-.02em;color:var(--accent)}
 .es-top>b small{font-size:14px;margin-left:2px;font-weight:600}
-.es-top span{font-size:13.5px;color:var(--ink)}
+.es-top span{font-size:14px;color:var(--ink)}
 .es-bar{position:relative;height:8px;border-radius:99px;margin:12px 0 4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),color-mix(in srgb,var(--accent) 65%,var(--bg)))}
 .es-bar i{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
 .es-lbl{position:relative;height:16px;font-size:11px;color:var(--mute)}
@@ -294,24 +294,24 @@ html:not(.pro) .calline.dup{display:none}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .more summary{padding:8px 0}
 .recfilt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.recfilt select{flex:1 1 90px;width:auto;min-width:0;padding:6px 8px;font-size:12.5px}
-.recfilt .chk{display:flex;align-items:center;gap:5px;margin:0;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.recfilt select{flex:1 1 90px;width:auto;min-width:0;padding:6px 8px;font-size:13px}
+.recfilt .chk{display:flex;align-items:center;gap:5px;margin:0;font-size:13px;color:var(--ink);white-space:nowrap}
 .rec{cursor:pointer}
-.cmpempty{text-align:center;padding:26px 8px;color:var(--mute);font-size:13.5px}
+.cmpempty{text-align:center;padding:26px 8px;color:var(--mute);font-size:14px}
 .cmpempty .btns{justify-content:center;margin-top:12px}
-.cmpbase{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--mute)}
+.cmpbase{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
 .cmpbase[hidden]{display:none}
-.cmpbase select{width:auto;flex:1;padding:6px 8px;font-size:12.5px}
+.cmpbase select{width:auto;flex:1;padding:6px 8px;font-size:13px}
 td.dpos{color:var(--bad)} td.dneg{color:var(--accent)}
 #mapG{margin-top:2px}
 .modal .box.dbox{max-width:440px;max-height:88vh;overflow-y:auto}
-.dbox .dsub{color:var(--mute);font-size:12.5px;margin:-4px 0 10px}
+.dbox .dsub{color:var(--mute);font-size:13px;margin:-4px 0 10px}
 .dbox img{width:100%;max-width:200px;display:block;margin:0 auto 10px;border-radius:10px}
-.dbox h3{font-size:13.5px;margin:14px 0 6px}
-.dbox table.kv{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.dbox h3{font-size:14px;margin:14px 0 6px}
+.dbox table.kv{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 .dbox table.kv th{text-align:left;color:var(--mute);font-weight:500;padding:4px 0;width:38%}
 .dbox table.kv td{padding:4px 0;color:var(--ink)}
-.dbox ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.7}
+.dbox ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7}
 .dbox ul small{color:var(--mute)}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--panel) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
 .savebar[hidden]{display:none}
@@ -320,18 +320,19 @@ td.dpos{color:var(--bad)} td.dneg{color:var(--accent)}
 header.ttlh{border-bottom:0;align-items:center;gap:8px;padding-top:20px;padding-bottom:8px;min-width:0}
 .tsw{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;align-self:stretch;margin:-6px 0;padding:6px 0;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .tsw:active .swc{transform:scale(.96)}
-header.ttlh h1.gtt{margin:0;font-size:clamp(22px,7.4vw,29px);font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+header.ttlh h1.gtt{margin:0;font-size:clamp(22px,7.4vw,29px);font-weight:700;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .swc{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
-.swc em{font-style:normal}
-.probtn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:10px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
-.probtn em{font-style:normal;filter:grayscale(1);opacity:.7}
+.grm-ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.grm{width:100%;max-width:480px;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px 24px;color:var(--ink)}.grm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.grm-h b{font-size:18px}.grm-x{width:36px;height:36px;border:0;border-radius:99px;background:var(--raise);color:var(--ink);font:inherit;font-size:16px}.grm-s{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--mute)}.grm ul{list-style:none;margin:0;padding:0}.grm li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.grm li span{flex:1;min-width:0;display:flex;flex-direction:column}.grm li b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grm li small{font-size:12px;color:var(--mute)}.grm li button{flex:none;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;font-size:13px;font-weight:600;white-space:nowrap}.grm li button.del{background:transparent;color:var(--bad)}
+.swc em{font-style:normal;display:flex}.swc em svg,.probtn em svg{width:15px;height:15px;display:block}.ii{display:inline-flex;width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.3em;font-style:normal;flex:none}.ii svg{width:100%;height:100%}#btnFixPx svg{width:18px;height:18px;display:block;margin:auto}
+.probtn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:10px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.probtn em{font-style:normal;display:flex;opacity:.7}
 html.pro .probtn{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
-html.pro .probtn em{filter:none;opacity:1}
+html.pro .probtn em{opacity:1}
 @media (max-width:370px){.swc span{display:none}.swc{padding:0 9px}}
 .segwrap{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none;padding:0;pointer-events:none}
 nav.tabs{pointer-events:auto;max-width:440px;margin:0 auto;display:flex;align-items:flex-end;gap:0;border-radius:0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-nav.tabs button{flex:1;min-width:0;height:38px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:0;background:none;color:var(--mute);font:inherit;font-size:10.5px;font-weight:700;position:relative;padding:0;white-space:nowrap;cursor:pointer}
-nav.tabs button em{font-style:normal;font-size:19px;line-height:1;display:block;width:22px;height:22px;margin-top:-3px}
+nav.tabs button{flex:1;min-width:0;height:38px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:0;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:700;position:relative;padding:0;white-space:nowrap;cursor:pointer}
+nav.tabs button em{font-style:normal;font-size:18px;line-height:1;display:block;width:22px;height:22px;margin-top:-3px}
 nav.tabs button em svg{width:100%;height:100%;display:block}
 nav.tabs .mid b svg{width:26px;height:26px;display:block}
 nav.tabs button[aria-selected="true"] em{color:var(--accent)}
@@ -341,7 +342,7 @@ nav.tabs button[data-tab][aria-selected="true"]::before{content:"";position:abso
 nav.tabs .cnt{font-style:normal;margin-left:3px;color:var(--mute);font-weight:600;font-size:10px}
 nav.tabs button[aria-selected="true"] .cnt{color:var(--accent)}
 nav.tabs .mid{flex:0 0 68px;height:38px}
-nav.tabs .mid b{width:52px;height:52px;margin-top:-28px;border-radius:17px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(0,0,0,.28),0 0 0 3px var(--bg)}
+nav.tabs .mid b{width:52px;height:52px;margin-top:-28px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(0,0,0,.28),0 0 0 3px var(--bg)}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .savebar{bottom:calc(68px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -380,7 +381,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
 </style>
 </head>
 <body>
-<header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em>📖</em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em>⚡</em>모든 기능</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.6 1.6-1.3 3.8-1.8 8-1.6V5c-4.2-.2-6.4.3-8 1.6z"/><path d="M12 6.6V19.6"/></svg></em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></svg></em>모든 기능</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
 <button type="button" class="cmpfloat" id="cmpFloat" hidden>비교 →</button>
 <div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em>분석</button><button data-tab="records" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 3.5h6v2.4H9z"/><path d="M8.6 10.5h6.8M8.6 14h6.8M8.6 17.5h3.8"/></svg></em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></b></button><button data-tab="compare" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5v-7M10.5 19.5V5.5M15.5 19.5v-9.5M20 19.5H4"/></svg></em>비교</button><button data-tab="grinders" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2h10l-1.6-3.4H8.6z"/><rect x="7.8" y="10.2" width="8.4" height="9.6" rx="1.6"/><path d="M12 6.8V4.2h5.5"/><circle cx="18.6" cy="4.2" r="1.2"/></svg></em>그라인더</button></nav></div>
 <div class="status" id="status">⏳ 앱 준비 중…</div>
@@ -391,7 +392,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
   <div class="panel guide easy-only" id="guide" hidden>
     <h2>처음이세요? 세 단계면 돼요 <button type="button" class="gclose" id="guideClose" aria-label="안내 닫기">✕</button></h2>
     <ol class="gsteps">
-      <li data-s="1"><b>시트 인쇄</b> · 아래 '🖨 시트 PDF 받기'로 A4 시트를 받아 <b>실제 크기(100%)</b>로 인쇄해요.</li>
+      <li data-s="1"><b>시트 인쇄</b> · 아래 '시트 PDF 받기'로 A4 시트를 받아 <b>실제 크기(100%)</b>로 인쇄해요.</li>
       <li data-s="2"><b>인쇄 크기 등록</b> · 교통카드 같은 카드(번호 없는 뒷면)를 카드 자리에 올리고 시트 <b>전체</b>를 찍어요. 한 번만 하면 돼요.</li>
       <li data-s="3"><b>가루 찍기</b> · 네모 칸에 가루를 얇게 펴고, 네 귀퉁이 표식과 네모가 화면에 꽉 차게 위에서 찍어요. 같은 가루로 3장 찍으면 합쳐서 더 정확해져요.</li>
     </ol>
@@ -399,15 +400,15 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
   </div>
   <div class="panel">
     <h2>사진</h2>
-    <div class="srcmode"><div class="seg" id="srcMode" role="group" aria-label="측정 방법"><button type="button" data-src="sheet">인쇄 시트</button><button type="button" data-src="coaster">DiFluid 코스터</button></div><button type="button" class="btn" id="btnSheet" hidden>🖨 시트 PDF 받기</button></div>
+    <div class="srcmode"><div class="seg" id="srcMode" role="group" aria-label="측정 방법"><button type="button" data-src="sheet">인쇄 시트</button><button type="button" data-src="coaster">DiFluid 코스터</button></div><button type="button" class="btn" id="btnSheet" hidden><i class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="1.8"/><path d="M7 14h10v5.5H7z"/></svg></i>시트 PDF 받기</button></div>
     <div class="calline" id="calLine" hidden></div>
     <div class="caldone" id="calDone" hidden></div>
     <div class="btns">
-      <label class="btn primary filebtn">📷 촬영<input id="fileCamera" type="file" accept="image/*" capture="environment"></label>
-      <label class="btn filebtn">🖼 사진 선택<input id="filePick" type="file" accept="image/*"></label>
+      <label class="btn primary filebtn"><i class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></i>촬영<input id="fileCamera" type="file" accept="image/*" capture="environment"></label>
+      <label class="btn filebtn"><i class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15.5l-4.5-4.5L6 19"/></svg></i>사진 선택<input id="filePick" type="file" accept="image/*"></label>
     </div>
     <div class="hint" id="srcHint" style="margin-top:8px">인쇄 시트 네 귀퉁이 표식이 모두 나오게, 위에서 수직으로 찍어 주세요.</div>
-    <details class="tips" id="tips"><summary>📸 정확하게 찍는 법</summary>
+    <details class="tips" id="tips"><summary>정확하게 찍는 법</summary>
       <ol>
         <li><b>위에서 수직으로</b> · 폰을 종이와 평행하게 들어요. 기울면 가까운 쪽 가루가 크게 찍혀요.</li>
         <li><b>광각(0.5배) 말고 1~2배로</b> · 조금 떨어져서 <b>2배 줌</b>으로 찍으면 가장자리 왜곡과 원근이 줄어요. 2배 렌즈가 없는 폰은 1배로 가까이 찍어요 (디지털 줌은 화질이 떨어져요).</li>
@@ -522,7 +523,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
     <h2>기록</h2>
     <div class="rectool">
       <select id="fGrinder" aria-label="그라인더 거르기"><option value="">모든 그라인더</option></select>
-      <span class="seg acts"><button type="button" id="btnSelAll">전체 선택</button><button type="button" id="btnMerge">🔗 합치기</button><button type="button" id="btnFixPx" class="pro-only" title="1픽셀 값 맞추기">📏</button><button type="button" class="go" id="btnToCompare">비교 →</button></span>
+      <span class="seg acts"><button type="button" id="btnSelAll">전체 선택</button><button type="button" id="btnMerge">합치기</button><button type="button" id="btnFixPx" class="pro-only" title="1픽셀 값 맞추기" aria-label="1픽셀 값 맞추기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M7 8v3M10.5 8v4M14 8v3M17.5 8v4"/></svg></button><button type="button" class="go" id="btnToCompare">비교 →</button></span>
     </div>
     <div class="recfilt pro-only">
       <select id="fMethod" aria-label="측정 방식"><option value="">모든 방식</option><option value="sheet">시트</option><option value="coaster">코스터</option></select>
@@ -544,7 +545,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
     <div hidden>
       <b style="font-size:14px">구글 드라이브 백업</b>
       <div class="btns" style="margin-top:8px">
-        <button class="btn" id="btnGdBackup">☁ 드라이브에 백업</button>
+        <button class="btn" id="btnGdBackup"><i class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18.5h9.5a3.8 3.8 0 0 0 .6-7.6A5.5 5.5 0 0 0 7 9.8a4.4 4.4 0 0 0 .5 8.7z"/></svg></i>드라이브에 백업</button>
         <button class="btn" id="btnGdRestore">드라이브에서 복원</button>
       </div>
       <div class="hint" id="gdState" style="margin-top:6px"></div>
@@ -590,7 +591,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
   <div class="panel">
     <h2>그라인더 커뮤니티</h2>
     <div class="gcme" id="gcMe"></div>
-    <input type="search" id="gcQ" class="gcq" placeholder="🔍 그라인더 찾기" autocomplete="off">
+    <input type="search" id="gcQ" class="gcq" placeholder="그라인더 찾기" autocomplete="off">
     <div id="gcList"><div class="hint">불러오는 중…</div></div>
   </div>
 </section>
@@ -601,6 +602,7 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
 <div class="modal hidden" id="modal"><div class="box" id="modalBox"></div></div>
 
 <script>
+const GICO={"book": "<path d=\"M12 6.6C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.6 1.6-1.3 3.8-1.8 8-1.6V5c-4.2-.2-6.4.3-8 1.6z\"/><path d=\"M12 6.6V19.6\"/>", "bolt": "<path d=\"M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z\"/>", "printer": "<path d=\"M7 9V4.5h10V9\"/><rect x=\"4\" y=\"9\" width=\"16\" height=\"7.5\" rx=\"1.8\"/><path d=\"M7 14h10v5.5H7z\"/>", "cam": "<path d=\"M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z\"/><circle cx=\"12\" cy=\"13\" r=\"3.4\"/>", "img": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M20 15.5l-4.5-4.5L6 19\"/>", "link": "<path d=\"M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1\"/><path d=\"M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1\"/>", "ruler": "<rect x=\"3.5\" y=\"8\" width=\"17\" height=\"8\" rx=\"1.5\"/><path d=\"M7 8v3M10.5 8v4M14 8v3M17.5 8v4\"/>", "cloud": "<path d=\"M7.5 18.5h9.5a3.8 3.8 0 0 0 .6-7.6A5.5 5.5 0 0 0 7 9.8a4.4 4.4 0 0 0 .5 8.7z\"/>", "share": "<path d=\"M12 15V4M8 7.5 12 4l4 3.5\"/><path d=\"M6 11v7.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V11\"/>", "download": "<path d=\"M12 4v11M8 11.5l4 3.5 4-3.5\"/><path d=\"M5 19.5h14\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6\"/>"};const gico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GICO[k]}</svg>`;const ii=k=>`<i class="ii">${gico(k)}</i>`;
 (function(){
   function show(msg){var s=document.getElementById('status');if(!s)return;s.className='status err';s.textContent='⚠ 오류: '+msg;}
   window.addEventListener('error',function(e){show((e.message||'알 수 없는 오류')+(e.lineno?' (줄 '+e.lineno+')':''));});
@@ -1419,14 +1421,18 @@ function fmtDate(ts) { const d = new Date(ts); return `${d.getFullYear()}.${Stri
 /* 그라인더 목록 (레시피북·입자 분석 공통, 두 파일에 같은 코드). 내 그라인더는 localStorage 'pour.grinders'에 이름으로 저장 */
 const GRINDER_PRESETS = [];   // 2.49: 미리 넣은 목록 없음 · 직접 적은 그라인더만 (내 그라인더 pour.grinders)
 const gKey = g => String(g || '').trim().toLowerCase();
+/* 3.04: 목록에서 지운 그라인더 (gKey 목록). 기록은 그대로 두고 고르는 목록에서만 뺌. 다시 적거나 고르면 풀림 */
+function grHidden() { try { return JSON.parse(localStorage.getItem('pour.grindersHidden') || '[]') || []; } catch (e) { return []; } }
+function grHide(g, on) { const k = gKey(g); if (!k) return; const h = grHidden().filter(x => x !== k); if (on) h.push(k); try { localStorage.setItem('pour.grindersHidden', JSON.stringify(h)); } catch (e) { } }
 function myGrinders(extra) {
   let reg = []; try { reg = JSON.parse(localStorage.getItem('pour.grinders') || '[]'); } catch (e) { }
-  const out = [], seen = new Set();
+  const out = [], seen = new Set(grHidden());
   for (const g of [...(extra || []), ...reg]) { const k = gKey(g); if (k && !seen.has(k)) { seen.add(k); out.push(String(g).trim()); } }
   return out;
 }
 function addMyGrinder(g) {
   g = String(g || '').trim(); if (!g) return;
+  if (grHidden().includes(gKey(g))) grHide(g, false);
   let reg = []; try { reg = JSON.parse(localStorage.getItem('pour.grinders') || '[]'); } catch (e) { }
   if (!reg.some(x => gKey(x) === gKey(g))) { reg.push(g); try { localStorage.setItem('pour.grinders', JSON.stringify(reg)); } catch (e) { } }
 }
@@ -1438,17 +1444,71 @@ function grinderOptions(cur, extra) {
   return (cur ? '' : '<option value="" selected>그라인더 고르기</option>') +
     (mine.length ? `<optgroup label="내 그라인더">${mine.map(opt).join('')}</optgroup>` : '') +
     (rest.length ? `<optgroup label="다른 그라인더">${rest.map(opt).join('')}</optgroup>` : '') +
-    '<option value="+">+ 새 그라인더 (이름 적기)</option>';
+    '<option value="+">+ 새 그라인더 (이름 적기)</option>' +
+    (mine.length ? '<option value="~">이름 바꾸기 · 지우기…</option>' : '');
 }
 /* select에 붙이기: 고르면 내 그라인더에 넣고 onPick(이름). '직접 입력'은 이름을 물어봄 */
 function bindGrinderSelect(sel, extra, onPick) {
   let last = sel.value;
   sel.onchange = () => {
     let v = sel.value;
+    if (v === '~') {
+      sel.value = last;
+      openGrinderMgr(typeof extra === 'function' ? extra : () => extra, map => {
+        const nv = last && map[gKey(last)] !== undefined ? map[gKey(last)] : last;
+        sel.innerHTML = grinderOptions(nv || '', typeof extra === 'function' ? extra() : extra);
+        if (nv !== last) { last = nv; onPick && onPick(nv); }
+      });
+      return;
+    }
     if (v === '+') { v = (prompt('그라인더 이름', '') || '').trim(); if (!v) { sel.value = last; return; } }
     addMyGrinder(v); sel.innerHTML = grinderOptions(v, typeof extra === 'function' ? extra() : extra); last = v;
     onPick && onPick(v);
   };
+}
+/* 3.04 그라인더 이름 바꾸기 · 지우기 (합치기 없음). 두 파일 같은 코드, 페이지마다 grPageCount(g)·grPageRename(old,new) */
+const grCfgKey = g => gKey(g).replace(/[\s\-_.·()\[\]/]+/g, '');
+async function grinderRenameAll(oldN, newN) {
+  const ko = gKey(oldN);
+  try { const reg = JSON.parse(localStorage.getItem('pour.grinders') || '[]') || []; const out = []; for (const x of reg) { const y = gKey(x) === ko ? newN : x; if (!out.some(z => gKey(z) === gKey(y))) out.push(y); } if (!out.some(z => gKey(z) === gKey(newN))) out.push(newN); localStorage.setItem('pour.grinders', JSON.stringify(out)); } catch (e) { }
+  grHide(oldN, false); grHide(newN, false);
+  try { const cfg = JSON.parse(localStorage.getItem('pour.grinderCfg') || '{}') || {}, co = grCfgKey(oldN), cn = grCfgKey(newN); let ch = false;
+    if (co !== cn) for (const k of Object.keys(cfg)) { const [a, b] = k.split('|'); if (a === co) { const nk = cn + '|' + (b || ''); if (!(nk in cfg)) cfg[nk] = cfg[k]; delete cfg[k]; ch = true; } }
+    if (ch) localStorage.setItem('pour.grinderCfg', JSON.stringify(cfg)); } catch (e) { }
+  await new Promise(res => { try { const rq = indexedDB.open('grindscope', 1); rq.onupgradeneeded = () => { try { rq.result.createObjectStore('records', { keyPath: 'id' }); } catch (_) { } };
+    rq.onerror = () => res(); rq.onsuccess = () => { try { const db = rq.result, st = db.transaction('records', 'readwrite').objectStore('records'), g = st.getAll();
+      g.onsuccess = () => { for (const r of g.result || []) if (r && gKey(r.grinder) === ko) { r.grinder = newN; st.put(r); } };
+      st.transaction.oncomplete = () => { db.close(); res(); }; st.transaction.onerror = () => { db.close(); res(); }; } catch (_) { res(); } }; } catch (_) { res(); } });
+  await grPageRename(oldN, newN);
+}
+function openGrinderMgr(extraFn, done) {
+  const map = {}, esc2 = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ov = document.createElement('div'); ov.className = 'grm-ov'; document.body.appendChild(ov);
+  const close = () => { ov.remove(); done && done(map); };
+  const draw = () => {
+    const list = myGrinders(extraFn ? extraFn() : []);
+    ov.innerHTML = `<div class="grm" role="dialog" aria-label="내 그라인더"><div class="grm-h"><b>내 그라인더</b><button type="button" class="grm-x" aria-label="닫기">✕</button></div>
+      <p class="grm-s">이름을 바꾸면 그 그라인더로 남긴 추출·입자 분석 기록도 같이 바뀌어요. 지우면 목록에서만 빠지고 기록은 남아요.</p>
+      ${list.length ? `<ul>${list.map((g, i) => { const n = grPageCount(g); return `<li><span><b>${esc2(g)}</b><small>${n ? '기록 ' + n + '개' : '기록 없음'}</small></span><button type="button" data-r="${i}">이름 바꾸기</button><button type="button" class="del" data-d="${i}">지우기</button></li>`; }).join('')}</ul>` : '<p class="grm-s">목록에 그라인더가 없어요</p>'}</div>`;
+    ov.querySelector('.grm-x').onclick = close;
+    ov.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+      const old = list[+b.dataset.r], nv = (prompt('새 이름', old) || '').trim();
+      if (!nv || nv === old) return;
+      if (gKey(nv) !== gKey(old) && myGrinders(extraFn ? extraFn() : []).concat(grHidden()).some(x => gKey(x) === gKey(nv))) { alert('이미 있는 이름이에요. 두 그라인더를 합치는 기능은 없어요.'); return; }
+      b.disabled = true; await grinderRenameAll(old, nv);
+      for (const k of Object.keys(map)) if (gKey(map[k]) === gKey(old)) map[k] = nv;
+      map[gKey(old)] = nv; draw();
+    });
+    ov.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+      const g = list[+b.dataset.d], n = grPageCount(g);
+      if (!confirm(`'${g}'를 목록에서 지울까요?` + (n ? `\n기록 ${n}개는 그대로 남아요.` : ''))) return;
+      grHide(g, true);
+      try { const reg = (JSON.parse(localStorage.getItem('pour.grinders') || '[]') || []).filter(x => gKey(x) !== gKey(g)); localStorage.setItem('pour.grinders', JSON.stringify(reg)); } catch (e) { }
+      draw();
+    });
+  };
+  ov.onclick = e => { if (e.target === ov) close(); };
+  draw();
 }
 /* 원두: 레시피북에 등록한 원두 목록(localStorage 'pourGuide.v1'의 beans)에서 고르기. 저장은 이름(beans)과 beanId */
 function pourBeans() { try { const o = JSON.parse(localStorage.getItem('pourGuide.v1') || '{}'); return Array.isArray(o.beans) ? o.beans : []; } catch (e) { return []; } }
@@ -1468,6 +1528,13 @@ function bindBeanSelect(sel) {
     if (!v) { sel.value = last; return; } sel.innerHTML = beanOptions(v); last = v; };
 }
 function recGrinders() { return Array.from(new Set(S.records.slice().sort((a, b) => b.ts - a.ts).map(r => (r.grinder || '').trim()).filter(Boolean))).concat(pourBrews().map(h => h.grinder).filter(Boolean)); }
+function grPageCount(g) { const k = gKey(g); return S.records.filter(r => gKey(r.grinder) === k).length + pourBrews().filter(h => gKey(h.grinder) === k).length; }
+async function grPageRename(o, n) {
+  const k = gKey(o);
+  try { const raw = localStorage.getItem('pourGuide.v1'); if (raw) { const d = JSON.parse(raw); let ch = false; (d.history || []).forEach(h => { if (gKey(h.grinder) === k) { h.grinder = n; ch = true; } }); if (d.flags && gKey(d.flags.grinder) === k) { d.flags.grinder = n; ch = true; } if (ch) { localStorage.setItem('pourGuide.v1', JSON.stringify(d)); localStorage.setItem('pourGuide.rev', 'g' + Date.now().toString(36)); } } } catch (e) { }
+  try { if (!memoryOnly && DB.db) S.records = await DB.all(); else S.records.forEach(r => { if (gKey(r.grinder) === k) r.grinder = n; }); } catch (e) { }
+  gsDirty(); refreshRecords();
+}
 function setGrinderSel(sel, v) { sel.innerHTML = grinderOptions(v || '', recGrinders()); }
 /* 레시피북(Pour Guide) 추출 기록 읽기: 같은 주소의 localStorage 'pourGuide.v1'. 통합 3단계 */
 function pourBrews() { try { const o = JSON.parse(localStorage.getItem('pourGuide.v1') || '{}'); return Array.isArray(o.history) ? o.history : []; } catch (e) { return []; } }
@@ -2343,8 +2410,8 @@ function renderRecords() {
       <img src="${r.thumb || ''}" alt="">
       <div class="meta"><b><span class="mtag ${r.method === 'sheet' ? 'sheet' : 'coaster'}">${r.method === 'sheet' ? '시트' : '코스터'}</span>${esc(metaLabel(r) || '(이름 없음)')}</b>
         <small>${[r.burr, r.beans].filter(Boolean).map(esc).join(' · ')}${r.burr || r.beans ? ' · ' : ''}${fmtDate(r.ts)}</small><br>
-        <small>D50 <b style="display:inline">${fmt(st.d50)}</b>µm · span ${fmt(st.span, 2)} · ${st.n}개${r.umPerPx ? ` · 1픽셀 ${r.umPerPx}µm${r.rescaled ? ' (고침)' : ''}` : r.merged && r.mergedFrom ? (() => { const u = r.mergedFrom.map(id => (S.records.find(x => x.id === id) || {}).umPerPx).filter(Boolean); return u.length ? ` · 1픽셀 ${u.join('/')}µm` : ''; })() : ''}</small>${r.merged ? `<br><small>🔗 ${r.merged}장 합침 · 장별 D50 ${fmt(Math.min(...r.parts.map(p => p.d50)))}–${fmt(Math.max(...r.parts.map(p => p.d50)))} · D10 ${fmt(Math.min(...r.parts.map(p => p.d10)))}–${fmt(Math.max(...r.parts.map(p => p.d10)))}µm</small>` : ''}
-        ${bw.length ? `<br><small class="pbw">☕ 이 분쇄로 내린 추출 ${bw.length}번 · 최근 ${esc(bw[0].name)} ${fmtT(bw[0].t)}${bw[0].endMin != null ? (bw[0].t < bw[0].endMin - 10 ? ' (빨리 끝남)' : bw[0].t > bw[0].endMax + 10 ? ' (늦게 끝남)' : ' (목표 안)') : ''}</small>` : ''}
+        <small>D50 <b style="display:inline">${fmt(st.d50)}</b>µm · span ${fmt(st.span, 2)} · ${st.n}개${r.umPerPx ? ` · 1픽셀 ${r.umPerPx}µm${r.rescaled ? ' (고침)' : ''}` : r.merged && r.mergedFrom ? (() => { const u = r.mergedFrom.map(id => (S.records.find(x => x.id === id) || {}).umPerPx).filter(Boolean); return u.length ? ` · 1픽셀 ${u.join('/')}µm` : ''; })() : ''}</small>${r.merged ? `<br><small>${r.merged}장 합침 · 장별 D50 ${fmt(Math.min(...r.parts.map(p => p.d50)))}–${fmt(Math.max(...r.parts.map(p => p.d50)))} · D10 ${fmt(Math.min(...r.parts.map(p => p.d10)))}–${fmt(Math.max(...r.parts.map(p => p.d10)))}µm</small>` : ''}
+        ${bw.length ? `<br><small class="pbw">이 분쇄로 내린 추출 ${bw.length}번 · 최근 ${esc(bw[0].name)} ${fmtT(bw[0].t)}${bw[0].endMin != null ? (bw[0].t < bw[0].endMin - 10 ? ' (빨리 끝남)' : bw[0].t > bw[0].endMax + 10 ? ' (늦게 끝남)' : ' (목표 안)') : ''}</small>` : ''}
         ${hasKids ? `<br><button type="button" class="kids" data-kids="${r.id}">${S.openMerged.has(r.id) ? '원본 접기 ▴' : `원본 ${r.merged}장 보기 ▾`}</button>` : ''}${child ? '<br><small class="childnote">합친 기록의 원본</small>' : ''}</div>
       <button class="btn" data-edit="1" title="편집">✎</button>
     </div>`;
@@ -2439,7 +2506,7 @@ function showDetail(r) {
   }).join('');
   const box = $('#modalBox'), m = $('#modal');
   box.className = 'box dbox';
-  box.innerHTML = `<h2>${esc(metaLabel(r) || '(이름 없음)')}${r.merged ? ` 🔗${r.merged}장` : ''}</h2>
+  box.innerHTML = `<h2>${esc(metaLabel(r) || '(이름 없음)')}${r.merged ? ` · ${r.merged}장 합침` : ''}</h2>
     <div class="dsub">${[sheet ? '인쇄 시트' : 'DiFluid 코스터', r.burr, r.beans, fmtDate(r.ts)].filter(Boolean).map(esc).join(' · ')}</div>
     ${r.thumb ? `<img src="${r.thumb}" alt="">` : ''}
     <div class="grid-stats">${statCard(fmt(st.d50) + ' µm', `D50 · ${grindBand(st.d50)}`, 'big')}${statCard(`${fmt(st.d10)}~${fmt(st.d90)}`, 'D10~D90 (µm)')}${statCard(`${fmt(st.span, 2)}`, `span · ${spanWord(st.span)}`)}${statCard(fmt(st.fines, 1) + '%', `미분 <${fu}µm`)}</div>
@@ -2447,7 +2514,7 @@ function showDetail(r) {
     ${r.merged ? `<div class="hint" style="margin-top:8px">${esc(mergedNote(r).replace(' ▲는 D50 위치예요.', ''))}</div>` : ''}
     ${r.note ? `<div class="hint" style="margin-top:8px">메모: ${esc(r.note)}</div>` : ''}
     <table class="kv pro-only">${kv('1픽셀', r.umPerPx ? r.umPerPx + ' µm' + (r.umPerPx > 60 ? ' (멀리서 찍음)' : '') : r.merged && r.mergedFrom ? r.mergedFrom.map(id => (S.records.find(x => x.id === id) || {}).umPerPx).filter(Boolean).join(' / ') + ' µm (원본 장별)' : '')}${kv('인쇄 배율', sheet && r.printScale ? (r.printScale * 100).toFixed(1) + '%' + (r.scaleBy && r.scaleBy.length ? ` (${esc(r.scaleBy.join('·'))})` : '') : '')}${kv('코스터 지름', !sheet && r.coasterMm ? r.coasterMm + ' mm' : '')}${kv('검출 민감도', r.T != null ? Math.round(r.T * 100) + '%' : '')}${kv('뭉침 분리', r.split != null ? Math.round(r.split * 100) : '')}${kv('입자', `포함 ${st.n}${r.nTotal ? ` / 검출 ${r.nTotal} (제외 ${r.nExcl || 0})` : ''}`)}${kv('평균 · D[3,2]', `${fmt(st.mean)} · ${fmt(st.d32)} µm`)}</table>
-    <h3>☕ 이 분쇄로 내린 추출 ${bw.length}번</h3>
+    <h3>이 분쇄로 내린 추출 ${bw.length}번</h3>
     ${bw.length ? `<ul>${brews}</ul>` : '<div class="hint">아직 없어요. 레시피북 준비 화면에서 같은 그라인더와 분쇄도를 고르면 여기에 모여요.</div>'}
     <div class="btns" style="margin-top:14px"><button class="btn" id="dCmp">이 기록 비교</button><button class="btn primary" id="dClose">닫기</button></div>`;
   m.classList.remove('hidden');
@@ -2521,7 +2588,7 @@ function mergedNote(r) {                        // 합친 기록: 장별 D50 차
 }
 function cmpSeries() {
   const recs = S.records.filter(r => S.sel.has(r.id)).sort((a, b) => a.ts - b.ts).slice(0, 8);
-  return recs.map((r, i) => ({ d: r.d, label: (metaLabel(r) || fmtDate(r.ts)) + (r.merged ? ` 🔗${r.merged}장` : ''), burr: r.burr || '', color: PALETTE[i % PALETTE.length], rec: r }));
+  return recs.map((r, i) => ({ d: r.d, label: (metaLabel(r) || fmtDate(r.ts)) + (r.merged ? ` · ${r.merged}장 합침` : ''), burr: r.burr || '', color: PALETTE[i % PALETTE.length], rec: r }));
 }
 // 비교 탭 그래프 설정: 기록이 1개이거나 표에서 하나를 누르면 그 기록만 막대 그래프로
 function cmpCfg(ser) {
@@ -3003,7 +3070,7 @@ $('#btnDot').onclick = async () => {
 for (const id of ['#fileCamera', '#filePick']) $(id).onchange = async e => {
   const inp = e.target, f = inp.files && inp.files[0];
   if (!f) return;
-  setStatus(`📥 파일 받음: ${f.name || '사진'} (${(f.size / 1048576).toFixed(1)}MB)`);
+  setStatus(`파일 받음: ${f.name || '사진'} (${(f.size / 1048576).toFixed(1)}MB)`);
   try { await loadFile(f); } finally { try { inp.value = ''; } catch (err) { } }   // 읽기가 끝난 뒤에 비움
 };
 const drop = $('#drop');
@@ -3123,7 +3190,7 @@ async function printSheet() {
   const canShare = !blocked && !!(navigator.canShare && navigator.canShare({ files: [file] }));   // 한 번 막힌 폰은 다음부터 저장만
   const m = $('#modal'), box = $('#modalBox');
   box.innerHTML = `<h2>인쇄 시트 PDF</h2><p>인쇄할 때 배율을 꼭 <b>실제 크기(100%)</b>, 용지는 <b>A4</b>로 골라 주세요. ‘페이지에 맞춤’으로 인쇄하면 크기가 줄어요. 인쇄한 뒤 눈금을 자로 재서 100mm인지 확인하면 좋아요.</p>
-    <div class="btns" style="margin-top:12px;flex-direction:column">${canShare ? '<button class="btn primary" id="pdfShare">📤 공유 · 프린터 앱으로 보내기</button>' : ''}<button class="btn${canShare ? '' : ' primary'}" id="pdfSave">📥 PDF 파일로 저장</button><button class="btn" id="pdfClose">닫기</button></div>`;
+    <div class="btns" style="margin-top:12px;flex-direction:column">${canShare ? '<button class="btn primary" id="pdfShare">'+ii('share')+'공유 · 프린터 앱으로 보내기</button>' : ''}<button class="btn${canShare ? '' : ' primary'}" id="pdfSave">${ii('download')}PDF 파일로 저장</button><button class="btn" id="pdfClose">닫기</button></div>`;
   m.classList.remove('hidden');
   const close = () => m.classList.add('hidden');
   $('#pdfClose').onclick = close; m.onclick = e => { if (e.target === m) close(); };
@@ -3414,14 +3481,14 @@ function showCalDone(scale, why) {
   box.innerHTML = why === 'card'
     ? `<div class="ck">카드로 인쇄물 확인</div>
        <p>카드를 카드 자리에 올리고<br><b style="display:inline;font-size:inherit">시트 전체</b>(네 귀퉁이 표식까지)를 찍어 주세요.<br>가루를 같이 올려 둬도 돼요.</p>
-       <button type="button" class="btn primary" id="calShot">📷 카드와 같이 찍기</button>`
+       <button type="button" class="btn primary" id="calShot">${ii('cam')}카드와 같이 찍기</button>`
     : scale
     ? `<div class="ck">${ck ? (same ? '✓ 같은 인쇄물이에요' : '✓ 인쇄 크기가 바뀌어 새로 등록했어요') : '✓ 인쇄 크기 등록 완료'}</div><b>${pct(scale)}</b><small>${ck ? `전에 등록한 ${pct(ck.prev)}와 ${(Math.abs(ck.diff) * 100).toFixed(1)}% ${same ? '차이 · 그대로 써요' : '차이 · 프린터나 배율 설정이 달라진 것 같아요'}` : `100mm → ${(scale * 100).toFixed(1)}mm로 인쇄됨 · 카드로 잼`}</small>
        <p>이제 네모 칸 안에 가루를 얇게 펴고<br><b style="display:inline;font-size:inherit">네모만 가까이</b> 찍어 주세요. 카드는 없어도 돼요.</p>
-       <button type="button" class="btn primary" id="calShot">📷 가루 찍기</button>`
+       <button type="button" class="btn primary" id="calShot">${ii('cam')}가루 찍기</button>`
     : `<div class="ck">가루가 보이지 않아요</div>
        <p>네모 칸 안에 가루를 얇게 펴고 다시 찍어 주세요.${sheetCal() ? '' : '<br>처음이면 카드를 카드 자리에 올리고 시트 전체를 찍어 인쇄 크기부터 등록해요.'}</p>
-       <button type="button" class="btn primary" id="calShot">📷 다시 찍기</button>`;
+       <button type="button" class="btn primary" id="calShot">${ii('cam')}다시 찍기</button>`;
   box.hidden = false;
   $('#calShot').onclick = () => $('#fileCamera').click();
   setStatus(why === 'card' ? '카드와 시트 전체를 찍어 인쇄물을 확인해 주세요' : scale ? `✓ 인쇄 크기 ${pct(scale)} ${ck ? '확인' : '등록'} · 가루를 찍어 주세요` : '⚠ 가루가 보이지 않아 결과를 내지 않았어요', why === 'card' ? '' : scale ? 'ok' : 'err');
@@ -3492,7 +3559,7 @@ function renderGuide() {
   $('#calLine').classList.toggle('dup', show && !cal);
   $('#status').dataset.quiet = show ? '1' : '';
 }
-$('#guideClose').onclick = () => { lsSet('gs_guide_off', '1'); renderGuide(); toast('안내를 닫았어요 · 📸 정확하게 찍는 법에서 다시 볼 수 있어요'); };
+$('#guideClose').onclick = () => { lsSet('gs_guide_off', '1'); renderGuide(); toast('안내를 닫았어요 · 정확하게 찍는 법에서 다시 볼 수 있어요'); };
 function switchTab(name) {
   $('#status').hidden = name !== 'analyze';
   for (const b of $$('nav.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === name);
@@ -3647,7 +3714,7 @@ function gdRenderDial() {
   if (GRD.val == null || GRD.val < g.min || GRD.val > g.max) GRD.val = g.pts.length ? g.pts[Math.floor((g.pts.length - 1) / 2)][0] : Math.round((g.min + g.max) / 2);
   chips.innerHTML = all.map(x => `<button type="button" role="tab" aria-selected="${x.k === g.k}" class="${x.k === g.k ? 'on' : ''}" data-gk="${esc(x.k)}">${esc(gdLabel(x))}<small>${x.pts.length}</small></button>`).join('');
   const um = g.curve ? g.curve.umAt(GRD.val) : null;
-  main.innerHTML = `<div class="gdhead"><b>${esc(gdLabel(g))}</b><button type="button" id="gdGear">⚙ 다이얼 범위</button></div>
+  main.innerHTML = `<div class="gdhead"><b>${esc(gdLabel(g))}</b><button type="button" id="gdGear">${ii('gear')}다이얼 범위</button></div>
     <div class="gdsub">다이얼 ${gdFmt(g.min, 1)}~${gdFmt(g.max, 1)}${g.sub > 1 ? ` · 숫자 사이 ${g.sub}칸` : ''} · 잰 분쇄도 ${g.pts.length}개${g.custom ? '' : ' · 범위는 자동'}</div>
     <div class="gdcfg" id="gdCfg"${GRD.cfgOpen ? '' : ' hidden'}>
       <div class="r3"><label>최소<input id="gdMin" inputmode="decimal" value="${g.min}"></label><label>최대<input id="gdMax" inputmode="decimal" value="${g.max}"></label><label>숫자 사이 칸<input id="gdSub" inputmode="numeric" value="${g.sub}"></label></div>
