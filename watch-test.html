@@ -30,17 +30,34 @@ label{display:flex;align-items:center;gap:8px;margin:8px 0}
 const SVC='c0ffee01-7a3b-4e2c-9f10-50c3a7e1d2b4',STATE='c0ffee02-7a3b-4e2c-9f10-50c3a7e1d2b4',CTRL='c0ffee04-7a3b-4e2c-9f10-50c3a7e1d2b4';
 const H={NONE:0,TICK:1,STOP:2,OVER:3,COUNT:4,DONE:5,DRAW_OK:7};
 const $=id=>document.getElementById(id);
-let dev=null,stC=null,ctC=null,busy=false,seq=0,run=null,pings={},rtts=[];
+let dev=null,stC=null,ctC=null,seq=0,run=null,pings={},rtts=[];
 const log=m=>{const l=$('log');l.textContent=new Date().toLocaleTimeString()+'  '+m+'\n'+l.textContent;};
 
-/* 블루투스 쓰기는 한 번에 하나만 (크롬은 겹치면 오류) */
+/* 블루투스 보내기 (2차): 한 번에 하나만 보내고, 밀리지 않게 "가장 최근 값"만 남김.
+   상태(0.1초마다)가 먼저, 글자는 바뀐 칸만 0.3초에 한 번까지. 진동은 다음 상태에 꼭 실음 */
 let chain=Promise.resolve();
 function q(fn){const p=chain.then(fn,fn);chain=p.catch(()=>{});return p;}
-async function sendState(b){if(!stC||busy)return false;busy=true;try{await q(()=>stC.writeValueWithoutResponse(b));return true;}catch(e){log('상태 보내기 실패: '+e.message);return false;}finally{busy=false;}}
-const enc=new TextEncoder(),lastText={};
-async function sendText(f,s){if(!stC||lastText[f]===s)return;lastText[f]=s;const t=enc.encode(s),b=new Uint8Array(2+t.length);b[0]=2;b[1]=f;b.set(t,2);
-  try{await q(()=>stC.writeValueWithResponse(b));}catch(e){log('글자 보내기 실패: '+e.message);}}
+const enc=new TextEncoder();
+let inflight=false,pendingState=null,pendingHaptic=0,lastTextAt=0,sent=0,drop=0,textTurn=false,lastTexts='',textDirty=false;
+/* 글자 세 칸(단계 이름 · 큰 안내 · 작은 안내)을 0x04 패킷 하나로 묶어 보냄 (칸 사이는 0x1F) */
+function setTexts(step,main,sub){const v=[step,main,sub].join('\x1f');if(v!==lastTexts){lastTexts=v;textDirty=true;}}
+function queueState(b){if(pendingState)drop++;pendingState=b;pump();}
+async function pump(){
+  if(inflight||!stC)return;
+  const textDue=textDirty&&performance.now()-lastTextAt>250;
+  let job=null;
+  if(textDue&&(textTurn||!pendingState)){textDirty=false;lastTextAt=performance.now();
+    const t=enc.encode(lastTexts),b=new Uint8Array(1+t.length);b[0]=4;b.set(t,1);job=()=>stC.writeValueWithResponse(b);}
+  else if(pendingState){const b=pendingState;pendingState=null;if(pendingHaptic){b[13]=pendingHaptic;pendingHaptic=0;}
+    job=()=>stC.writeValueWithoutResponse(b).then(()=>{sent++;});}
+  if(!job)return;
+  textTurn=!textTurn;inflight=true;
+  try{await q(job);}catch(e){log('보내기 실패: '+e.message);}finally{inflight=false;}
+  pump();
+}
 
+function onPong(e){const v=new Uint8Array(e.target.value.buffer);
+  if(v[0]===0x83){const id=v[1]|(v[2]<<8),t0=pings[id];if(t0!=null&&rtts.length<20){rtts.push(performance.now()-t0);delete pings[id];}}}
 $('bConn').onclick=async()=>{
   if(!navigator.bluetooth){alert('이 브라우저는 블루투스를 못 써요. 안드로이드 크롬에서 열어 주세요.');return;}
   try{
@@ -49,8 +66,7 @@ $('bConn').onclick=async()=>{
     $('st').textContent='연결 중…';
     const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
     stC=await svc.getCharacteristic(STATE);ctC=await svc.getCharacteristic(CTRL);
-    ctC.addEventListener('characteristicvaluechanged',e=>{const v=new Uint8Array(e.target.value.buffer);
-      if(v[0]===0x83){const id=v[1]|(v[2]<<8),t0=pings[id];if(t0!=null){rtts.push(performance.now()-t0);delete pings[id];}}});
+    ctC.removeEventListener('characteristicvaluechanged',onPong);ctC.addEventListener('characteristicvaluechanged',onPong);
     await ctC.startNotifications();
     const ver=new TextDecoder().decode(await stC.readValue());
     $('st').textContent='연결됨 · '+(dev.name||'워치')+' · '+ver;log('연결됨: '+ver);setBtns();
@@ -59,6 +75,7 @@ $('bConn').onclick=async()=>{
 function setBtns(){const on=!!stC;$('bPing').disabled=!on;$('bRun').disabled=!on||!!run;$('bStop').disabled=!run;}
 
 $('bPing').onclick=async()=>{
+  if(run){log('가상 추출 중에는 핑을 재지 않아요');return;}
   rtts=[];pings={};
   for(let i=0;i<20;i++){const b=new Uint8Array([3,i&255,i>>8,0,0]);pings[i]=performance.now();
     try{await q(()=>stC.writeValueWithResponse(b));}catch(e){log('핑 실패: '+e.message);break;}await new Promise(r=>setTimeout(r,100));}
@@ -112,19 +129,17 @@ function pack(f,t){
   b[7]=tg&255;b[8]=tg>>8;b[9]=tm&255;b[10]=(tm>>8)&255;b[11]=Math.round(f.ring*255);b[12]=Math.min(255,Math.round(f.flow*10));
   b[13]=f.haptic;b[14]=seq&255;b[15]=seq>>8;return b;
 }
-let pendingHaptic=0;
 $('bRun').onclick=()=>{
-  const sp=$('fast').checked?2:1,t0=performance.now()+READY*1000/sp;let last=performance.now(),sent=0,drop=0;
-  prevM=null;flow=0;lastW=0;for(const k in lastText)delete lastText[k];
+  const sp=$('fast').checked?2:1,t0=performance.now()+READY*1000/sp;let last=performance.now();
+  prevM=null;flow=0;lastW=0;sent=0;drop=0;lastTexts='';textDirty=false;
   log('가상 추출 시작'+(sp>1?' (2배)':''));
-  run=setInterval(async()=>{
+  run=setInterval(()=>{
     const now=performance.now(),t=(now-t0)/1000*sp,f=frame(t,(now-last)/1000*sp);last=now;
-    if(f.haptic)pendingHaptic=f.haptic;   // 이번 프레임이 못 나가도 진동은 다음 프레임에 실어 보냄
-    $('now').textContent=`${f.stepName||'-'}\n${f.m.w.toFixed(1)}g · ${f.cm} · ${f.cs}\n보냄 ${sent} · 바빠서 건너뜀 ${drop}`;
-    await sendText(2,f.stepName);await sendText(0,f.cm);await sendText(1,f.cs);
-    f.haptic=pendingHaptic;
-    if(await sendState(pack(f,t))){sent++;pendingHaptic=0;}else drop++;
-    if(f.m.phase===5&&t>DONE_AT+3){clearInterval(run);run=null;setBtns();log('가상 추출 끝');}
+    if(f.haptic)pendingHaptic=f.haptic;
+    setTexts(f.stepName,f.cm,f.cs);
+    f.haptic=0;queueState(pack(f,t));
+    $('now').textContent=`${f.stepName||'-'}\n${f.m.w.toFixed(1)}g · ${f.cm} · ${f.cs}\n보냄 ${sent} · 새 값으로 바뀌어 건너뜀 ${drop}`;
+    if(f.m.phase===5&&t>DONE_AT+3){clearInterval(run);run=null;setBtns();log(`가상 추출 끝 · 보냄 ${sent} · 건너뜀 ${drop}`);}
   },100);
   setBtns();
 };
