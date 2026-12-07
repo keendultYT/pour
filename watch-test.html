@@ -76,10 +76,12 @@ function setBtns(){const on=!!stC;$('bPing').disabled=!on;$('bRun').disabled=!on
 
 $('bPing').onclick=async()=>{
   if(run){log('가상 추출 중에는 핑을 재지 않아요');return;}
-  rtts=[];pings={};
+  rtts=[];pings={};const btn=$('bPing');btn.disabled=true;btn.textContent='재는 중…';
+  try{
   for(let i=0;i<20;i++){const b=new Uint8Array([3,i&255,i>>8,0,0]);pings[i]=performance.now();
     try{await q(()=>stC.writeValueWithResponse(b));}catch(e){log('핑 실패: '+e.message);break;}await new Promise(r=>setTimeout(r,100));}
   await new Promise(r=>setTimeout(r,500));
+  }finally{btn.textContent='왕복 시간 재기 (핑 20번)';setBtns();}
   if(!rtts.length){log('퐁을 못 받았어요');return;}
   const s=rtts.slice().sort((a,b)=>a-b);
   log(`왕복 ${rtts.length}/20 · 가운데 ${s[s.length>>1].toFixed(0)}ms · 최소 ${s[0].toFixed(0)}ms · 최대 ${s[s.length-1].toFixed(0)}ms`);
