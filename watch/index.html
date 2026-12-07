@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d10">
+<title>Pour 워치 (시험판) · 설치 안내</title>
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:Pretendard;src:url(../fonts/pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0b0d10;--card:#14181d;--line:#222831;--txt:#eef1f5;--sub:#a3adbb;--acc:#ff8a1f;--teal:#2dd4bf;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Pretendard,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+header img{width:56px;height:56px;border-radius:50%}
+h1{font-size:26px;line-height:1.25;margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid rgba(255,138,31,.45);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:3px}
+p.lead{color:var(--sub);margin:12px 0 22px}
+h2{font-size:19px;margin:34px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;background:var(--acc);color:#14171c;font-weight:800;font-size:17px;text-decoration:none;margin:6px 0 8px}
+.meta{font-size:13px;color:var(--sub);text-align:center}
+ol{margin:0;padding-left:22px}ol li{margin:6px 0}
+ol li::marker{color:var(--acc);font-weight:700}
+ul{margin:0;padding-left:20px}ul li{margin:4px 0}
+b{color:#fff}
+.path{font-weight:700;color:#fff;background:rgba(255,255,255,.07);border-radius:6px;padding:0 6px;white-space:nowrap}
+.note{font-size:14px;color:var(--sub);margin-top:8px}
+.warn{border-color:rgba(251,191,36,.35)}
+.warn strong{color:var(--amber)}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,138,31,.16);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:15px;margin-top:2px}
+.step h3{font-size:17px;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td:first-child{white-space:nowrap;color:var(--sub);padding-right:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:#6b7684;text-align:center}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="../icon-192.png" alt="">
+  <h1>Pour 워치<span class="tag">시험판</span></h1>
+</header>
+<p class="lead">추출하는 동안 Pour 화면을 손목으로 옮겨요. 무게, 시간, 유량이 워치에 나오고, 멈출 때·초과했을 때·다음 푸어 5초 전에 진동으로 알려줘요.</p>
+
+<div class="card">
+  <a class="dl" href="pour-watch-0.6.apk" download>APK 내려받기</a>
+  <div class="meta">버전 0.6 · 2.0MB · Wear OS 3 이상</div>
+</div>
+
+<h2>이런 구조예요</h2>
+<div class="card">
+  <p style="margin:0">저울 → <b>폰의 Pour</b> → <b>워치</b></p>
+  <p class="note">저울은 지금처럼 폰의 Pour에 연결하고, Pour가 추출 상태를 워치로 보내요. 레시피·기록·저울 연결은 모두 Pour가 그대로 해요.</p>
+</div>
+
+<h2>준비물</h2>
+<div class="card">
+  <ul>
+    <li><b>Wear OS 워치</b> · 갤럭시 워치4 이후 (워치4에서 확인했어요)</li>
+    <li><b>안드로이드 폰</b> · 크롬에서 Pour를 쓰는 폰</li>
+    <li>폰과 워치가 <b>같은 와이파이</b>에 연결 (설치할 때만)</li>
+  </ul>
+  <p class="note">아이폰, 갤럭시 Fit 같은 밴드는 안 돼요.</p>
+</div>
+
+<h2>워치에 설치하기</h2>
+
+<div class="card step"><div class="num">1</div><div>
+  <h3>워치 개발자 모드 켜기</h3>
+  <p style="margin:0"><b>워치 본체</b>에서 <span class="path">설정 → 워치 정보 → 소프트웨어 정보</span>로 들어가 <b>소프트웨어 버전</b>을 빠르게 7번 누르세요.</p>
+  <p class="note">폰의 Galaxy Wearable 앱 안에서 누르면 반응이 없어요. 꼭 워치에서 눌러야 해요. 아무 표시가 없어도 설정 맨 아래에 '개발자 옵션'이 생겼으면 된 거예요.</p>
+</div></div>
+
+<div class="card step"><div class="num">2</div><div>
+  <h3>무선 디버깅 켜기</h3>
+  <p style="margin:0"><span class="path">설정 → 개발자 옵션</span>에서 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 켜세요. 무선 디버깅 화면에 나오는 <b>IP 주소</b>를 봐 두세요.</p>
+  <p class="note">워치를 와이파이에 직접 연결해 두세요: <span class="path">설정 → 연결 → Wi-Fi</span></p>
+</div></div>
+
+<div class="card step"><div class="num">3</div><div>
+  <h3>폰에 Wear Installer 2 설치</h3>
+  <p style="margin:0">플레이 스토어에서 <b>Wear Installer 2</b>를 설치하고, 위의 <b>APK 내려받기</b>로 파일을 폰에 받아 두세요.</p>
+</div></div>
+
+<div class="card step"><div class="num">4</div><div>
+  <h3>워치와 짝 맺기</h3>
+  <ol>
+    <li>Wear Installer 2 첫 화면의 IP 칸에 워치의 <b>IP 주소만</b> 넣어요. (예: 192.168.0.23)</li>
+    <li><b>Pair</b> (또는 Wear OS 3+ Pairing) 버튼을 눌러요.</li>
+    <li>워치의 무선 디버깅 화면에서 <b>새 기기 페어링</b>을 누르면 6자리 코드와 포트가 나와요.</li>
+    <li>그 <b>포트</b>와 <b>코드</b>를 Wear Installer 2에 넣어요.</li>
+    <li>워치에 '디버깅 허용?'이 뜨면 허용을 눌러요.</li>
+  </ol>
+  <p class="note">앱이 포트를 하나 더 물어보면, 무선 디버깅 첫 화면(IP 옆)의 포트를 넣으세요. 페어링 포트와 달라요.</p>
+</div></div>
+
+<div class="card step"><div class="num">5</div><div>
+  <h3>설치</h3>
+  <p style="margin:0"><b>Custom APK</b> (또는 Install APK) → 받아 둔 <b>pour-watch-0.6.apk</b> 선택 → <b>Install</b>. Success가 뜨면 끝이에요.</p>
+  <p class="note">설치가 끝나면 배터리를 위해 워치의 무선 디버깅은 꺼 두셔도 돼요.</p>
+</div></div>
+
+<h2>Pour와 연결하기</h2>
+
+<div class="card step"><div class="num">1</div><div>
+  <h3>Pour에서 워치 연결 켜기</h3>
+  <p style="margin:0">아직 시험 기능이라 숨겨져 있어요. Pour <b>홈 화면 맨 아래 버전 줄</b>(Pour v3.xx · 마지막 수정…)을 빠르게 <b>7번</b> 누르면 "워치 연결(시험)을 켰어요"가 떠요.</p>
+</div></div>
+
+<div class="card step"><div class="num">2</div><div>
+  <h3>워치 앱 켜기</h3>
+  <p style="margin:0">워치에서 <b>Pour 워치 (시험)</b>을 여세요. 처음 한 번 블루투스 권한을 허용하면, Pour 로고에 물이 차오르는 애니메이션이 반복돼요. 연결을 기다리는 중이라는 뜻이에요.</p>
+</div></div>
+
+<div class="card step"><div class="num">3</div><div>
+  <h3>연결</h3>
+  <p style="margin:0">Pour에서 레시피를 고르고 추출 화면으로 가면 저울 버튼 옆에 <b>워치</b> 버튼이 생겨요. 저울을 먼저 연결하고, 워치 버튼을 눌러 목록에서 워치를 고르세요. 워치가 톡 울리고 계기판으로 바뀌면 끝이에요.</p>
+</div></div>
+
+<h2>워치에서 보이는 것</h2>
+<div class="card">
+  <table>
+    <tr><td>가운데</td><td>무게 · 그 아래 시간 | 유량</td></tr>
+    <tr><td>차오르는 물</td><td>이번 푸어 목표(점선)까지 얼마나 찼는지</td></tr>
+    <tr><td>바깥 링</td><td>청록 붓는 중 · 노랑 기다림 · 주황 초과 · 하늘 드로다운 · 초록 완료</td></tr>
+    <tr><td>카운트다운</td><td>다음 푸어 5초 전부터 숫자 5 → 1</td></tr>
+    <tr><td>완료</td><td>무게 그래프 위에 최종 무게 · 총 시간 | 평균 유량</td></tr>
+  </table>
+</div>
+
+<h2>진동</h2>
+<div class="card">
+  <table>
+    <tr><td>짧게 1번</td><td>푸어 시작</td></tr>
+    <tr><td>길게 1번</td><td>목표 직전 · 멈추세요</td></tr>
+    <tr><td>짧게 3번</td><td>목표 초과</td></tr>
+    <tr><td>톡 · 톡 · 톡</td><td>다음 푸어 카운트다운</td></tr>
+    <tr><td>짧게 2번</td><td>드로다운 목표 시간에 들어옴</td></tr>
+    <tr><td>길게 2번</td><td>추출 완료</td></tr>
+  </table>
+</div>
+
+<h2>자주 묻는 것</h2>
+<div class="card">
+  <details><summary>목록에 워치가 안 보여요</summary><p>워치에서 Pour 워치 앱이 열려 있어야 해요(물이 차오르는 애니메이션). 앱을 껐다 켠 뒤 다시 눌러 보세요. 크롬이 '근처 기기' 권한을 물으면 허용하세요.</p></details>
+  <details><summary>추출 중에 워치 연결이 끊겼어요</summary><p>Pour 추출은 그대로 계속돼요. 워치 버튼을 다시 눌러 연결하면 이어서 보여요.</p></details>
+  <details><summary>새 버전은 어떻게 받나요?</summary><p>이 페이지에서 새 APK를 받아 같은 방법으로 설치하면 덮어써져요. 지우지 않아도 돼요.</p></details>
+  <details><summary>설치가 '서명이 다르다'며 실패해요</summary><p>예전 시험 버전이 깔려 있는 경우예요. 워치에서 Pour 워치 (시험)을 지우고 다시 설치하세요.</p></details>
+  <details><summary>워치 연결 기능을 다시 숨기고 싶어요</summary><p>Pour 홈 맨 아래 버전 줄을 다시 7번 누르면 꺼져요.</p></details>
+</div>
+
+<div class="card warn" style="margin-top:28px">
+  <p style="margin:0"><strong>시험판이에요.</strong> 갤럭시 워치4에서만 확인했어요. 다른 워치에서는 안 될 수도 있어요. 추출 중에 손목을 보느라 뜨거운 물에 다치지 않게 조심하세요.</p>
+</div>
+
+<footer>Pour · 킨덜트 · <a href="../">Pour로 돌아가기</a></footer>
+</main>
+</body>
+</html>
