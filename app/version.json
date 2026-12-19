@@ -1,10 +1,10 @@
 {
  "phone": {
-  "code": 1,
-  "name": "1.0",
-  "url": "pour-1.0.apk",
-  "sha256": "56ab1126a145335385923c5acf108a370a1be3dbda9cc65a94e8b83bfb3dacdc",
-  "size": 4553581,
-  "notes": "첫 배포판"
+  "code": 2,
+  "name": "1.1",
+  "url": "pour-1.1.apk",
+  "sha256": "89a474b71636392735d379a9cbe714ff88b3d8118b62d6433a795ddefc04b0e7",
+  "size": 6287027,
+  "notes": "구글 드라이브 백업이 앱 안에서 돼요"
  }
 }
