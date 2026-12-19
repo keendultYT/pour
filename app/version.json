@@ -1,0 +1,10 @@
+{
+ "phone": {
+  "code": 1,
+  "name": "1.0",
+  "url": "pour-1.0.apk",
+  "sha256": "56ab1126a145335385923c5acf108a370a1be3dbda9cc65a94e8b83bfb3dacdc",
+  "size": 4553581,
+  "notes": "첫 배포판"
+ }
+}
