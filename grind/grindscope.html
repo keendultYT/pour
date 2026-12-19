@@ -24,7 +24,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
-<script>if(/SamsungBrowser/.test(navigator.userAgent))document.documentElement.classList.add("ssd")</script><script>(function(){var d=document.documentElement,t="0",c="";try{t=localStorage.getItem("pour_theme");c=localStorage.getItem("pour_scheme")||""}catch(e){}d.dataset.pt=/^(0|5|6|7|8|9|g1|s1)$/.test(t)?t:"0";if(c==="dark"||c==="light"){d.dataset.cs=c;d.dataset.theme=c}})()</script>
+<script>if(/SamsungBrowser/.test(navigator.userAgent))document.documentElement.classList.add("ssd")</script><script>(function(){var d=document.documentElement,t="0",c="";try{t=localStorage.getItem("pour_theme");c=localStorage.getItem("pour_scheme")||""}catch(e){}d.dataset.pt="0";if(c==="dark"||c==="light"){d.dataset.cs=c;d.dataset.theme=c}})()</script><script>/* 3.46 포인트 색 (플레이버 휠): localStorage pour_acc {hex,name,grp} → 어둡게·밝게 버튼 색과 글자색을 만들어 --pt-hi/--pt-btn 덮어씀. 두 페이지 공통 */window.pourAcc=function(){var d=document.documentElement,s=document.getElementById("pourAcc"),j=null;try{j=JSON.parse(localStorage.getItem("pour_acc")||"null")}catch(e){}if(!j||!/^#[0-9a-f]{6}$/i.test(j.hex||"")){if(s)s.remove();delete d.dataset.acc;return}var r=[1,3,5].map(function(i){return parseInt(j.hex.slice(i,i+2),16)/255}),M=Math.max.apply(0,r),m=Math.min.apply(0,r),l=(M+m)/2,h=0,S=0;if(M!==m){var dd=M-m;S=l>.5?dd/(2-M-m):dd/(M+m);h=M===r[0]?(r[1]-r[2])/dd+(r[1]<r[2]?6:0):M===r[1]?(r[2]-r[0])/dd+2:(r[0]-r[1])/dd+4;h*=60}S=Math.min(Math.max(S,.55),.95);function hx(L){var f=function(n){var k=(n+h/30)%12,a=S*Math.min(L,1-L);return L-a*Math.max(-1,Math.min(k-3,9-k,1))};return"#"+[f(0),f(8),f(4)].map(function(x){return("0"+Math.round(x*255).toString(16)).slice(-2)}).join("")}function lu(c){var v=[1,3,5].map(function(i){var x=parseInt(c.slice(i,i+2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}function ink(c){var a=lu(c),k=lu("#14171c");return (a+.05)/(k+.05)>=1.05/(a+.05)?"#14171c":"#ffffff"}function cl(x,a,b){return Math.min(Math.max(x,a),b)}var D=hx(cl(l,.52,.64)),Lh=hx(cl(l,.36,.46)),Lb=hx(cl(l,.44,.54)),v=function(hi,b){return"--pt-hi:"+hi+";--pt-hiink:"+ink(hi)+";--pt-btn:"+b+";--pt-btnink:"+ink(b)+";--acc:"+hi+";--acc-ink:"+ink(hi)+";--btn:"+b+";--btn-ink:"+ink(b)},css=":root[data-pt][data-acc]{"+v(D,D)+"}@media (prefers-color-scheme:light){:root[data-pt][data-acc]:not([data-cs=dark]){"+v(Lh,Lb)+"}}:root[data-pt][data-acc][data-cs=light]{"+v(Lh,Lb)+"}";if(!s){s=document.createElement("style");s.id="pourAcc";document.head.appendChild(s)}s.textContent=css;d.dataset.acc="1"};try{pourAcc()}catch(e){}addEventListener("storage",function(e){if(e.key==="pour_acc")pourAcc()});addEventListener("pageshow",function(){try{pourAcc()}catch(e){}});</script>
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,7 +35,7 @@
 :root{
   --bk-r:#047857; --bk-g:#2563eb;
   /* Pour 공통 색 (통합 2단계): 폰 설정이 밝으면 밝게, 어두우면 Pour Guide와 같은 어두운 색 */
-  --bg:#f4f5f7; --panel:#ffffff; --ink:#101418; --mute:#5d6875; --line:#dde1e7;
+  --bg:#f4f5f7; --panel:#ffffff; --ink:#0a0c0f; --mute:#4a5260; --line:#d6dbe2;
   --accent:#0f766e; --accent-ink:#ffffff; --good:#047857; --warn:#b45309; --bad:#dc2626;
   --grid:#e6e9ee; --chartbg:#ffffff; --raise:#e4e7ec;
   --radius:14px;
@@ -348,6 +348,57 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(110px + env(safe-area-inset-bottom))}
 #status{padding-top:0}
 #status[data-quiet="1"][data-idle="1"]{display:none}
+/* 3.47 디자인 정리 (DESIGN.md 계측기) */
+.panel{border-radius:12px}
+.panel h2,.tips summary,header h1{font-weight:600}
+.btn{font-weight:500;border-color:var(--line);background:transparent;border-radius:12px}
+.btn.primary{font-weight:600}
+.seg button{font-weight:500}
+.seg button[aria-pressed="true"],.srcmode .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:600}
+.calline,.calline.todo{background:var(--bg);border:1px solid var(--line)}
+.grid-stats{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{border-radius:0}.stat b{font-weight:500;font-variant-numeric:tabular-nums}
+.es-top>b{font-weight:500;font-variant-numeric:tabular-nums}
+.gsteps li::before{font-weight:500;border:0;width:auto;height:auto;display:block;top:9px}
+.gsteps li.done::before{background:none;color:var(--good)}
+.mtag{font-weight:500;background:none!important;padding:0;border-radius:0}
+.gdrow .nm,.gdrow .v,table.cmp tr.nm .lb,.caldone .ck{font-weight:600}
+.gdrow .v{font-weight:500}
+.probtn,.swc{font-weight:600}
+.probtn{border-width:1px;border-color:var(--line)}
+html.pro .probtn{border-color:var(--accent);color:var(--accent);background:transparent}
+nav.tabs button{font-weight:500}
+/* 3.48 글자 진하게 */
+body{font-weight:500}
+.stat b,.es-top>b{font-weight:600}
+/* 3.49 모든 기능은 제목 아래 줄 */
+.gsub{display:flex;align-items:center;gap:8px;padding:0 16px 6px;max-width:980px;margin:0 auto}.gsub .probtn{margin-left:0;height:28px;font-size:12px}
+/* 3.56 네 권 배치 (레시피북과 같이): 제목 POUR, 칸은 그 아래 밑줄 탭, 촬영은 탭 줄 오른쪽 끝 아이콘, 아래 고정 탭바 = 저울·레시피북·입자 분석·커핑 */
+header.ttlh h1.gtt{color:var(--ink)}
+.gsub[hidden]{display:none}
+.segwrap{position:static;max-width:980px;margin:0 auto;padding:0 16px;pointer-events:auto}
+nav.tabs{max-width:none;margin:0 0 8px;padding:0;display:flex;align-items:flex-end;gap:18px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+nav.tabs button{flex:none;height:auto;display:block;padding:6px 0 8px;font-size:15px;font-weight:500;color:var(--mute);background:none;border-radius:0;white-space:nowrap}
+nav.tabs button em{display:none}
+nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+nav.tabs button[data-tab][aria-selected="true"]::before{display:none}
+nav.tabs .cnt{font-size:11px;font-weight:500}
+nav.tabs .mid{order:9;flex:none;height:auto;margin-left:auto;padding:4px 2px 8px;color:var(--mute);display:grid;place-items:center}
+nav.tabs .mid svg{width:22px;height:22px;display:block}
+@media (max-width:350px){nav.tabs{gap:13px}nav.tabs button{font-size:14px}}
+.gbks{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);z-index:30;display:flex;align-items:flex-end;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gbks a{flex:1;min-width:0;height:38px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font-size:11px;font-weight:500;position:relative;text-decoration:none;white-space:nowrap}
+.gbks a em{display:block;width:22px;height:22px;margin-top:-3px}.gbks a em svg{width:100%;height:100%;display:block}
+.gbks a.on{color:var(--ink)}.gbks a.on em{color:var(--accent)}
+.gbks a.on::before{content:"";position:absolute;top:-8px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+/* 3.57 레시피북·저울·커핑과 같은 머리: 위 여백 14px · 제목 줄 40px · 탭 바로 아래 · 탭 글자 줄 20px · 아래 12px */
+header.ttlh{padding-top:14px;padding-bottom:0;min-height:0}
+header.ttlh h1.gtt{line-height:40px;height:40px}
+nav.tabs{margin:0 0 12px}nav.tabs button{line-height:20px}
+main{padding-top:0}
+header.ttlh{height:54px;box-sizing:border-box;padding-top:14px;padding-bottom:0;display:flex;align-items:center}header.ttlh h1.gtt{display:block;height:40px;line-height:40px;margin:0}
+nav.tabs button{height:34px;box-sizing:border-box}
+nav.tabs button>span{display:inline;line-height:20px}nav.tabs .cnt{line-height:1}nav.tabs .mid{padding:6px 2px 8px;line-height:0}nav.tabs .mid svg{width:20px;height:20px}
 html[data-pt="0"]{--pt-hi:#ff8a1f;--pt-hiink:#14171c;--pt-bg:#0b0d10;--pt-card:#14181d;--pt-well:#0f1318;--pt-raise:#1d232b;--pt-chip:#232b35;--pt-l1:#222831;--pt-l2:#2a323d;--pt-l3:#3b4656;--pt-txt:#eef1f5;--pt-t1:#e5e7eb;--pt-t2:#cbd5e1;--pt-sub:#a3adbb;--pt-acc:#2dd4bf;--pt-accline:#2f6b55;--pt-btn:#ff8a1f;--pt-btnink:#14171c;--pt-bkr:#34d399;--pt-bkg:#60a5fa;--pt-togon:#fbbf24}
 html[data-pt="5"]{--pt-hi:#4aa3ff;--pt-hiink:#062520;--pt-bg:#0b0b0b;--pt-card:#141414;--pt-well:#101010;--pt-raise:#1e1e1e;--pt-chip:#232323;--pt-l1:#242424;--pt-l2:#2a2a2a;--pt-l3:#3a3a3a;--pt-txt:#f5f5f5;--pt-t1:#ececec;--pt-t2:#cfcfcf;--pt-sub:#a0a0a0;--pt-acc:#4aa3ff;--pt-accline:#3a3a3a;--pt-btn:#303030;--pt-btnink:#f5f5f5;--pt-bkr:#f5f5f5;--pt-bkg:#f5f5f5;--pt-togon:#f5f5f5}
 html[data-pt="6"]{--pt-hi:#b9b0e2;--pt-hiink:#062520;--pt-bg:#1b1621;--pt-card:#251f2d;--pt-well:#201a27;--pt-raise:#2e2738;--pt-chip:#342c3f;--pt-l1:#2d2637;--pt-l2:#3a3146;--pt-l3:#4f4462;--pt-txt:#efeef3;--pt-t1:#e5e3ec;--pt-t2:#cbc6d8;--pt-sub:#aaa3bc;--pt-acc:#b9b0e2;--pt-accline:#594d7c;--pt-btn:#7b6cb8;--pt-btnink:#ffffff;--pt-bkr:#cdb47c;--pt-bkg:#b9b0e2;--pt-togon:#cdb47c}
@@ -357,7 +408,7 @@ html[data-pt="9"]{--pt-hi:#4fc3a1;--pt-hiink:#062520;--pt-bg:#141416;--pt-card:#
 html[data-pt="g1"]{--pt-hi:#ff8a1f;--pt-hiink:#14171c;--pt-bg:#0f1012;--pt-card:#17191c;--pt-well:#131417;--pt-raise:#1d2023;--pt-chip:#24272b;--pt-l1:#212327;--pt-l2:#2b2e33;--pt-l3:#3d4148;--pt-txt:#eceef0;--pt-t1:#e3e5e8;--pt-t2:#c3c7cc;--pt-sub:#9ba1a8;--pt-acc:#2dd4bf;--pt-accline:#2f6b55;--pt-btn:#ff8a1f;--pt-btnink:#14171c;--pt-bkr:#ff8a1f;--pt-bkg:#4a8cff;--pt-togon:#fbbf24}
 html[data-pt="s1"]{--pt-hi:#3fe0d0;--pt-hiink:#062520;--pt-bg:#120b1d;--pt-card:#1b1229;--pt-well:#170f23;--pt-raise:#241835;--pt-chip:#2b1d3f;--pt-l1:#2a1c3c;--pt-l2:#352449;--pt-l3:#4c3566;--pt-txt:#fbefff;--pt-t1:#f2e3f8;--pt-t2:#d8c4e2;--pt-sub:#b49dc4;--pt-acc:#3fe0d0;--pt-accline:#4a2f6b;--pt-btn:#d93a8a;--pt-btnink:#ffffff;--pt-bkr:#ff5fa8;--pt-bkg:#3fe0d0;--pt-togon:#ffa24c}
 @media (prefers-color-scheme:light){
-html[data-pt="0"]:not([data-cs="dark"]){--pt-hi:#c2620a;--pt-hiink:#ffffff;--pt-bg:#f4f5f7;--pt-card:#ffffff;--pt-well:#eef0f3;--pt-raise:#eceef2;--pt-chip:#e4e7ec;--pt-l1:#dde1e7;--pt-l2:#d3d8df;--pt-l3:#bfc6d0;--pt-txt:#101418;--pt-t1:#1f2630;--pt-t2:#3a4452;--pt-sub:#5d6875;--pt-acc:#0f766e;--pt-accline:#86c9ae;--pt-btn:#f07c12;--pt-btnink:#14171c;--pt-bkr:#047857;--pt-bkg:#2563eb;--pt-togon:#b45309}
+html[data-pt="0"]:not([data-cs="dark"]){--pt-hi:#c2620a;--pt-hiink:#ffffff;--pt-bg:#f4f5f7;--pt-card:#ffffff;--pt-well:#f3f4f6;--pt-raise:#eceef2;--pt-chip:#e4e7ec;--pt-l1:#d6dbe2;--pt-l2:#c9cfd8;--pt-l3:#b3bbc6;--pt-txt:#0a0c0f;--pt-t1:#12161c;--pt-t2:#262e39;--pt-sub:#4a5260;--pt-acc:#0f766e;--pt-accline:#86c9ae;--pt-btn:#f07c12;--pt-btnink:#14171c;--pt-bkr:#047857;--pt-bkg:#2563eb;--pt-togon:#b45309}
 html[data-pt="5"]:not([data-cs="dark"]){--pt-hi:#1a6fd8;--pt-hiink:#ffffff;--pt-bg:#fafafa;--pt-card:#ffffff;--pt-well:#f3f3f3;--pt-raise:#f0f0f0;--pt-chip:#e8e8e8;--pt-l1:#e3e3e3;--pt-l2:#d6d6d6;--pt-l3:#bdbdbd;--pt-txt:#0b0b0b;--pt-t1:#161616;--pt-t2:#333333;--pt-sub:#5e5e5e;--pt-acc:#1a6fd8;--pt-accline:#cfcfcf;--pt-btn:#0b0b0b;--pt-btnink:#ffffff;--pt-bkr:#0b0b0b;--pt-bkg:#0b0b0b;--pt-togon:#0b0b0b}
 html[data-pt="6"]:not([data-cs="dark"]){--pt-hi:#5b4b94;--pt-hiink:#ffffff;--pt-bg:#efeef2;--pt-card:#fbfbfc;--pt-well:#e8e7ee;--pt-raise:#e2e0ea;--pt-chip:#dcd8e9;--pt-l1:#dcdae3;--pt-l2:#cfcbdb;--pt-l3:#b5afc8;--pt-txt:#1d1824;--pt-t1:#272130;--pt-t2:#3f3850;--pt-sub:#645c75;--pt-acc:#5b4b94;--pt-accline:#c4bce0;--pt-btn:#221d29;--pt-btnink:#f3f1f7;--pt-bkr:#8a6d33;--pt-bkg:#5b4b94;--pt-togon:#3a2f45}
 html[data-pt="7"]:not([data-cs="dark"]){--pt-hi:#4f6b63;--pt-hiink:#ffffff;--pt-bg:#ebe7dc;--pt-card:#f7f4ec;--pt-well:#e4dfd2;--pt-raise:#ddd8ca;--pt-chip:#c9cdc4;--pt-l1:#d6d1c3;--pt-l2:#c9c3b4;--pt-l3:#ada795;--pt-txt:#2a2b28;--pt-t1:#33342f;--pt-t2:#4a4b44;--pt-sub:#6c6b61;--pt-acc:#4f6b63;--pt-accline:#b6c4bd;--pt-btn:#a94b40;--pt-btnink:#ffffff;--pt-bkr:#a94b40;--pt-bkg:#4f6b63;--pt-togon:#a94b40}
@@ -366,7 +417,7 @@ html[data-pt="9"]:not([data-cs="dark"]){--pt-hi:#2b9a7b;--pt-hiink:#ffffff;--pt-
 html[data-pt="g1"]:not([data-cs="dark"]){--pt-hi:#c2620a;--pt-hiink:#ffffff;--pt-bg:#f5f6f7;--pt-card:#ffffff;--pt-well:#eff0f2;--pt-raise:#eceef0;--pt-chip:#e5e7ea;--pt-l1:#e0e2e5;--pt-l2:#d5d8dc;--pt-l3:#bfc3c9;--pt-txt:#121417;--pt-t1:#1d2024;--pt-t2:#3a3f46;--pt-sub:#5f656d;--pt-acc:#0f766e;--pt-accline:#86c9ae;--pt-btn:#f07c12;--pt-btnink:#14171c;--pt-bkr:#f07c12;--pt-bkg:#2563eb;--pt-togon:#b45309}
 html[data-pt="s1"]:not([data-cs="dark"]){--pt-hi:#00999a;--pt-hiink:#ffffff;--pt-bg:#fff1ea;--pt-card:#fffaf7;--pt-well:#ffe8de;--pt-raise:#ffe1d4;--pt-chip:#fdd3dc;--pt-l1:#f6d9cf;--pt-l2:#efc7bb;--pt-l3:#dca596;--pt-txt:#2a1638;--pt-t1:#331c44;--pt-t2:#4d3460;--pt-sub:#775f86;--pt-acc:#00999a;--pt-accline:#f4b8c9;--pt-btn:#d6246e;--pt-btnink:#ffffff;--pt-bkr:#d6246e;--pt-bkg:#00999a;--pt-togon:#e46a00}
 }
-html[data-pt="0"][data-cs="light"]{--pt-hi:#c2620a;--pt-hiink:#ffffff;--pt-bg:#f4f5f7;--pt-card:#ffffff;--pt-well:#eef0f3;--pt-raise:#eceef2;--pt-chip:#e4e7ec;--pt-l1:#dde1e7;--pt-l2:#d3d8df;--pt-l3:#bfc6d0;--pt-txt:#101418;--pt-t1:#1f2630;--pt-t2:#3a4452;--pt-sub:#5d6875;--pt-acc:#0f766e;--pt-accline:#86c9ae;--pt-btn:#f07c12;--pt-btnink:#14171c;--pt-bkr:#047857;--pt-bkg:#2563eb;--pt-togon:#b45309}
+html[data-pt="0"][data-cs="light"]{--pt-hi:#c2620a;--pt-hiink:#ffffff;--pt-bg:#f4f5f7;--pt-card:#ffffff;--pt-well:#f3f4f6;--pt-raise:#eceef2;--pt-chip:#e4e7ec;--pt-l1:#d6dbe2;--pt-l2:#c9cfd8;--pt-l3:#b3bbc6;--pt-txt:#0a0c0f;--pt-t1:#12161c;--pt-t2:#262e39;--pt-sub:#4a5260;--pt-acc:#0f766e;--pt-accline:#86c9ae;--pt-btn:#f07c12;--pt-btnink:#14171c;--pt-bkr:#047857;--pt-bkg:#2563eb;--pt-togon:#b45309}
 html[data-pt="5"][data-cs="light"]{--pt-hi:#1a6fd8;--pt-hiink:#ffffff;--pt-bg:#fafafa;--pt-card:#ffffff;--pt-well:#f3f3f3;--pt-raise:#f0f0f0;--pt-chip:#e8e8e8;--pt-l1:#e3e3e3;--pt-l2:#d6d6d6;--pt-l3:#bdbdbd;--pt-txt:#0b0b0b;--pt-t1:#161616;--pt-t2:#333333;--pt-sub:#5e5e5e;--pt-acc:#1a6fd8;--pt-accline:#cfcfcf;--pt-btn:#0b0b0b;--pt-btnink:#ffffff;--pt-bkr:#0b0b0b;--pt-bkg:#0b0b0b;--pt-togon:#0b0b0b}
 html[data-pt="6"][data-cs="light"]{--pt-hi:#5b4b94;--pt-hiink:#ffffff;--pt-bg:#efeef2;--pt-card:#fbfbfc;--pt-well:#e8e7ee;--pt-raise:#e2e0ea;--pt-chip:#dcd8e9;--pt-l1:#dcdae3;--pt-l2:#cfcbdb;--pt-l3:#b5afc8;--pt-txt:#1d1824;--pt-t1:#272130;--pt-t2:#3f3850;--pt-sub:#645c75;--pt-acc:#5b4b94;--pt-accline:#c4bce0;--pt-btn:#221d29;--pt-btnink:#f3f1f7;--pt-bkr:#8a6d33;--pt-bkg:#5b4b94;--pt-togon:#3a2f45}
 html[data-pt="7"][data-cs="light"]{--pt-hi:#4f6b63;--pt-hiink:#ffffff;--pt-bg:#ebe7dc;--pt-card:#f7f4ec;--pt-well:#e4dfd2;--pt-raise:#ddd8ca;--pt-chip:#c9cdc4;--pt-l1:#d6d1c3;--pt-l2:#c9c3b4;--pt-l3:#ada795;--pt-txt:#2a2b28;--pt-t1:#33342f;--pt-t2:#4a4b44;--pt-sub:#6c6b61;--pt-acc:#4f6b63;--pt-accline:#b6c4bd;--pt-btn:#a94b40;--pt-btnink:#ffffff;--pt-bkr:#a94b40;--pt-bkg:#4f6b63;--pt-togon:#a94b40}
@@ -385,9 +436,11 @@ html[data-pt="s1"] .btn.primary{background:linear-gradient(90deg,var(--pt-btn),v
 <!-- Cloudflare Web Analytics (3.05 방문·유입 경로, 쿠키 없음) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e9ff4fe56a64a13b5f8936502f16f5a"}'></script>
 </head>
 <body>
-<header class="ttlh"><a class="tsw" href="../" aria-label="레시피북으로"><h1 class="gtt">입자 분석</h1><span class="swc"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.6 1.6-1.3 3.8-1.8 8-1.6V5c-4.2-.2-6.4.3-8 1.6z"/><path d="M12 6.6V19.6"/></svg></em><span>레시피북</span> ⇄</span></a><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></svg></em>모든 기능</button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<header class="ttlh"><h1 class="gtt">POUR</h1><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<div class="gsub" hidden><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></svg></em>모든 기능</button></div>
 <button type="button" class="cmpfloat" id="cmpFloat" hidden>비교 →</button>
-<div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em>분석</button><button data-tab="records" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 3.5h6v2.4H9z"/><path d="M8.6 10.5h6.8M8.6 14h6.8M8.6 17.5h3.8"/></svg></em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></b></button><button data-tab="compare" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5v-7M10.5 19.5V5.5M15.5 19.5v-9.5M20 19.5H4"/></svg></em>비교</button><button data-tab="grinders" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2h10l-1.6-3.4H8.6z"/><rect x="7.8" y="10.2" width="8.4" height="9.6" rx="1.6"/><path d="M12 6.8V4.2h5.5"/><circle cx="18.6" cy="4.2" r="1.2"/></svg></em>그라인더</button></nav></div>
+<div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em>분석</button><button data-tab="records" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 3.5h6v2.4H9z"/><path d="M8.6 10.5h6.8M8.6 14h6.8M8.6 17.5h3.8"/></svg></em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></button><button data-tab="compare" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5v-7M10.5 19.5V5.5M15.5 19.5v-9.5M20 19.5H4"/></svg></em>비교</button><button data-tab="grinders" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2h10l-1.6-3.4H8.6z"/><rect x="7.8" y="10.2" width="8.4" height="9.6" rx="1.6"/><path d="M12 6.8V4.2h5.5"/><circle cx="18.6" cy="4.2" r="1.2"/></svg></em>그라인더</button></nav></div>
+<nav class="gbks" id="gBooks"><a href="../?scale" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14"/><path d="M12 5.5v2.5"/><rect x="3.8" y="8" width="16.4" height="12" rx="3"/><path d="M8 16.5a4 4 0 0 1 8 0"/><path d="M12 16.5l2-2.4"/></svg></em><span>저울</span></a><a href="../?book" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.6 1.6-1.3 3.8-1.8 8-1.6V5c-4.2-.2-6.4.3-8 1.6z"/><path d="M12 6.6V19.6"/></svg></em><span>레시피북</span></a><a href="#" class="on" data-cur="1" aria-current="page"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em><span>입자 분석</span></a><a href="../?cup" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5h12v3.5a6 6 0 0 1-12 0z"/><path d="M17 10.5h1.6a2.4 2.4 0 0 1 0 4.8H16.4M8.5 3.8v2.6M11 3.2v3.2M13.5 3.8v2.6"/></svg></em><span>커핑</span></a></nav>
 <div class="status" id="status">⏳ 앱 준비 중…</div>
 <main>
 
@@ -2172,7 +2225,7 @@ function exportChartPng(cfg, title, name, how) {
   const cv = document.createElement('canvas');
   drawChart(cv, cfg, {
     w: 1600, h: 900, dpr: 1, font: 20, lw: 3, title,
-    theme: { bg: '#ffffff', ink: '#101418', mute: '#5d6875', grid: '#e6e9ee' },
+    theme: (() => { const C = PNG_TH(); return { bg: C.bg, ink: C.ink, mute: C.mute, grid: C.grid }; })(),
   });
   cv.toBlob(b => downloadBlob(b, name, how), 'image/png');
 }
@@ -2924,11 +2977,17 @@ if (GD.ok()) GD.load().catch(() => { });    // 미리 불러둬야 버튼을 눌
 /* ---------- 분석 탭 버튼들 ---------- */
 $('#btnSave').onclick = saveRecord;
 // 결과 화면처럼 수치 카드 + 분포 그래프를 한 장으로 (세로형 1080px)
+function gAccDark(){try{const t=(document.getElementById('pourAcc')||{}).textContent||'',m=t.match(/--pt-hi:\s*(#[0-9a-f]{6})/i);return m?m[1].toLowerCase():'#ff8a1f';}catch(_){return '#ff8a1f';}}
+const PNG_TH = () => ({ bg: '#0b0d10', card: '#14171b', ink: '#eef1f5', mute: '#9aa3ae', accent: gAccDark(), line: 'rgba(238,241,245,.10)', grid: 'rgba(238,241,245,.08)', head: '#14171b' });
+function pngMark(g, x, y, C, FONT) {   // 작은 점 링 + POUR
+  for (let i = 0; i < 20; i++) { const a = -Math.PI / 2 + i * Math.PI / 10; g.beginPath(); g.arc(x + 16 + 15 * Math.cos(a), y + 16 + 15 * Math.sin(a), 2, 0, 7); g.fillStyle = C.accent; g.fill(); }
+  g.fillStyle = C.ink; g.font = `600 24px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('POUR', x + 44, y + 17); g.textBaseline = 'top';
+}
 function exportResultCard(how, src) {           // src {d, rec, mode}: 저장된 기록 하나를 카드 모양으로 (비교 탭에서 하나만 볼 때, 2.58)
   const mode = src ? src.mode : S.mode, R = src && src.rec;
   const st = src ? Core.stats(src.d, finesUm(), mode) : S.lastStats;
   const FONT = '"Pretendard",-apple-system,"Noto Sans KR",system-ui,sans-serif';
-  const C = { bg: '#ffffff', card: '#f4f5f7', ink: '#101418', mute: '#5d6875', accent: '#0f766e', line: '#dde1e7' };
+  const C = PNG_TH();
   const W = 1080, P = 48, GAP = 20, CH = 150, CW = (W - 2 * P - GAP) / 2;
   const chartH = 640;
   const items = resultItems(st, mode, !!R), rows = Math.ceil(items.length / 2);
@@ -2951,14 +3010,14 @@ function exportResultCard(how, src) {           // src {d, rec, mode}: 저장된
   const g = cv.getContext('2d');
   g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
   g.textBaseline = 'top'; g.textAlign = 'left';
-  g.fillStyle = C.mute; g.font = `600 26px ${FONT}`; g.fillText('Pour · 입자 분석 결과', P, P);
+  pngMark(g, P, P - 6, C, FONT); g.fillStyle = C.mute; g.font = `500 24px ${FONT}`; g.textAlign = 'right'; g.fillText('입자 분석 결과', W - P, P); g.textAlign = 'left';
   let y = yInfo;
   const KW = 170;
   for (const r of info) {
     const big = !!r[2], h = rowH(r);
     g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(P, y + h - 1); g.lineTo(W - P, y + h - 1); g.stroke();
     g.fillStyle = C.mute; g.font = `${big ? 28 : 24}px ${FONT}`; g.fillText(r[0], P + 4, y + (big ? 18 : 11));
-    g.fillStyle = big ? C.ink : C.ink; g.font = `${big ? '700 46px' : '500 28px'} ${FONT}`;
+    g.fillStyle = C.ink; g.font = `${big ? '600 46px' : '500 28px'} ${FONT}`;
     g.fillText(r[1], P + KW, y + (big ? 8 : 8), W - 2 * P - KW);
     y += h;
   }
@@ -2969,8 +3028,8 @@ function exportResultCard(how, src) {           // src {d, rec, mode}: 저장된
   };
   items.forEach((it, i) => {
     const x = P + (i % 2) * (CW + GAP), y = yCards + Math.floor(i / 2) * (CH + GAP);
-    g.fillStyle = C.card; rr(x, y, CW, CH, 22); g.fill();
-    g.fillStyle = it.big ? C.accent : C.ink; g.font = `700 ${it.big ? 56 : 48}px ${FONT}`;
+    g.fillStyle = C.card; rr(x, y, CW, CH, 24); g.fill(); g.strokeStyle = C.line; g.lineWidth = 2; g.stroke();
+    g.fillStyle = it.big ? C.accent : C.ink; g.font = `600 ${it.big ? 56 : 48}px ${FONT}`;
     g.fillText(it.v, x + 28, y + 26, CW - 56);
     g.fillStyle = C.mute; g.font = `24px ${FONT}`; g.fillText(it.l, x + 28, y + CH - 50, CW - 56);
   });
@@ -2979,7 +3038,7 @@ function exportResultCard(how, src) {           // src {d, rec, mode}: 저장된
   const ch = document.createElement('canvas');
   drawChart(ch, R ? { series: [{ d: src.d, label: '' }], mode, kind: 'dist', bars: true, showCum: true } : singleCfg(), {
     w: W - 2 * P, h: chartH, dpr: 1, font: 22, lw: 3,
-    theme: { bg: C.bg, ink: C.ink, mute: C.mute, grid: '#e6e9ee' },
+    theme: { bg: C.bg, ink: C.ink, mute: C.mute, grid: C.grid },
   });
   g.drawImage(ch, P, yChart);
   g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(P, H - 60); g.lineTo(W - P, H - 60); g.stroke();
@@ -3004,7 +3063,7 @@ function pngCmp(how) {
   const rows = cfg.focus ? [cfg.focus] : ser;
   if (rows.length === 1) { exportResultCard(how, { d: rows[0].d, rec: rows[0].rec, mode: S.cmpMode }); return; }   // 하나만이면 카드 모양 (2.58)
   const FONT = '"Pretendard",-apple-system,"Noto Sans KR",system-ui,sans-serif';
-  const C = { bg: '#ffffff', ink: '#101418', mute: '#5d6875', line: '#dde1e7', head: '#f4f5f7' };
+  const C = PNG_TH();
   const W = 1600, P = 40, chartH = 820, RH = 56, HH = 52;
   const fu = finesUm(), BL = { vol: '부피', area: '면적', num: '개수' }[S.cmpMode];
   const title = cfg.focus ? (metaLabel(cfg.focus.rec) || '입자 분포') : '그라인더 입자 분포 비교';
@@ -3018,18 +3077,18 @@ function pngCmp(how) {
   const g = cv.getContext('2d');
   g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
   g.textBaseline = 'top'; g.textAlign = 'left';
-  g.fillStyle = C.ink; g.font = `700 40px ${FONT}`; g.fillText(title, P, P, W - 2 * P - 360);
+  pngMark(g, P, P - 4, C, FONT); g.fillStyle = C.ink; g.font = `600 36px ${FONT}`; g.fillText(title, P + 140, P, W - 2 * P - 500);
   g.fillStyle = C.mute; g.font = `24px ${FONT}`; g.textAlign = 'right';
   g.fillText(`${BL} 기준 · µm · ${fmtDate(Date.now())}`, W - P, P + 12); g.textAlign = 'left';
   const ch = document.createElement('canvas');
-  drawChart(ch, cfg, { w: W - 2 * P, h: chartH, dpr: 1, font: 22, lw: 3, theme: { bg: C.bg, ink: C.ink, mute: C.mute, grid: '#e6e9ee' } });
+  drawChart(ch, cfg, { w: W - 2 * P, h: chartH, dpr: 1, font: 22, lw: 3, theme: { bg: C.bg, ink: C.ink, mute: C.mute, grid: C.grid } });
   g.drawImage(ch, P, yChart);
   // 표
   g.fillStyle = C.head; g.fillRect(P, yTab, W - 2 * P, HH);
   g.textBaseline = 'middle';
   let x = P;
   for (const c of cols) {
-    g.fillStyle = C.mute; g.font = `600 22px ${FONT}`; g.textAlign = c.n ? 'right' : 'left';
+    g.fillStyle = C.mute; g.font = `500 22px ${FONT}`; g.textAlign = c.n ? 'right' : 'left';
     g.fillText(c.h, c.n ? x + c.w - 12 : x + 10, yTab + HH / 2); x += c.w;
   }
   rows.forEach((s, i) => {
@@ -3040,7 +3099,7 @@ function pngCmp(how) {
     cols.forEach((c, j) => {
       if (j === 0) { g.fillStyle = s.color || PALETTE[i % PALETTE.length]; g.beginPath(); g.arc(xx + 17, y + RH / 2, 9, 0, 2 * Math.PI); g.fill(); }
       else {
-        g.fillStyle = C.ink; g.font = `${c.h === 'D50' ? '700' : '400'} 24px ${FONT}`; g.textAlign = c.n ? 'right' : 'left';
+        g.fillStyle = c.h === 'D50' ? C.accent : C.ink; g.font = `${c.h === 'D50' ? '600' : '500'} 24px ${FONT}`; g.textAlign = c.n ? 'right' : 'left';
         g.fillText(String(vals[j] == null || vals[j] === '' ? '–' : vals[j]), c.n ? xx + c.w - 12 : xx + 10, y + RH / 2, c.w - 18);
       }
       xx += c.w;
@@ -3550,9 +3609,9 @@ function applyPro(on, user) {
 $('#proTog').onclick = () => applyPro(!isPro(), true);
 // 레시피북과 같은 토글: 다른 쪽에서 바꾸고 돌아오면 맞춤
 window.addEventListener('storage', e => { if (e.key === 'gs_pro' && (e.newValue === '1') !== isPro()) applyPro(e.newValue === '1', 'sync'); });
-window.addEventListener('pageshow', () => { const on = lsGet('gs_pro', '0') === '1'; if (on !== isPro()) applyPro(on, 'sync'); const t = lsGet('pour_theme', ''); if (t && t !== document.documentElement.dataset.pt) { document.documentElement.dataset.pt = t; drawSingle(); } });
+window.addEventListener('pageshow', () => { const on = lsGet('gs_pro', '0') === '1'; if (on !== isPro()) applyPro(on, 'sync'); });
 function syncScheme() { const d = document.documentElement, c = lsGet('pour_scheme', ''); if (c === 'dark' || c === 'light') { d.dataset.cs = c; d.dataset.theme = c; } else { delete d.dataset.cs; delete d.dataset.theme; } }
-window.addEventListener('storage', e => { if (e.key === 'pour_theme' && e.newValue) document.documentElement.dataset.pt = e.newValue; if (e.key === 'pour_scheme') { syncScheme(); drawSingle(); } });
+window.addEventListener('storage', e => { if (e.key === 'pour_scheme') { syncScheme(); drawSingle(); } });
 window.addEventListener('pageshow', () => { syncScheme(); });
 function renderGuide() {
   const g = $('#guide'); if (!g) return;
@@ -4002,6 +4061,9 @@ window.addEventListener('resize', debounce(() => {
 })();
 
 
+
+// 3.60 아래 탭: 지금 보고 있는 '입자 분석'을 다시 누르면 주소를 바꾸지 않고 맨 위로 (전엔 #이 붙어 뒤로가기로 처리돼 저울 화면으로 갔음)
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#gBooks a[data-cur]');if(!a)return;e.preventDefault();scrollTo({top:0,behavior:'smooth'});},true);
 </script>
 </body>
 </html>
