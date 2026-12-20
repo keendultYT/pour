@@ -38,12 +38,12 @@ input{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid va
 </head>
 <body>
 <h1>저울 신호 시험</h1>
-<p class="sub">Pour와 따로 있는 시험 페이지예요. 저울이 보내는 신호를 그대로 보여 줘요. 기록은 어디에도 올라가지 않아요.</p>
+<p class="sub">Pour와 따로 있는 시험 페이지예요. 저울이 보내는 신호를 그대로 보여 줘요. <b>결과 보내기</b>를 누를 때만 결과가 Pour 만든 사람에게 가요.</p>
 <ol>
  <li>저울을 켜고, <b>Pour 앱·다른 저울 앱은 닫아</b> 주세요 (한 번에 한 앱만 연결돼요)</li>
  <li><b>연결하기</b> → 목록에서 저울 이름을 골라요</li>
  <li>저울에 컵·물건을 <b>올렸다 내렸다</b> 두세 번 해요</li>
- <li><b>결과 복사</b>를 눌러 보내 주세요 (모델명도 적어 주시면 좋아요)</li>
+ <li><b>결과 보내기</b>를 눌러 주세요 (모델명도 적어 주시면 좋아요). 안 되면 <b>결과 복사</b>로 붙여 넣어 보내 주세요</li>
 </ol>
 
 <div class="row"><button class="main" id="bConn">연결하기</button><button id="bOff" disabled>끊기</button></div>
@@ -65,9 +65,11 @@ input{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid va
 </div>
 
 <div class="row">
- <button class="main" id="bCopy">결과 복사</button>
+ <button class="main" id="bSend">결과 보내기</button>
+ <button id="bCopy">결과 복사</button>
  <button id="bSave">파일로 저장</button>
 </div>
+<div class="st" id="sendSt">보내는 것: 저울 이름 · 모델명 · 받은 신호 · 브라우저 종류. 이름·위치 같은 개인 정보는 없어요.</div>
 <div class="row">
  <button id="bTare" disabled>영점 신호 보내기 (시험)</button>
  <button id="bPause">멈춤</button>
@@ -159,15 +161,28 @@ async function copy(){
   try{await navigator.clipboard.writeText(t);toast('복사했어요 · 붙여 넣어 보내 주세요');}
   catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요');}catch(_){toast('복사가 안 돼요 · 파일로 저장해 주세요');}a.remove();}
 }
+const SEND_URL='https://pour-community.keendult.workers.dev/scale-report';
+async function send(){
+  if(!total){toast('받은 신호가 없어요 · 먼저 연결해 주세요');return;}
+  const b=$('bSend');b.disabled=true;$('sendSt').textContent='보내는 중…';
+  try{
+    const r=await fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:$('model').value.trim(),name:(dev&&dev.name)||'',ua:navigator.userAgent,text:report().slice(0,65000)})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){$('sendSt').textContent=`보냈어요 (번호 ${j.id||'–'}). 고마워요!`;toast('보냈어요');}
+    else{$('sendSt').textContent='보내지 못했어요: '+(j.message||('오류 '+r.status))+' · 결과 복사로 보내 주세요';}
+  }catch(e){$('sendSt').textContent='보내지 못했어요 (인터넷 연결 확인) · 결과 복사로 보내 주세요';}
+  b.disabled=false;
+}
 function save(){const b=new Blob([report()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pour-scale-test.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 $('bConn').onclick=connect;
 $('bOff').onclick=()=>{try{dev&&dev.gatt.disconnect();}catch(_){}};
-$('bCopy').onclick=copy;$('bSave').onclick=save;
+$('bSend').onclick=send;$('bCopy').onclick=copy;$('bSave').onclick=save;
 $('bPause').onclick=()=>{paused=!paused;$('bPause').textContent=paused?'이어서':'멈춤';};
 $('bClr').onclick=()=>{lines=[];total=0;render();};
 $('bTare').onclick=async()=>{if(!writeCh)return;try{const v=new Uint8Array([0x54]);writeCh.properties.writeWithoutResponse?await writeCh.writeValueWithoutResponse(v):await writeCh.writeValue(v);
   lines.push({t:((performance.now()-t0)/1000).toFixed(2).padStart(7),ch:'보냄',h:`54 → ${short(writeCh.uuid)}`,a:'T (아크 영점)',n:1,p:''});render();toast('영점 신호를 보냈어요');}catch(e){toast('보내기 실패: '+e.message);}};
-window.__st={onData,arc,report};
+window.__st={onData,arc,report,send};
 </script>
 </body>
 </html>
