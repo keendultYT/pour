@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Pour 저울 신호 시험 — 제작: 킨덜트 (Keendult) · youtube.com/@keendult · © 2026 · 무단 수정·복제·재배포 금지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>Pour 저울 신호 시험</title>
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0b0d10;--card:#14171b;--well:#1b1e23;--line:rgba(255,255,255,.1);--txt:#f2efe9;--t2:rgba(242,239,233,.66);--sub:rgba(242,239,233,.45);--acc:#ff8a1f;--teal:#3ccfb4;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);touch-action:manipulation}
+body{margin:0 auto;max-width:640px;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));background:var(--bg);color:var(--txt);font:15px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--t2);font-size:13px;margin:0 0 14px}
+ol{margin:0 0 14px;padding-left:20px;color:var(--t2);font-size:14px}
+ol b{color:var(--txt);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:14px;font-weight:600;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#14171c;flex:1}
+button:disabled{opacity:.4}
+input{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--txt);padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.k{font-size:12px;color:var(--sub)}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.st{font-size:13px;color:var(--t2)}
+.st.on{color:var(--teal)}.st.bad{color:var(--bad)}
+#info{font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--t2);white-space:pre-wrap;word-break:break-all;margin:0}
+#log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--well);border-radius:10px;padding:8px 10px;max-height:52vh;overflow:auto;white-space:pre;margin:0}
+#log .w{color:var(--teal)}#log .c{color:var(--sub)}#log .n{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2e35;color:var(--txt);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{margin-top:20px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<h1>저울 신호 시험</h1>
+<p class="sub">Pour와 따로 있는 시험 페이지예요. 저울이 보내는 신호를 그대로 보여 줘요. 기록은 어디에도 올라가지 않아요.</p>
+<ol>
+ <li>저울을 켜고, <b>Pour 앱·다른 저울 앱은 닫아</b> 주세요 (한 번에 한 앱만 연결돼요)</li>
+ <li><b>연결하기</b> → 목록에서 저울 이름을 골라요</li>
+ <li>저울에 컵·물건을 <b>올렸다 내렸다</b> 두세 번 해요</li>
+ <li><b>결과 복사</b>를 눌러 보내 주세요 (모델명도 적어 주시면 좋아요)</li>
+</ol>
+
+<div class="row"><button class="main" id="bConn">연결하기</button><button id="bOff" disabled>끊기</button></div>
+<div class="st" id="st">아직 연결 안 함</div>
+
+<div class="card">
+ <div class="k">아크 방식(FELICITA)으로 읽은 무게</div>
+ <div class="big"><b id="w">–</b><span class="k" id="wn">신호가 아크 형식이면 여기 숫자가 움직여요</span></div>
+</div>
+
+<div class="card">
+ <div class="k">저울 모델명 (적어 주시면 결과에 같이 들어가요)</div>
+ <input id="model" placeholder="예: Felicita Arc 2 / elite …" autocomplete="off">
+</div>
+
+<div class="card">
+ <div class="k" style="margin-bottom:4px">기기 정보</div>
+ <pre id="info">–</pre>
+</div>
+
+<div class="row">
+ <button class="main" id="bCopy">결과 복사</button>
+ <button id="bSave">파일로 저장</button>
+</div>
+<div class="row">
+ <button id="bTare" disabled>영점 신호 보내기 (시험)</button>
+ <button id="bPause">멈춤</button>
+ <button id="bClr">지우기</button>
+</div>
+
+<div class="k" style="margin:10px 0 4px">받은 신호 (시간 · 통로 · hex · 글자) <span id="cnt"></span></div>
+<pre id="log"></pre>
+
+<p class="foot">pour.keendult.com · 제작 킨덜트</p>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// 긴 UUID 문자열로 (아이폰 Bluefy는 짧은 숫자를 못 받음)
+const U=u=>typeof u==='number'?'0000'+u.toString(16).padStart(4,'0')+'-0000-1000-8000-00805f9b34fb':String(u).toLowerCase();
+const short=u=>{const m=/^0000([0-9a-f]{4})-0000-1000-8000-00805f9b34fb$/.exec(u);return m?m[1].toUpperCase():u;};
+// Pour가 아는 저울 서비스 + 이런 저울이 흔히 쓰는 통로 (목록에 없는 서비스는 브라우저가 안 보여 줌)
+const SVCS=[0xffe0,0xfff0,0x0ffe,0x00ee,0x00dd,0xffb0,0xffc0,0xffd0,0xff00,0xff10,0xfee0,0xfee7,0x181d,0x181b,0x1820,0x180f,0x180a,
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455','06c31822-8682-4744-9211-febc93e3bece','6e400001-b5a3-f393-e0a9-e50e24dcca9e','0000ffe5-0000-1000-8000-00805f9b34fb'].map(U);
+const DI={'2a29':'제조사','2a24':'모델','2a25':'일련번호','2a27':'하드웨어','2a26':'펌웨어','2a28':'소프트웨어'};
+let dev=null,lines=[],paused=false,info=[],writeCh=null,t0=0,total=0;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200);}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(' ');
+const asc=b=>Array.from(b,x=>x>=32&&x<127?String.fromCharCode(x):'.').join('');
+function st(m,c){const e=$('st');e.textContent=m;e.className='st'+(c?' '+c:'');}
+function showInfo(){$('info').textContent=info.join('\n')||'–';}
+// 아크 형식: [2] '+'/'-' · [3..8] 숫자 6자리 ÷100 · [9..10] 단위
+function arc(b){if(b.length<9||(b[2]!==43&&b[2]!==45))return null;const s=String.fromCharCode(...b.slice(3,9));if(!/^\d+$/.test(s))return null;
+  return {w:(b[2]===45?-1:1)*parseInt(s,10)/100,u:b.length>=11?String.fromCharCode(b[9],b[10]).trim():''};}
+function render(){
+  const el=$('log'),stick=el.scrollTop+el.clientHeight>=el.scrollHeight-8;
+  el.innerHTML=lines.slice(-400).map(l=>`<span class="c">${l.t}</span> <span class="n">${l.ch}</span> ${l.h}  <span class="c">${l.a.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>${l.n>1?` <span class="w">×${l.n}</span>`:''}${l.p?` <span class="w">→ ${l.p}</span>`:''}`).join('\n');
+  if(stick)el.scrollTop=el.scrollHeight;
+  $('cnt').textContent=total?`· ${total}개`:'';
+}
+let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;render();});};
+function onData(e){
+  const c=e.target,b=new Uint8Array(c.value.buffer,c.value.byteOffset,c.value.byteLength);total++;
+  const a=arc(b);if(a){$('w').textContent=a.w.toFixed(2);$('wn').textContent=(a.u||'g')+' · 아크 형식으로 읽힘';}
+  if(paused)return;
+  const ch=short(c.uuid),h=hex(b),L=lines[lines.length-1];
+  if(L&&L.ch===ch&&L.h===h){L.n++;later();return;}
+  lines.push({t:((performance.now()-t0)/1000).toFixed(2).padStart(7),ch,h,a:asc(b),n:1,p:a?a.w.toFixed(2)+(a.u||''):''});
+  if(lines.length>3000)lines.splice(0,lines.length-3000);
+  later();
+}
+async function connect(){
+  if(!navigator.bluetooth){toast(/iPhone|iPad/.test(navigator.userAgent)?'아이폰은 Bluefy 브라우저에서 열어 주세요':'안드로이드 크롬에서 열어 주세요');return;}
+  let step='기기 고르기';
+  try{
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SVCS});
+    dev=d;info=[`이름: ${d.name||'(이름 없음)'}`];showInfo();lines=[];total=0;render();
+    d.addEventListener('gattserverdisconnected',()=>{st('연결이 끊겼어요','bad');$('bOff').disabled=true;$('bTare').disabled=true;$('bConn').disabled=false;});
+    step='연결';st('연결 중…');const srv=await d.gatt.connect();
+    step='서비스 찾기';t0=performance.now();
+    let svcs=[];try{svcs=await srv.getPrimaryServices();}catch(e){info.push('서비스 목록 못 읽음: '+e.message);}
+    let subs=0;writeCh=null;
+    for(const s of svcs){
+      const sid=short(s.uuid);let cs=[];try{cs=await s.getCharacteristics();}catch(e){info.push(`서비스 ${sid}: 통로 못 읽음 (${e.message})`);continue;}
+      info.push(`서비스 ${sid}`);
+      for(const c of cs){
+        const p=c.properties,f=[p.read&&'읽기',p.write&&'쓰기',p.writeWithoutResponse&&'쓰기(응답X)',p.notify&&'알림',p.indicate&&'표시'].filter(Boolean).join(' ');
+        let extra='';const cid=short(c.uuid).toLowerCase();
+        if(p.read&&(sid==='180A'||sid==='180F')){try{const v=await c.readValue();const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);extra=sid==='180F'?` = 배터리 ${b[0]}%`:` = ${DI[cid]||''} "${new TextDecoder().decode(b).replace(/\0+$/,'')}"`;}catch(_){}}
+        info.push(`  통로 ${short(c.uuid)} [${f}]${extra}`);
+        if(p.notify||p.indicate){try{c.addEventListener('characteristicvaluechanged',onData);await c.startNotifications();subs++;}catch(e){info.push(`    알림 켜기 실패: ${e.message}`);}}
+        if(!writeCh&&(p.write||p.writeWithoutResponse)&&(sid==='FFE0'||sid==='FFF0'))writeCh=c;
+      }
+      showInfo();
+    }
+    if(!svcs.length)info.push('읽을 수 있는 서비스가 없어요 (이 목록 밖의 서비스일 수 있어요)');
+    showInfo();
+    st(subs?`연결됨 · 알림 통로 ${subs}개에서 기다리는 중`:'연결됐지만 신호 통로를 못 찾았어요',subs?'on':'bad');
+    $('bOff').disabled=false;$('bTare').disabled=!writeCh;$('bConn').disabled=true;
+  }catch(e){
+    if(e&&e.name==='NotFoundError'){st('고르지 않고 닫았어요');return;}
+    st(`${step}에서 멈췄어요 · ${e&&e.name||''} ${e&&e.message||e}`,'bad');info.push(`오류(${step}): ${e&&e.name} ${e&&e.message}`);showInfo();
+  }
+}
+function report(){
+  const L=lines.map(l=>`${l.t.trim()}s ${l.ch} ${l.h} |${l.a}|${l.n>1?' x'+l.n:''}${l.p?' => '+l.p:''}`);
+  return ['[Pour 저울 신호 시험]',`모델명: ${$('model').value.trim()||'(안 적음)'}`,`시간: ${new Date().toLocaleString('ko-KR')}`,`브라우저: ${navigator.userAgent}`,
+    `받은 신호: ${total}개`,'',...info,'',...(L.length>600?['(처음 300줄)',...L.slice(0,300),'…','(마지막 300줄)',...L.slice(-300)]:L)].join('\n');
+}
+async function copy(){
+  const t=report();
+  try{await navigator.clipboard.writeText(t);toast('복사했어요 · 붙여 넣어 보내 주세요');}
+  catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요');}catch(_){toast('복사가 안 돼요 · 파일로 저장해 주세요');}a.remove();}
+}
+function save(){const b=new Blob([report()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pour-scale-test.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$('bConn').onclick=connect;
+$('bOff').onclick=()=>{try{dev&&dev.gatt.disconnect();}catch(_){}};
+$('bCopy').onclick=copy;$('bSave').onclick=save;
+$('bPause').onclick=()=>{paused=!paused;$('bPause').textContent=paused?'이어서':'멈춤';};
+$('bClr').onclick=()=>{lines=[];total=0;render();};
+$('bTare').onclick=async()=>{if(!writeCh)return;try{const v=new Uint8Array([0x54]);writeCh.properties.writeWithoutResponse?await writeCh.writeValueWithoutResponse(v):await writeCh.writeValue(v);
+  lines.push({t:((performance.now()-t0)/1000).toFixed(2).padStart(7),ch:'보냄',h:`54 → ${short(writeCh.uuid)}`,a:'T (아크 영점)',n:1,p:''});render();toast('영점 신호를 보냈어요');}catch(e){toast('보내기 실패: '+e.message);}};
+window.__st={onData,arc,report};
+</script>
+</body>
+</html>
