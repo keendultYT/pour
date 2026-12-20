@@ -41,12 +41,13 @@ input{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid va
 <p class="sub">Pour와 따로 있는 시험 페이지예요. 저울이 보내는 신호를 그대로 보여 줘요. <b>결과 보내기</b>를 누를 때만 결과가 Pour 만든 사람에게 가요.</p>
 <ol>
  <li>저울을 켜고, <b>Pour 앱·다른 저울 앱은 닫아</b> 주세요 (한 번에 한 앱만 연결돼요)</li>
- <li><b>연결하기</b> → 목록에서 저울 이름을 골라요</li>
+ <li><b>연결하기</b> → 목록에서 저울 이름을 골라요 (목록에 없으면 <b>전체 기기 보기</b>)</li>
  <li>저울에 컵·물건을 <b>올렸다 내렸다</b> 두세 번 해요</li>
  <li><b>결과 보내기</b>를 눌러 주세요 (모델명도 적어 주시면 좋아요). 안 되면 <b>결과 복사</b>로 붙여 넣어 보내 주세요</li>
 </ol>
 
 <div class="row"><button class="main" id="bConn">연결하기</button><button id="bOff" disabled>끊기</button></div>
+<div class="row"><button id="bAll">저울이 안 보이면: 전체 기기 보기</button></div>
 <div class="st" id="st">아직 연결 안 함</div>
 
 <div class="card">
@@ -118,13 +119,15 @@ function onData(e){
   if(lines.length>3000)lines.splice(0,lines.length-3000);
   later();
 }
-async function connect(){
+const NAMES=['FELICITA','Felicita','felicita','ACAIA','Acaia','LUNAR','PEARL','PYXIS','PROCH','CINCO','UMBRA','TIMEMORE','Timemore','BOOKOO','Bookoo','Microbalance','Mb ','MB ','DiFluid','Difluid','Decent','PRECISA','CFS-','AKU','Varia','HIROIA','Hario','HARIO','Jimmy','Skale','SKALE','Eureka','EUREKA','Brewista','BREWISTA','Wacaco','WACACO','Greater','KOPI','Kopi','MAVO','Mavo','Arc','ARC','Scale','scale','SCALE'];
+const FSVC=SVCS.filter(x=>![0x180f,0x180a,0xfee0,0xfee7].includes(x));
+async function connect(all){
   if(!navigator.bluetooth){toast(/iPhone|iPad/.test(navigator.userAgent)?'아이폰은 Bluefy 브라우저에서 열어 주세요':'안드로이드 크롬에서 열어 주세요');return;}
   let step='기기 고르기';
   try{
-    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SVCS});
+    const d=await navigator.bluetooth.requestDevice(all===true?{acceptAllDevices:true,optionalServices:SVCS}:{filters:[...FSVC.map(x=>({services:[x]})),...NAMES.map(x=>({namePrefix:x}))],optionalServices:SVCS});   // 기본: 저울 이름·저울 신호만, 전체 보기: 주변 기기 전부
     dev=d;info=[`이름: ${d.name||'(이름 없음)'}`];showInfo();lines=[];total=0;render();
-    d.addEventListener('gattserverdisconnected',()=>{st('연결이 끊겼어요','bad');$('bOff').disabled=true;$('bTare').disabled=true;$('bConn').disabled=false;});
+    d.addEventListener('gattserverdisconnected',()=>{st('연결이 끊겼어요','bad');$('bOff').disabled=true;$('bTare').disabled=true;$('bConn').disabled=false;$('bAll').disabled=false;});
     step='연결';st('연결 중…');const srv=await d.gatt.connect();
     step='서비스 찾기';t0=performance.now();
     let svcs=[];try{svcs=await srv.getPrimaryServices();}catch(e){info.push('서비스 목록 못 읽음: '+e.message);}
@@ -145,7 +148,7 @@ async function connect(){
     if(!svcs.length)info.push('읽을 수 있는 서비스가 없어요 (이 목록 밖의 서비스일 수 있어요)');
     showInfo();
     st(subs?`연결됨 · 알림 통로 ${subs}개에서 기다리는 중`:'연결됐지만 신호 통로를 못 찾았어요',subs?'on':'bad');
-    $('bOff').disabled=false;$('bTare').disabled=!writeCh;$('bConn').disabled=true;
+    $('bOff').disabled=false;$('bTare').disabled=!writeCh;$('bConn').disabled=true;$('bAll').disabled=true;
   }catch(e){
     if(e&&e.name==='NotFoundError'){st('고르지 않고 닫았어요');return;}
     st(`${step}에서 멈췄어요 · ${e&&e.name||''} ${e&&e.message||e}`,'bad');info.push(`오류(${step}): ${e&&e.name} ${e&&e.message}`);showInfo();
@@ -175,7 +178,7 @@ async function send(){
   b.disabled=false;
 }
 function save(){const b=new Blob([report()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pour-scale-test.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-$('bConn').onclick=connect;
+$('bConn').onclick=()=>connect(false);$('bAll').onclick=()=>connect(true);
 $('bOff').onclick=()=>{try{dev&&dev.gatt.disconnect();}catch(_){}};
 $('bSend').onclick=send;$('bCopy').onclick=copy;$('bSave').onclick=save;
 $('bPause').onclick=()=>{paused=!paused;$('bPause').textContent=paused?'이어서':'멈춤';};
