@@ -9,6 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* 3.90 레시피북 '화면 크기'(localStorage pour_zoom)를 같이 따름: 세로 폰에서 최대 폭 ÷ 320배, 크게는 그 절반쯤 */(function(){var m=document.querySelector('meta[name=viewport]');function fit(){var a=screen.width,b=screen.height,land=innerWidth>innerHeight,W=land?Math.max(a,b):Math.min(a,b),z=1,p="";if(matchMedia("(pointer:coarse)").matches&&!land&&W<700){var mx=W/320;try{p=localStorage.getItem("pour_zoom")||""}catch(e){}z=p==="2"?mx:p==="1"?1+(mx-1)/2:1}m.setAttribute("content",z>1.02?"width="+Math.round(W/z)+",viewport-fit=cover":"width=device-width,initial-scale=1,viewport-fit=cover")}fit();addEventListener("orientationchange",function(){setTimeout(fit,300)});addEventListener("storage",function(e){if(e.key==="pour_zoom")fit()});addEventListener("pageshow",fit)})()</script>
 <title>Pour · 입자 분석</title>
 <meta name="description" content="5, 4, 3, 2, 1 푸어 · 핸드드립 레시피북 · 기록 · 원두 · 입자 분석">
 <meta property="og:type" content="website">
@@ -330,6 +331,11 @@ header.ttlh h1.gtt{margin:0;font-size:clamp(22px,7.4vw,29px);font-weight:700;let
 html.pro .probtn{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
 html.pro .probtn em{opacity:1}
 @media (max-width:370px){.swc span{display:none}.swc{padding:0 9px}}
+@media (min-width:700px) and (min-height:540px){   /* 3.94 넓은 화면: Pour 다른 화면(가운데 1100px)과 같은 폭·같은 왼쪽 끝 */
+  html body .gbks{width:min(100%,1100px)}
+  html body main,html body .segwrap,html body .status,html body .gsub{max-width:1100px}
+  html body header{padding-left:max(16px,calc((100vw - 1100px) / 2 + 16px));padding-right:max(16px,calc((100vw - 1100px) / 2 + 16px))}
+}
 .segwrap{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none;padding:0;pointer-events:none}
 nav.tabs{pointer-events:auto;max-width:440px;margin:0 auto;display:flex;align-items:flex-end;gap:0;border-radius:0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 nav.tabs button{flex:1;min-width:0;height:38px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:0;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:700;position:relative;padding:0;white-space:nowrap;cursor:pointer}
