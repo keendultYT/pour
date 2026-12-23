@@ -428,7 +428,7 @@ addEventListener('message',e=>{if(!link.on||e.source!==ifr.contentWindow)return;
  else if(m.z==='reset'){FACT.forEach((p,i)=>Object.assign(P[i],copy(p)))}
  else if(m.z==='sel'){if(m.id<7)cur=m.id-1;M.brew=num(m.c,80,100)}
  else if(m.z==='preset'&&P[m.i])Object.assign(P[m.i],{s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)});
- else if(m.z==='temp'){M.brew=num(m.brew,80,100);M.steam=num(m.steam,100,140);if(B&&B.live&&B.free)B.c=B.m.T=M.brew}
+ else if(m.z==='temp'){M.brew=num(m.brew,80,100);M.steam=num(m.steam,100,140)}
  else if(m.z==='pad'){if(m.up)grab=lock=false;else if(!link.off){grab=true;turn(num(m.v,0,9))}}
  else if(m.z==='speed')pace(num(m.v,1,4));
  else if(m.z==='start'){if(B&&B.live)return;over={id:m.id,n:String(m.n),s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)};M.now=over.c;paddle=0;pad();brew(false)}

@@ -449,7 +449,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.fb'))flush()});
 function setBrew(v){const m=S.machine;m.brew=m.lev=Math.min(97,Math.max(85,+(+v).toFixed(1)));if(!LINK)HEAT.set=m.brew;save();send({z:'temp',brew:m.brew,steam:m.steam});paintPop()}
 let POP=null;
 function paintPop(){if(!POP)return;const t=S.machine.brew,b=POP.querySelectorAll('button');b[0].disabled=t<=85;b[1].disabled=t>=97;POP.querySelector('b').innerHTML=fmt(t)+'<small>°C</small>';
- const now=LINK&&LIVE?LIVE.temp:LINK&&HEAT.now!=null?HEAT.now:t;POP.querySelector('p').textContent=Math.abs(now-t)>.25?'지금 '+fmt(now)+'° · '+(now<t?'데우는 중':'식히는 중'):'준비됐어요'}
+ const now=LINK&&HEAT.now!=null?HEAT.now:t;POP.querySelector('p').textContent=Math.abs(now-t)>.25?'지금 '+fmt(now)+'° · '+(now<t?'데우는 중':'식히는 중'):'준비됐어요'}
 function shutPop(){if(POP){POP.remove();POP=null}}
 function tempPop(a){if(POP)return shutPop();if(OFF)return;const r=a.getBoundingClientRect(),d=POP=document.createElement('div');d.className='tpop';d.setAttribute('role','dialog');d.setAttribute('aria-label','레버 추출 온도');
  d.innerHTML='<div class="r"><button aria-label="온도 내리기">−</button><b aria-live="polite"></b><button aria-label="온도 올리기">+</button></div><p></p>';document.body.appendChild(d);
@@ -512,7 +512,7 @@ if(LINK)addEventListener('message',e=>{if(e.source!==window.parent)return;const 
   S.shots.unshift(d);save();endBrew(d,m.why);if(S.aiAuto&&d.time>=8)getTip(d.id)}
  else if(m.z==='ai'){const r=WAIT[m.id];if(r){delete WAIT[m.id];r(m)}}
 });
-function vBrew(){
+function vBrew(){shutPop();
  if(LINK&&!LIVE){const q=prof(S.sel)||S.presets[5];LIVE=fresh1(q);send({z:'start',id:q.id,n:q.name,s:q.steps,g:q.target,c:q.temp})}
  const p=LINK?LIVE.prof:prof(S.sel)||S.presets[5],free=LINK&&LIVE.free;
  SIM=LINK?LIVE:makeSim(p.steps,p.target,S.machine.brew);
@@ -528,7 +528,7 @@ function vBrew(){
  <svg class="g" id="lg" style="height:230px"></svg></section>
  <section style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
  <div class="num"><span>압력</span><b id="np">0.0<small> bar</small></b></div><div class="num"><span>유량</span><b id="nf">0.0<small> ml/s</small></b></div>
- <div class="num ${free?'tpb':''}" ${free?TPA:''}><span>온도</span><b id="nt">${fmt(S.machine.brew)}<small> °C</small></b></div><div class="num"><span>앱 저울</span><b id="nw">0.0<small> g</small></b></div></section>
+ <div class="num"><span>온도</span><b id="nt">${fmt(S.machine.brew)}<small> °C</small></b></div><div class="num"><span>앱 저울</span><b id="nw">0.0<small> g</small></b></div></section>
  <section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:4px;height:8px" id="bar">${p.steps.map((s,i)=>`<span data-i="${i}" style="flex:${s.t};border-radius:4px;background:#13394d"></span>`).join('')}</div>
  <div class="fg" id="sd" style="font-size:12px;font-weight:800;color:#fff"></div></section>
  <div style="border-radius:8px;background:#11567f;padding:12px 14px;font-size:14px;line-height:18px">${free?'<div class="li">'+lvv("sm")+'<span>제타의 레버를 따라가고 있어요. 0 bar로 돌리면 추출이 끝나요.</span></div>':`목표 ${fmt(p.target)} g에 닿으면 앱이 추출을 멈춰요. 머신 레버를 움직이면 그 순간부터 손으로 조절돼요.`}</div>
@@ -544,7 +544,7 @@ function vBrew(){
    {pts:s.samples.map(q=>[q[0],q[1]]),color:'#249edc',w:3.2,fill:.18}]});
   $('#tm').innerHTML=fmt(s.t)+'<small style="font-size:16px;color:#b4bcc1"> s</small>';
   $('#np').innerHTML=fmt(s.p)+'<small> bar</small>';$('#nf').innerHTML=fmt(s.f)+'<small> ml/s</small>';
-  $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';paintPop();$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
+  $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
   if(free){const l=app.querySelector('.lvv')||document.querySelector('.lvv.sm');LAST=s.pad||0;if(l)setLever(l,LAST)}if(free||s.man){$('#st').textContent=free?'● 매뉴얼 추출 중':'● 추출 중 · 레버로 조절';$('#sd').textContent=`레버 ${fmt(s.pad||0)} bar`;if(free)return}
   const si=stepAt(p.steps,s.t);let acc=0;for(let i=0;i<si;i++)acc+=p.steps[i].t;
   const cur=p.steps[si],left=Math.max(0,acc+cur.t-s.t);
