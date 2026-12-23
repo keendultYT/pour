@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 [data-skin=w] #fit{--s0:#fff;--card:#e6f1f8;--btn:#cfe5f1;--tx:#042130;--mu:#4a6473;--sub:#1a5876;--grid:#cbdde7;--dim:#8fb0c1;--pr:#0b7ab8;--fl:#c2357a;--hot:#b8500f;--inv:#0a5f94;--invt:#fff}
 #tap{position:absolute;left:0;top:0;transform:translate(-50%,-100%);height:44px;padding:0 18px;border-radius:22px;background:#fff;color:#031a26;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 6px 18px rgba(3,26,38,.45);animation:bob 1.6s ease-in-out infinite}
 #tap::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;background:#fff;transform:rotate(45deg);border-radius:2px}
-#ring{stroke-width:5;pointer-events:none;animation:ring 1.4s ease-in-out infinite}
+.soft #ring,.soft #tap{animation:none!important}#ring{stroke-width:5;pointer-events:none;animation:ring 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,calc(-100% - 7px))}}@keyframes ring{50%{opacity:.15}}
 [data-tap="0"] #tap,[data-tap="0"] #ring{display:none}[data-tap="1"] #fit{cursor:zoom-in}
 #cam{display:flex;width:max-content;max-width:100%;margin-top:12px;background:#031a26;border-radius:26px;padding:4px;color:#fff}#cam button{height:44px;padding:0 16px;border-radius:22px;font-weight:700;font-size:14px;white-space:nowrap}#cam .on{background:#fff;color:#031a26}
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-90px);background:var(--inv);color:var(--invt);font-weight:800;font-size:22px;border-radius:30px;padding:16px 26px;transition:transform .25s;white-space:nowrap;z-index:9}#toast.on{transform:translate(-50%,0)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:absolute;left:20px;right:20px;top:16px;height:322px}
 .g2 div{background:var(--card);border-radius:20px;padding:16px 22px}.g2 .big{font-size:84px;margin-top:20px}
-#lev{cursor:grab;touch-action:none;outline:none}#lev:active{cursor:grabbing}#lev:focus-visible #lh{stroke:#4cc3f5;stroke-width:3}#pad{touch-action:none;direction:rtl}#pe{display:flex;justify-content:space-between;width:100%;font-size:14px;color:#c4e8f8;margin-top:-10px}
+#lev{cursor:grab;touch-action:none;outline:none}#lev:active{cursor:grabbing}@media(pointer:coarse){#lh{stroke:transparent;stroke-width:46px;stroke-linejoin:round;pointer-events:all}}#lev:focus-visible #lh{stroke:#4cc3f5;stroke-width:3}#pad{touch-action:none;direction:rtl}#pe{display:flex;justify-content:space-between;width:100%;font-size:14px;color:#c4e8f8;margin-top:-10px}
 text{font-family:Figtree,'Noto Sans KR',sans-serif}
 @media(prefers-reduced-motion:reduce){#scr *,#tap,#ring,#scene{animation:none!important;transition:none!important}}
 .pk{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}#cam{margin-top:0}
@@ -139,9 +139,11 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const pj=(x,y,z)=>{const q=[x-V.c[0],y-V.c[1],z-V.c[2]],w=-dot(q,V.d);return[V.W/2+dot(q,V.r)/w*V.k,V.H/2-dot(q,V.u)/w*V.k]};
 const hull=a=>{a.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);const c=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]),h=l=>{const s=[];for(const p of l){while(s.length>1&&c(s[s.length-2],s[s.length-1],p)<=0)s.pop();s.push(p)}s.pop();return s};return'M'+h(a).concat(h(a.slice().reverse())).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
 const TIP=98,leverAt=(u,w,v)=>{const a=v*60/9*Math.PI/180,dx=-Math.sin(a),dz=Math.cos(a);return[HD.x+dx*u+dz*w,HD.z+dz*u-dx*w]};
+/* no graphics card behind this browser (hardware acceleration off): everything is drawn by the CPU, so draw far less */
+const SOFT=(()=>{try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info'),s=/swiftshader|basic render|llvmpipe|softpipe|software|warp/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'');(g.getExtension('WEBGL_lose_context')||{loseContext(){}}).loseContext();return s||/[?&]soft\b/.test(location.search)}catch(e){return false}})();document.documentElement.classList.toggle('soft',SOFT);
 let white=false,CUP={g:0,f:0,water:false},Z=null,due=0;
 const build=()=>{
- const T3=THREE,cv=$('#gl'),R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ const T3=THREE,cv=$('#gl'),R=new T3.WebGLRenderer({canvas:cv,antialias:!SOFT,alpha:true});
  R.outputEncoding=T3.sRGBEncoding;R.toneMapping=T3.ACESFilmicToneMapping;R.toneMappingExposure=1;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
  const S=new T3.Scene(),C=new T3.PerspectiveCamera(FOV,1,50,6000),col=h=>new T3.Color(h).convertSRGBToLinear();
  /* photo studio around the machine, only seen as reflections */
@@ -212,7 +214,7 @@ const build=()=>{
  const bead=new T3.InstancedMesh(new T3.SphereGeometry(1,12,8),mat('#4a1d09',{roughness:.08,clearcoat:1,emissive:col('#4a1d09'),emissiveIntensity:.35}),holes.length);bead.position.y=BY;bead.frustumCulled=false;H.add(bead);
  const bm=new T3.Matrix4(),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join();let cone=0,fk='';
  /* s: how far the coffee has come in from the rim (0-1), b: how blond it is */
- const under=()=>{const {f,s=0,b=0,water}=CUP,n=performance.now()/1000,to=s>=1?(f<.02?.16:.3+.7*Math.min(1,f/1.3)):Math.max(0,s-.8)*.6;cone+=(to-cone)*.16;if(Math.abs(to-cone)>.004)soon();face.scale.y=Math.max(.001,cone);
+ const under=()=>{const {f,s=0,b=0,water}=CUP,n=performance.now()/1000,to=s>=1?(f<.02?.16:.3+.7*Math.min(1,f/1.3)):Math.max(0,s-.8)*.6;cone+=(to-cone)*.28;if(Math.abs(to-cone)>.004)soon();face.scale.y=Math.max(.001,cone);
   const live=f>.02&&s>=1,key=[s.toFixed(3),b.toFixed(2),water,live?Math.floor(n*24):0].join();if(key===fk)return;fk=key;
   const g=fc.getContext('2d');g.globalAlpha=1;g.drawImage(steelFace,0,0);
   const rag=a=>Math.sin(a*5+1)*.05+Math.sin(a*9+2.2)*.035+Math.sin(a*17)*.02,inn=a=>cl(1-(s*1.28-.16)+rag(a)*(s<1?1:0),0,1);
@@ -289,7 +291,11 @@ const build=()=>{
   st.forEach(o=>{o.visible=f>=.3;o.material=m;const w=Math.min(4.8,.9+f*1.15),x=Math.sin(n*7)*.22;o.scale.set(w,SP-end,w);o.position.set(x,(SP+end)/2,HD.z)});
   dr.forEach((o,j)=>{o.visible=f>.02&&f<.3;o.material=m;const u=(n*(.6+f*5)+(j>>1)*.5+(j%2)*.25)%1,r=1.7+u*.5;o.scale.set(r,r*1.35,r);o.visible=o.visible&&j%2<1;o.position.set(0,SP-(SP-end)*u*u,HD.z)})};
  const paint=()=>{const w=white;[[M.body,'#1b1d20','#ddd6c8'],[M.cap,'#1b1d20','#dbd4c6'],[M.gap,'#050506','#8f8b82'],[M.gloss,'#070708','#e6e0d3'],[M.btn,'#26282b','#cdc6b8'],[M.handle,'#17181a','#dbd4c6'],[M.rubber,'#0c0c0d','#1b1b1b'],[M.plate,'#f2f1ec','#f3efe4']].forEach(([m,a,b])=>{m.color.copy(col(w?b:a))});if(M.lbody){M.lbody.color.copy(M.body.color);M.emblem.color.copy(col(w?'#8b8478':'#7d8288'))}M.name.map=w?n1:n0};
- const draw=()=>{const W=V.W,H=V.H,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){R.setPixelRatio(d);R.setSize(W,H,false)}C.aspect=W/H;C.position.set(...V.c);C.lookAt(...V.t);C.updateProjectionMatrix();L.rotation.y=-paddle*60/9*Math.PI/180;under();drink();C.updateMatrixWorld(true);if(camv!=='scr')reflect();R.shadowMap.autoUpdate=camv==='scr';R.render(S,C);R.shadowMap.autoUpdate=true};
+ const draw=()=>{const W=V.W,H=V.H,d=SOFT?.7:Math.min(1.5,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){R.setPixelRatio(d);R.setSize(W,H,false)}C.aspect=W/H;C.position.set(...V.c);C.lookAt(...V.t);C.updateProjectionMatrix();L.rotation.y=-paddle*60/9*Math.PI/180;under();drink();C.updateMatrixWorld(true);
+  const n=performance.now(),sk=paddle+'|'+(CUP.f>.02)+'|'+CUP.g.toFixed(0),ck=C.position.toArray().map(v=>v.toFixed(1)).join();
+  if(warm<6||paddle!==sp||sk!==shk&&n-sht>(SOFT?900:150)){R.shadowMap.needsUpdate=true;warm++;shk=sk;sp=paddle;sht=n}else if(sk!==shk)soon();
+  if(camv!=='scr'){if(ck!==rk||n-rl>(SOFT?330:62)){const z=SOFT?200:camv==='all'?400:640;if(rt.width!==z)rt.setSize(z,z);reflect();rk=ck;rl=n}else soon()}
+  R.render(S,C)};let warm=0,shk='',sp=-1,sht=0,rk='',rl=0;R.shadowMap.autoUpdate=false;
  /* round mirror on the tray; its ball joint keeps the basket in view from every camera */
  const MP=new T3.Vector3(122,140,194),BP=new T3.Vector3(HD.x,BY-4,HD.z),MR=42;add(cyl(19,18,89.5,94,56),M.chrome,MP.x,0,MP.z);add(cyl(2.6,2.6,93,MP.y-5,24),M.chrome,MP.x,0,MP.z);smudge(52,52,MP.x,89.6,MP.z,.35,.6);
  const MG=new T3.Group();MG.position.copy(MP);S.add(MG);add(new T3.SphereGeometry(5,24,16),M.chrome,0,0,-6,MG);add(new T3.CylinderGeometry(MR+1.6,MR+1.6,3,96).rotateX(Math.PI/2),M.chrome,0,0,-1.6,MG);
@@ -313,13 +319,14 @@ const place=()=>{const {x,y,z,w,h}=SC,Q=[[x,y],[x+w,y],[x+w,y-h],[x,y-h]].map(p=
  fit.style.transform=g||k?`matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`:`matrix(${m[0]},${m[3]},${m[1]},${m[4]},${m[2]},${m[5]})`;
  const p=pj(x+w/2,y+6,z),t=$('#tap');t.style.left=p[0]+'px';t.style.top=p[1]+'px';const e=5;$('#ring').setAttribute('d','M'+[[x-e,y+e],[x+w+e,y+e],[x+w+e,y-h-e],[x-e,y-h-e]].map(o=>pj(o[0],o[1],z).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z')};
 const loc=e=>{const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,[a,c,d,f,g,h,i,j]=HM,p=a-i*x,q=c-j*x,r=x-d,s=f-i*y,t=g-j*y,u=y-h,D=p*t-q*s;return[(r*t-q*u)/D,(p*u-r*s)/D]};
-const render=()=>{due=0;if(Z&&V.k)Z.draw()};
+let drawn=0,seen=true,hand=0;const drawNow=()=>{due=0;drawn=performance.now();if(seen&&Z&&V.k)Z.draw()},render=n=>{due=0;if(!seen)return;if(n-drawn<(SOFT?n<hand?60:110:n<hand?14:30)){due=requestAnimationFrame(render);return}drawNow()};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)soon()}).observe(stage);
 const soon=()=>{if(!due)due=requestAnimationFrame(render)};
 const drawLever=()=>{const a=[];for(let i=0;i<16;i++){const t=i/16*6.2832,u=Math.cos(t),w=Math.sin(t),p=u>0?leverAt(84+15*u,19*w,paddle):leverAt(23*u,24*w,paddle);a.push(pj(p[0],375,p[1]),pj(p[0],u>0?312:356,p[1]))}$('#lh').setAttribute('d',hull(a));soon()};
-const redraw=()=>{aim(now);place();drawLever();if(due){cancelAnimationFrame(due);render()}};
+const redraw=()=>{aim(now);place();drawLever();if(due){cancelAnimationFrame(due);drawNow()}};
 const cam=(v,go=true)=>{camv=v;const tap=!stage.closest('#rig').dataset.link&&(v==='all'||(v==='mid'&&near()==='scr'));stage.dataset.v=v;stage.dataset.tap=tap&&!go?1:0;$('#tap').textContent=v==='all'?'화면을 눌러 보세요':'한 번 더 누르면 크게';$$('#cam button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));cancelAnimationFrame(spin);
  const a={...now},b=CAM[v],fin=()=>{now={...b};redraw();stage.dataset.tap=tap?1:0};if(!go||matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
- const t0=performance.now(),D=1200;const step=n=>{const t=cl((n-t0)/D,0,1),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;if(t>=1)return fin();for(const q in b)now[q]=q==='w'||q==='h'?a[q]*Math.pow(b[q]/a[q],e):a[q]+(b[q]-a[q])*e;redraw();spin=requestAnimationFrame(step)};spin=requestAnimationFrame(step)};
+ const t0=performance.now(),D=1200;let sl=0;const step=n=>{if(n-sl<(SOFT?70:14)){spin=requestAnimationFrame(step);return}sl=n;const t=cl((n-t0)/D,0,1),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;if(t>=1)return fin();for(const q in b)now[q]=q==='w'||q==='h'?a[q]*Math.pow(b[q]/a[q],e):a[q]+(b[q]-a[q])*e;redraw();spin=requestAnimationFrame(step)};spin=requestAnimationFrame(step)};
 try{Z=build()}catch(e){console.warn(e);camv='scr';$('#nogl').hidden=false}
 document.fonts&&document.fonts.ready.then(()=>{if(V.k)soon()});
 const rc0=new ResizeObserver(()=>cam(camv,false));rc0.observe(stage);
@@ -399,7 +406,7 @@ const stat=()=>{if(!link.on)return;const live=B&&B.live,d=M.brew-M.now,r=link.re
 const logo=()=>{show('link',`<svg width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="ZETA"><defs><clipPath id="zc"><text x="320" y="292" text-anchor="middle" font-size="196" font-weight="900" textLength="540" lengthAdjust="spacingAndGlyphs">ZETA</text></clipPath></defs><g id="zg"><text x="320" y="292" text-anchor="middle" font-size="196" font-weight="900" textLength="540" lengthAdjust="spacingAndGlyphs" fill="var(--card)" stroke="var(--pr)" stroke-width="2" id="zo" stroke-linejoin="round"/><path id="zw" fill="#249edc" clip-path="url(#zc)"/></g><text id="zt" x="320" y="392" text-anchor="middle" font-size="76" font-weight="800" fill="var(--tx)"/><text id="zu" x="320" y="446" text-anchor="middle" font-size="36" font-weight="700" fill="var(--mu)"/></svg>`);$('#zo').textContent='ZETA';link.lv=0;wave(0,0);stat();idle()};
 /* the letters fill with the weight; pressure lights their edge and stirs the surface */
 const wave=(lv,p)=>{const n=performance.now()/1000,y=300-lv*158,a=lv>0?2+p*1.1:0;let d='M30 310';for(let x=30;x<=610;x+=20)d+=`L${x} ${(y+Math.sin(x*.021+n*(1.5+p*.35))*a+Math.sin(x*.047-n*2.2)*a*.4).toFixed(1)}`;const w=$('#zw');if(!w)return;w.setAttribute('d',d+'L610 310Z');const o=$('#zo');o.setAttribute('stroke-width',(1.5+p*.9).toFixed(2));o.setAttribute('stroke-opacity',(.35+Math.min(1,p/9)*.65).toFixed(2));$('#zg').setAttribute('transform',`translate(320 240) scale(${(1+p*.004).toFixed(4)}) translate(-320 -240)`)};
-const idle=()=>{cancelAnimationFrame(raf);const t0=performance.now(),from=link.lv||0;const f=n=>{if(scrn!=='link'||B&&B.live)return;const t=(n-t0)/1000;link.lv=from*cl(1-(t-6.5)/1.2,0,1);wave(link.lv,.8+Math.sin(n/900)*.8);if(t>8.1&&from){link.lv=0;stat();return idle()}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const idle=()=>{cancelAnimationFrame(raf);const t0=performance.now(),from=link.lv||0;let last=0;const f=n=>{if(scrn!=='link'||B&&B.live)return;if(!seen||n-last<(SOFT?400:80)){raf=requestAnimationFrame(f);return}last=n;const t=(n-t0)/1000;link.lv=from*cl(1-(t-6.5)/1.2,0,1);wave(link.lv,.8+Math.sin(n/900)*.8);if(t>8.1&&from){link.lv=0;stat();return idle()}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
 const linkPaint=()=>{const m=B.m,n=performance.now();link.lv=cl(m.v/(B.g||40),0,1);wave(link.lv,m.p);if(n-link.said>45){stat();link.said=n;tell({z:'s',t:m.t,p:Math.max(0,m.p),f:m.f,w:m.v,c:m.c,man:B.man,free:B.free,pad:paddle})}};
 const linkEnd=why=>{const m=B.m;B.live=false;over=null;flowing(0);link.res={at:performance.now(),v:m.v,t:m.t,n:B.n};stat();tell({z:'done',t:m.t,w:m.v,c:m.c,why});idle()};
 /* the app's questions go to Claude with the viewer's own account; without it the app shows a labelled example */
@@ -416,6 +423,7 @@ addEventListener('message',e=>{if(!link.on||e.source!==ifr.contentWindow)return;
  else if(m.z==='sel'){if(m.id<7)cur=m.id-1;M.brew=num(m.c,80,100)}
  else if(m.z==='preset'&&P[m.i])Object.assign(P[m.i],{s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)});
  else if(m.z==='temp'){M.brew=num(m.brew,80,100);M.steam=num(m.steam,100,140)}
+ else if(m.z==='pad'){if(m.up)grab=lock=false;else if(!link.off){grab=true;turn(num(m.v,0,9))}}
  else if(m.z==='speed')pace(num(m.v,1,4));
  else if(m.z==='start'){if(B&&B.live)return;over={id:m.id,n:String(m.n),s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)};M.now=over.c;paddle=0;pad();brew(false)}
  else if(m.z==='stop'){if(!(B&&B.live))return tell({z:'cancel'});if(B.m.t<1){B.live=false;over=null;rest();tell({z:'cancel'});return logo()}B.stop=true;done()}
@@ -460,7 +468,7 @@ function brew(free,seed){const p=free?{n:'레버 추출',s:[S(0,30)]}:over||P[Ma
  on({ct:()=>B.goto(3),stop:()=>B.m.t<1?home():done(),more:()=>{const q=at(B.s,B.m.t),j=B.s[q.i].r&&B.s[q.i+1]?q.i+1:q.i;B.s[j].t+=5;B.T=0;toast(`${phase(B.s,j)} 5초 늘렸어요`)},next:()=>{if(B.man){B.man=false;hint();return}const q=at(B.s,B.m.t),x=B.s[q.i];if(q.i===B.s.length-1)return done();x.t=Math.max(.1,q.el);if(x.r)x.p=q.p;B.T=0}});
  if(seed){const mm=B.m;while(mm.t<seed)tick(mm,at(B.s,mm.t).p,.1)}
  run()}
-function run(){paint();const loop=n=>{const real=Math.min(.1,(n-(B.last||n))/1000),dt=real*speed;B.last=n;if(B.free&&B.go){B.z=paddle<.1?(B.z||0)+real:0;if(B.z>2.5)return done()}if(B.go){for(let r=dt;r>0;r-=.05)tick(B.m,target(),Math.min(.05,r),B.free||B.man);if(B.g&&B.m.v>=B.g)return done();if(!B.free&&!B.man&&B.m.t>=tot(B.s))return done();if(B.m.t>=120)return done();paint()}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+function run(){paint();const loop=n=>{if(B.last&&n-B.last<(SOFT?60:30)){raf=requestAnimationFrame(loop);return}const real=Math.min(.1,(n-(B.last||n))/1000),dt=real*speed;B.last=n;if(B.free&&B.go){B.z=paddle<.1?(B.z||0)+real:0;if(B.z>2.5)return done()}if(B.go){for(let r=dt;r>0;r-=.05)tick(B.m,target(),Math.min(.05,r),B.free||B.man);if(B.g&&B.m.v>=B.g)return done();if(!B.free&&!B.man&&B.m.t>=tot(B.s))return done();if(B.m.t>=120)return done();paint()}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
 const target=()=>B.free||B.man?paddle:at(B.s,B.m.t).p;
 function paint(){const wm=B.m;CUP.s=wm.d!==null?1:wm.h<1?0:cl(wm.k/3,0,.999);CUP.b=wm.d===null?0:cl((wm.t-wm.d)/26,0,1);CUP.t=wm.t;cup(wm.v);flowing(B.m.d===null?0:B.m.v<.5?Math.min(.25,B.m.f):B.m.f);if(link.on)return linkPaint();
  if(!M.pro){const m=B.m,q=at(B.s,m.t),w=phase(B.s,q.i);$('#sr').setAttribute('stroke-dasharray',`${cl(m.v/(B.g||40),.001,1)} 1`);$('#sl').textContent=B.man||B.free?`레버 ${f1(paddle)} bar`:m.h<1?'물 채우는 중':m.d===null?'커피 적시는 중':w==='블루밍'?'뜸 들이는 중':'추출 중';$('#sn').textContent=f1(m.v);$('#sm').textContent=`${B.g?'/ '+B.g+' g':'g'} · ${Math.floor(m.t)}초`;$('#sb').hidden=!B.man;return}
@@ -520,8 +528,9 @@ function sleep(){const d=new Date();show('sleep',`<button class="ab" data-a="hom
 /* outside controls */
 const pad=()=>{$('#pad').value=paddle;$('#pv').textContent=f1(paddle)+' bar';if(V.k)drawLever();const l=$('#lev');l.setAttribute('aria-valuenow',f1(paddle));l.setAttribute('aria-valuetext',f1(paddle)+' bar')};
 let grab=false;$('#pad').addEventListener('input',e=>{grab=true;turn(+e.target.value)});$('#pad').addEventListener('change',()=>{grab=lock=false});
+{const p=$('#pad'),at=e=>{e.preventDefault();const b=p.getBoundingClientRect();grab=true;turn((b.right-10-e.touches[0].clientX)/(b.width-20)*9)};p.addEventListener('touchstart',e=>{lock=false;at(e)},{passive:false});p.addEventListener('touchmove',at,{passive:false});for(const k of ['touchend','touchcancel'])p.addEventListener(k,()=>{grab=lock=false})}
 /* turning the lever while nothing runs starts a manual shot at once */
-const turn=v=>{if(lock){pad();return}paddle=Math.round(cl(v,0,9)*10)/10;pad();if(!(B&&B.live)){if(paddle<.3)return;const p=paddle;pace(1);over=null;brew(true);paddle=p;pad()}
+const turn=v=>{hand=performance.now()+250;if(lock){pad();return}paddle=Math.round(cl(v,0,9)*10)/10;pad();if(!(B&&B.live)){if(paddle<.3)return;const p=paddle;pace(1);over=null;brew(true);paddle=p;pad()}
  if(B.free){if(paddle>0)B.go=true}else B.man=true;if(B.go){const m=B.m;m.p=paddle;m.a.push([m.t,m.p,m.f,m.v,paddle,m.c])}hint();paint()};
 /* the lever goes back to the middle when a shot ends */
 const rest=()=>{lock=grab;paddle=0;pad()};

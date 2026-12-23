@@ -162,6 +162,7 @@ svg.g{display:block;width:100%;touch-action:none;overflow:visible}
 html:not(.tab) .dark>section:nth-of-type(1){flex:1;min-height:200px}html:not(.tab) .dark #lg{flex:1;height:auto!important;min-height:0}
 #app.home #mn .two .qg{grid-template-columns:repeat(3,minmax(0,1fr))}
 #app.machine #mn .scr>.seg{width:fit-content}
+.lvv{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.lvv:active{cursor:grabbing}
 /* motion */
 .fl{position:absolute;inset:0;z-index:8;will-change:clip-path}
 .scr.enter{animation:in .34s cubic-bezier(.2,.8,.2,1)}
@@ -349,6 +350,13 @@ function tablet(name,arg,quiet){
 function refresh(){QUIET=true;render()}
 function swap(h){QUIET=true;location.replace(h)}
 window.addEventListener('hashchange',render);
+/* the lever on screen can be dragged too. Touch events stay with the element they began on, so the drag goes on when the shot screen replaces it */
+{let d=null;const down=(e,x)=>{const l=e.target.closest&&e.target.closest('.lvv');if(!l||!LINK||OFF)return false;l.dataset.g=1;d={x,v:LIVE&&LIVE.free?LAST:0,w:Math.max(120,l.clientWidth*.42),l,b:LAST};return true};
+ const move=x=>{if(!d)return;const v=Math.max(0,Math.min(9,d.v+(d.x-x)/d.w*9));LAST=v;const l=d.l.isConnected?d.l:document.querySelector('.lvv.sm');if(l)setLever(l,v);send({z:'pad',v})};
+ const up=()=>{if(d){d=null;send({z:'pad',up:1})}};
+ document.addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length>1||!down(e,e.touches[0].clientX))return;e.preventDefault();const mv=q=>{q.preventDefault();move(q.touches[0].clientX)},end=()=>{t.removeEventListener('touchmove',mv);t.removeEventListener('touchend',end);t.removeEventListener('touchcancel',end);up()};
+  t.addEventListener('touchmove',mv,{passive:false});t.addEventListener('touchend',end);t.addEventListener('touchcancel',end)},{passive:false});
+ document.addEventListener('mousedown',e=>{if(e.button||!down(e,e.clientX))return;e.preventDefault();const mv=q=>move(q.clientX),end=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',end);up()};addEventListener('mousemove',mv);addEventListener('mouseup',end)})}
 
 function vConnect(){
  const off=OFF;
@@ -420,7 +428,8 @@ const ARC='M327.4 467.6L305.9 466.8L284.6 464.1L263.6 459.8L243.3 453.8L223.6 44
 const lvv=c=>'<div class="lvv '+(c||'')+'" role="img" aria-label="제타 레버. 6시가 0 bar, 왼쪽으로 돌려 8시가 9 bar"><svg viewBox="0 0 600 540"><path class="d0" d="'+ARC+'"/><path class="d1" d="'+ARC+'" pathLength="1"/><text x="327" y="516" text-anchor="middle">0</text><text x="62" y="372" text-anchor="middle">9 bar</text></svg><i></i></div>';
 function setLever(e,p){const k=Math.max(0,Math.min(1,p/9));e.style.setProperty('--y',(Math.round(k*30)/30*100).toFixed(3)+'%');e.style.setProperty('--d',1-k)}
 /* shows the move three times, then rests at 0 */
-function leverHint(e){if(!e)return;if(calm())return setLever(e,0);const t0=performance.now(),f=()=>{if(!e.isConnected)return;const t=(performance.now()-t0)/1000-.7,u=t%4.4,s=x=>x*x*(3-2*x);if(t>13.2)return setLever(e,0);setLever(e,t<0?0:9*(u<1.5?s(u/1.5):u<2.2?1:u<3.4?1-s((u-2.2)/1.2):0));requestAnimationFrame(f)};setLever(e,0);f()}
+let LAST=0;
+function leverHint(e){LAST=0;if(!e)return;if(calm())return setLever(e,0);const t0=performance.now(),f=()=>{if(!e.isConnected||e.dataset.g)return;const t=(performance.now()-t0)/1000-.7,u=t%4.4,s=x=>x*x*(3-2*x);if(t>13.2)return setLever(e,0);setLever(e,t<0?0:9*(u<1.5?s(u/1.5):u<2.2?1:u<3.4?1-s((u-2.2)/1.2):0));requestAnimationFrame(f)};setLever(e,0);f()}
 /* group flush: one tap runs it, a second tap stops it */
 let FL=0,FT=0,JUST=0;
 const flushBtn=()=>'<button class="fb"><i></i>'+ic('drop')+'<span></span></button>';
@@ -518,7 +527,7 @@ function vBrew(){
   $('#tm').innerHTML=fmt(s.t)+'<small style="font-size:16px;color:#b4bcc1"> s</small>';
   $('#np').innerHTML=fmt(s.p)+'<small> bar</small>';$('#nf').innerHTML=fmt(s.f)+'<small> ml/s</small>';
   $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
-  if(free){const l=app.querySelector('.lvv')||document.querySelector('.lvv.sm');if(l)setLever(l,s.pad||0)}if(free||s.man){$('#st').textContent=free?'● 매뉴얼 추출 중':'● 추출 중 · 레버로 조절';$('#sd').textContent=`레버 ${fmt(s.pad||0)} bar`;if(free)return}
+  if(free){const l=app.querySelector('.lvv')||document.querySelector('.lvv.sm');LAST=s.pad||0;if(l)setLever(l,LAST)}if(free||s.man){$('#st').textContent=free?'● 매뉴얼 추출 중':'● 추출 중 · 레버로 조절';$('#sd').textContent=`레버 ${fmt(s.pad||0)} bar`;if(free)return}
   const si=stepAt(p.steps,s.t);let acc=0;for(let i=0;i<si;i++)acc+=p.steps[i].t;
   const cur=p.steps[si],left=Math.max(0,acc+cur.t-s.t);
   if(!s.man)$('#st').textContent=`● 추출 중 · STEP ${si+1} / ${p.steps.length}`;
