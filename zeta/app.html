@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ZETA 앱</title>
+<meta name="claude:search" content="The ZETA espresso machine companion app, in phone and tablet layouts. It opens inside the machine prototype page and controls the 3D machine there: pick a preset, edit a pressure curve, brew, read shot history, get Claude's tips on a shot and draft a recipe with Claude.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#249edc;--deep:#11567f;--navy:#042130;--navy2:#031d2a;--navy3:#031a26;--ink:#000;--body:#535862;--muted:#666;--soft:#fff;--tag:#ecf1f5;--line:#e5e5e5;--rule:#a0bbcc;--sky:#c4e8f8;--fm:#b4bcc1;--fr:#68777f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--soft);overscroll-behavior:none}
+body{font-family:Figtree,'Noto Sans KR',sans-serif;color:var(--body);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
+a{color:var(--deep);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+input{font-family:inherit}
+.fg{font-family:Figtree,'Noto Sans KR',sans-serif}
+.eb{font-family:Figtree,'Noto Sans KR',sans-serif;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(152,162,179,.25),0 10px 20px rgba(152,162,179,.1)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.scr.enter{animation:in .22s ease}
+.slot,.seg button,.tg,.rp{transition:background-color .15s,border-color .15s,color .15s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h1{margin:0;font-family:Figtree,'Noto Sans KR',sans-serif;font-size:28px;font-weight:900;line-height:.92;color:#000}
+.h1 span{color:var(--blue)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:56px}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:45px;font-family:Figtree,'Noto Sans KR',sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;width:100%}
+.pill.p{background:var(--blue);color:#fff}
+.pill.o{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.pill.w{background:#fff;color:var(--deep)}
+.pill:active{filter:brightness(.92)}
+.sm{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:45px;font-family:Figtree,'Noto Sans KR',sans-serif;font-size:14px;font-weight:800;border:1.5px solid var(--blue);color:var(--blue);background:#fff;white-space:nowrap}
+.sm.p{background:var(--blue);color:#fff}
+.lnk{font-family:Figtree,'Noto Sans KR',sans-serif;font-size:14px;font-weight:800;color:var(--deep)}
+.seg{display:flex;gap:2px;padding:4px;border-radius:22px;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.seg button{height:34px;padding:0 14px;border-radius:17px;font-family:Figtree,'Noto Sans KR',sans-serif;font-size:14px;font-weight:800;color:#000}
+.seg button.on{background:var(--blue);color:#fff}
+.tag{font-family:Figtree,sans-serif;font-size:12px;font-weight:800;color:#000;background:var(--tag);padding:2px 5px;border-radius:2px}
+nav.tabs{flex:none;height:72px;background:#fff;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px 8px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-family:Figtree,'Noto Sans KR',sans-serif;font-size:12px;font-weight:800}
+nav.tabs a i{display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:15px}
+nav.tabs a.on{color:var(--deep)}nav.tabs a.on i{background:var(--tag);color:var(--blue)}
+svg.g{display:block;width:100%;touch-action:none;overflow:visible}
+.slot{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 12px;height:54px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:left;font-family:Figtree,'Noto Sans KR',sans-serif}
+.slot.on{border:2px solid var(--blue);padding:0 11px}
+.slot i{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.slot b{font-size:14px;font-weight:900;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left;width:100%}
+.row.on{border:2px solid var(--blue);padding:7px 13px}
+.row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .tx b{font-family:Figtree,'Noto Sans KR',sans-serif;font-size:16px;font-weight:900;color:#000;display:flex;align-items:center;gap:6px}
+.row .tx span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .no{font-family:Figtree,sans-serif;font-size:12px;font-weight:900;color:var(--blue);width:20px;flex:none}
+.row .rt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;font-size:12px}
+.row .rt b{font-family:Figtree,sans-serif;font-size:14px;font-weight:900;color:var(--blue)}
+.spark{flex:none;background:var(--soft);border-radius:4px}
+.ribbon{border-radius:8px;background:var(--deep);color:#fff;padding:10px 14px;font-size:14px;line-height:18px}
+.stp{display:grid;grid-template-columns:24px 1fr 1fr 70px 24px;align-items:center;gap:8px;min-height:50px;border-bottom:1px solid var(--line)}
+.stp .k{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:12px;background:var(--tag);font-family:Figtree,sans-serif;font-size:12px;font-weight:900;color:#000}
+.stp.sel .k{background:var(--blue);color:#fff}
+.nb{display:flex;align-items:center;gap:4px}
+.nb button{width:26px;height:26px;border-radius:13px;border:1.5px solid var(--blue);color:var(--blue);font-size:16px;font-weight:700;line-height:1;flex:none}
+.nb b{flex:1;text-align:center;font-family:Figtree,sans-serif;font-size:16px;font-weight:900;color:#000;white-space:nowrap}
+.nb b small{font-size:12px;font-weight:700;color:var(--muted);margin-left:1px}
+.rp{height:28px;border-radius:14px;border:1px solid #d9d9d9;background:var(--soft);color:var(--muted);font-family:Figtree,'Noto Sans KR',sans-serif;font-size:12px;font-weight:800;width:100%}
+.rp.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.del{width:24px;height:24px;border-radius:12px;color:#999;font-size:16px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.stat span{font-family:Figtree,'Noto Sans KR',sans-serif;font-size:12px;font-weight:800;color:var(--muted)}
+.stat b{font-family:Figtree,sans-serif;font-size:20px;font-weight:900;color:#000}
+.stat b small{font-size:12px;font-weight:700;color:var(--muted)}
+.uline{height:38px;display:flex;align-items:center;border:0;border-bottom:1px solid var(--deep);font-size:14px;color:var(--deep);background:transparent;width:100%;outline:none;-webkit-user-select:text;user-select:text}
+.tg{width:44px;height:26px;border-radius:13px;background:#cfd6db;position:relative;flex:none;transition:background .2s}
+.tg::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s}
+.tg.on{background:var(--blue)}.tg.on::after{left:21px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:22px;font-size:14px;font-weight:700;z-index:9;animation:in .2s ease;white-space:nowrap}
+/* brew (dark) */
+.dark{background:var(--navy);color:#fff}
+.dark .eb{color:var(--fm)}
+.num{display:flex;flex-direction:column;gap:2px}
+.num span{font-family:Figtree,'Noto Sans KR',sans-serif;font-size:12px;font-weight:800;color:var(--fm)}
+.num b{font-family:Figtree,sans-serif;font-size:20px;font-weight:900;color:#fff}
+.num b small{font-size:12px;font-weight:700;color:var(--fm)}
+.spd{display:flex;gap:2px;padding:3px;border-radius:16px;background:var(--navy3)}
+.spd button{height:26px;padding:0 10px;border-radius:13px;font-family:Figtree,sans-serif;font-size:12px;font-weight:800;color:var(--fm)}
+.spd button.on{background:var(--blue);color:#fff}
+.radar circle.pulse{transform-origin:80px 80px;animation:pl 1.6s ease-out infinite}
+@keyframes pl{from{transform:scale(.4);opacity:.9}to{transform:scale(1.2);opacity:0}}
+.scr{scrollbar-width:none}
+/* tablet, landscape */
+.tab #app:has(#rail){flex-direction:row}
+#rail{width:88px;flex:none;background:#031a26;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0}
+#rail .lg{color:#fff;font-size:20px;font-weight:900;text-align:center;margin-bottom:14px}#rail .lg small{display:block;font-size:12px;letter-spacing:.14em;color:#b4bcc1}
+#rail a{display:flex;flex-direction:column;align-items:center;gap:4px;width:70px;padding:10px 0;border-radius:12px;color:#b4bcc1;font:800 12px Figtree,'Noto Sans KR',sans-serif}#rail a.on{background:var(--blue);color:#fff}
+#rail p{margin:auto 0 0;font-size:12px;font-weight:800;color:#b4bcc1;display:grid;gap:6px}#rail p b{color:var(--blue)}
+#ls{width:340px;flex:none;background:#fff;border-right:1px solid var(--rule);display:flex;min-height:0}#mn{flex:1;min-width:0;display:flex;min-height:0}
+#ls .scr{padding:20px;min-width:0}#mn .scr{padding:22px 26px;min-width:0}
+#app.home #ls #pc,#app.home #ls #go,#app.home #ls #go+p{display:none!important}#app.home #ls #slots{grid-template-columns:1fr!important}#app.home #ls .slot{height:52px}
+#ls section[style*="repeat(3"]{padding:12px!important}#ls section[style*="repeat(3"] b{font-size:20px!important}
+#app.profiles #mn #back,#app.history #mn .scr>a.lnk{display:none}#app.profiles #mn #try{margin-left:auto}
+#mn #lg{height:300px!important}#mn #eg{height:210px!important}#mn #sg{height:240px!important}#mn .num b{font-size:28px}
+#app.history #mn section[style*="repeat(3"]{grid-template-columns:repeat(6,1fr)!important}
+#mn .stp{grid-template-columns:28px 1fr 1fr 120px 28px;gap:16px}
+#app.machine #ls{display:none}#app.machine #mn .scr{display:block;columns:2;column-gap:26px}#app.machine #mn .scr>*{break-inside:avoid;margin-bottom:14px}#app.machine #mn .top{column-span:all}#app.machine #mn .scr>.eb{display:block;break-after:avoid}
+#mn{background:#fff}#mn .num b{color:#042130}#mn .num span,#mn .num b small{color:#4a5f6b}
+.gb,#mn .bw>section:nth-of-type(1){border:1px solid var(--rule);border-radius:12px;background:#fff!important;padding:16px!important}
+#rail{position:relative;z-index:2}#mn{position:relative;z-index:1}#ls{margin-right:0;transition:margin-right .5s cubic-bezier(.2,.75,.25,1)}#app.live #ls{margin-right:-340px}#app:not(.home) #ls{transition:none}
+#mn .bw>section:nth-of-type(1){flex:1;min-height:0}#mn .bw #lg{flex:1;height:auto!important;min-height:0}#mn .bw>section:nth-of-type(1)>div,#mn .bw small{color:#4a5f6b!important}
+#mn .bw #sd{color:#042130!important}#mn .bw>div:not([class]){background:#e6f4fc!important;color:#042130}#mn .bw .num b{font-size:28px}#mn .bw #tm{font-size:44px!important;color:#042130}#mn .bw .h1{font-size:28px!important}
+@media(prefers-reduced-motion:reduce){#ls{transition:none}}
+.aic{padding:14px 16px;display:flex;flex-direction:column;gap:10px}.aih{display:flex;align-items:center;justify-content:space-between;gap:8px}.aih b{display:flex;align-items:center;gap:6px;font:900 16px Figtree,'Noto Sans KR',sans-serif;color:#042130}.aih svg{color:var(--blue)}.aih .tag{font-size:12px;padding:3px 8px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--rule);background:#fff;color:#042130;font:700 14px Figtree,'Noto Sans KR',sans-serif}.chips button.on{background:#042130;border-color:#042130;color:#fff}
+.aiw{margin:0;font-size:14px;line-height:21px;color:#4a5f6b}.tl3{display:flex;gap:10px}.tl3 i{width:10px;height:10px;border-radius:5px;margin-top:4px;flex:none}.tl3 span{display:block;font-size:12px;font-weight:700;color:#4a5f6b}.tl3 b{font-size:16px;line-height:22px;color:#042130}
+.aib{display:flex;flex-wrap:wrap;gap:8px}.aib .sm{height:40px}.aia{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:#4a5f6b}[disabled]{opacity:.55;cursor:default}
+.aigo{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:12px;background:#e6f4fc;color:#042130}.aigo.on{box-shadow:inset 0 0 0 2px var(--blue)}.aigo svg{color:var(--blue);flex:none}.aigo>span{flex:1;min-width:0;font-size:12px;color:#4a5f6b}.aigo b{display:block;font:900 16px Figtree,'Noto Sans KR',sans-serif;color:#042130}.aigo i{font-style:normal;font-weight:800}
+.ai2{display:flex;flex-direction:column;gap:14px}.aif,.aid{padding:16px;display:flex;flex-direction:column;gap:12px}.d4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.d4 .stat{padding:8px 9px}.d4 .stat b{font-size:16px;white-space:nowrap}
+.ds{display:flex;align-items:center;gap:10px;min-height:36px;border-bottom:1px solid var(--line);font-size:14px}.ds .k{width:22px;height:22px;border-radius:11px;background:var(--tag);display:grid;place-items:center;font-weight:900;color:#000}.ds b{margin-left:auto;color:#042130;font-family:Figtree,'Noto Sans KR',sans-serif}
+.aie{border:1.5px dashed var(--rule);border-radius:12px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:14px;line-height:20px}.aie svg{color:var(--blue);width:34px;height:34px}.aie b{font-size:16px;color:#042130}
+.tab #mn .ai2{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}.tab #mn .aie{min-height:360px}.tab #mn .aiv #back{display:none}
+.zz{display:block;background:url(zeta-turn-b.webp) 0 0/100% 2000% no-repeat;aspect-ratio:1;transition:background-position 1.1s steps(19)}.zz.w{background-image:url(zeta-turn-w.webp)}.zz.bk{background-position:0 100%}
+.zm{display:flex;flex-direction:column;align-items:center;color:var(--ink)}.zm .zz{width:76px;margin:-6px 0 -4px}.zm em{font:800 12px Figtree,'Noto Sans KR',sans-serif;font-style:normal;color:#4a5f6b;white-space:nowrap}.zm em:empty{display:none}.zm.wait em{color:#b8500f}
+.scr:not(.dark) .zz.w{filter:drop-shadow(0 0 1px #6d8795)}#rail .zz{filter:drop-shadow(0 0 .7px #a0bbcc)}
+.hm{gap:14px}.hh{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}.hh .h1{font-size:28px;line-height:1;align-self:center;overflow-wrap:anywhere}.hh .h1 span{font-size:20px;line-height:1.35}
+.z3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border:solid var(--line);border-width:1px 0;padding:9px 0}.z3>div{display:flex;align-items:baseline;gap:7px}.z3>div:nth-child(2){justify-content:center}.z3>div:nth-child(3){justify-content:flex-end}.z3 span{font-size:12px;color:#4a5f6b}.z3 b{font:900 16px Figtree,sans-serif;color:#042130;white-space:nowrap}.z3 small{font-size:12px;font-weight:700;margin-left:2px}
+.hc{flex:1 1 150px;min-height:110px;display:flex}.hc .g{flex:1;height:100%}
+.qh{display:flex;justify-content:space-between;align-items:center}.qh .lnk{padding:4px 0}.qg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hm .slot{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;height:46px}.hm .slot i{color:#4a5f6b}.hm .slot.on i{color:#0b6fa8}.hm .pill{flex:none}
+.zc{display:flex;justify-content:center;flex:1;align-items:center;min-height:120px}.zc .zz{width:172px}
+.h1 span{text-transform:none}
+.ribbon{background:none;color:var(--body);padding:0}
+.aigo{background:#fff!important;border:1px solid var(--line)}
+.off #rail p b{color:#68777f}
+#rail .lg{width:88px;padding:0;margin:0 0 12px;gap:0;color:#fff}#rail .lg .zz{width:74px;margin:0}#rail .lg small{font-size:12px;letter-spacing:.12em;color:#fff;font-weight:900}#rail .lg em{color:#b4bcc1;margin-top:3px}#rail .lg.wait em{color:#ffb27a}#rn{display:flex;flex-direction:column;gap:8px}
+#app.home #ls{display:none}#mn .hm{padding:28px 32px 26px;gap:18px}#mn .hh{gap:24px}#mn .hh .h1{font-size:44px}#mn .hh .h1 span{font-size:28px}#mn .z3{grid-column:auto;border:0;padding:0;gap:30px;align-self:start}#mn .z3>div{flex-direction:column;gap:2px}#mn .z3 span{font-size:14px}#mn .z3 b{font-size:20px}
+#mn .qg{grid-template-columns:repeat(6,1fr);gap:10px}#mn .hm .slot{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:62px}
+@media(max-height:690px){html:not(.tab) .hm{padding-top:12px;padding-bottom:12px;gap:9px}html:not(.tab) .hm .slot{height:42px}html:not(.tab) .hh{gap:8px}html:not(.tab) .hh .h1{font-size:28px}html:not(.tab) .hh .h1 span{font-size:20px}html:not(.tab) .zm .zz{width:64px}html:not(.tab) .hm .pill{height:48px}}
+@media(prefers-reduced-motion:reduce){.zz{transition:none}}
+/* one white, one line, one header */
+.card,.row,.stat,.slot,.aigo{background:#fff!important;box-shadow:none;border:1px solid var(--line)}.slot.on,.row.on{border:2px solid var(--blue)}
+.gb,#mn .bw>section:nth-of-type(1),#ls,nav.tabs{border-color:var(--line)}#mn .bw>div:not([class]){background:none!important;padding:0!important}
+.h1,.dark .h1{font-size:28px!important;line-height:32px;letter-spacing:0;text-transform:none!important}.h1 span,span.h1{display:block;font-size:16px!important;line-height:24px;font-weight:800;color:var(--blue)}#nm.h1{line-height:34px}
+.eb:has(+.h1){order:2}div:has(>.eb+.h1){gap:2px!important}.top{align-items:center;min-height:56px}
+.row .tx b{line-height:20px}.row .tx span{line-height:18px}.row .no{line-height:20px}.slot b,.slot i{line-height:20px}.row .tx b .tag{line-height:16px;overflow:visible}
+.tab #ls .scr,.tab #mn .scr{padding:24px}.tab #mn .scr{position:relative}#app.profiles #mn div:has(>#try){position:absolute;right:24px;top:24px;min-height:0!important}
+#mn .hh .h1,#mn .bw .h1{font-size:28px!important}
+/* home */
+.seg.wide{position:relative;align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:0;flex:none}.seg.wide button{position:relative;z-index:1;background:none!important;height:36px;font-size:14px;transition:color .25s}.seg.wide i{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:18px;background:var(--blue);transform:translateX(calc(var(--k,0)*100%))}#lk.wide i{transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.trk{flex:1;min-height:0;margin:0 -20px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.trk::-webkit-scrollbar{display:none}.trk .pn{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 20px}.pn{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}.hm .g{touch-action:auto}.hm{overflow:hidden}
+.pn .h1{flex:none}.hc{flex:1 1 90px;min-height:90px}.dial{flex:1 1 110px;min-height:100px;display:flex;justify-content:center}.dial .lvv{height:100%;max-height:300px}
+.lvv{position:relative;aspect-ratio:600/540;flex:none}.lvv svg,.lvv i{position:absolute;inset:0;width:100%;height:100%}.lvv i{background:url(zeta-lever-b.webp) 0 var(--y,0%)/100% 3100% no-repeat;-webkit-mask:linear-gradient(transparent 7%,#000 27%);mask:linear-gradient(transparent 7%,#000 27%)}.skw .lvv i{background-image:url(zeta-lever-w.webp);filter:drop-shadow(0 0 1px #8fa3af)}
+.lvv path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:16}.lvv .d0{stroke:#dfe8ed}.lvv .d1{stroke:var(--blue);stroke-dasharray:1 2;stroke-dashoffset:var(--d,1)}.lvv text{font:800 30px Figtree,sans-serif;fill:#4a5f6b}
+.lvv.sm{height:104px;border-radius:12px;background:#fff}.lvv.sm text{display:none}.li{display:flex;align-items:center;gap:14px}.tab .lvv.sm{height:112px}
+.lh{margin:0;font-size:14px;line-height:20px;color:#4a5f6b;text-align:center}.lr{display:flex;flex-direction:column;gap:8px}.lr .row{min-height:52px;padding:4px 12px}
+.z3{margin:0}.hm .pill{height:52px}
+.tab .hm .z3{border:0;padding:0;gap:22px}.tab .two{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px}.tab .two .lv{border-right:1px solid var(--line);padding-right:28px}.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex:none}.tab .two .qg{grid-template-columns:repeat(3,1fr)}.tab .two .hm .slot,.tab #mn .two .slot{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;height:46px}
+/* connect */
+.cn{gap:16px}.cn .zc .zz{width:min(260px,38vh);transition:background-position 1.1s steps(19),transform .6s cubic-bezier(.5,0,.15,1),opacity .5s ease}.ci{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:14px}.ci b{font-size:16px;font-weight:900;color:#000}.cn>*:not(.zc){transition:opacity .4s ease,transform .4s ease}.cn.join>*:not(.zc){opacity:0;transform:translateY(8px);pointer-events:none}.cn #demo{align-self:center}.tab .cn{width:460px;align-self:center;overflow:visible}
+.act{display:flex;gap:10px;flex:none}.act .pill{flex:1}.fb{position:relative;overflow:hidden;flex:none;min-width:112px;height:52px;padding:0 16px;border-radius:45px;border:1.5px solid var(--blue);background:#fff;color:#0b6fa8;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:800 14px Figtree,'Noto Sans KR',sans-serif;white-space:nowrap}.fb>*{position:relative}.fb svg{width:20px;height:20px}.fb i{position:absolute;inset:0;background:var(--sky);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .12s linear}.fb.on svg{animation:drip .7s ease-in infinite}@keyframes drip{from{transform:translateY(-3px)}to{transform:translateY(4px);opacity:.4}}
+.hr{display:flex;align-items:center;gap:22px}.hr .fb{height:44px}.fr{align-items:center}.fr .fb,.jf .fb{height:42px}.jf{align-items:center;font-size:14px;line-height:20px}
+.pill{text-transform:none}.pill,.fb{-webkit-user-select:none}
+html:not(.tab) .dark>section:nth-of-type(1){flex:1;min-height:200px}html:not(.tab) .dark #lg{flex:1;height:auto!important;min-height:0}
+#app.home #mn .two .qg{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app.machine #mn .scr>.seg{width:fit-content}
+/* motion */
+.fl{position:absolute;inset:0;z-index:8;will-change:clip-path}
+.scr.enter{animation:in .34s cubic-bezier(.2,.8,.2,1)}
+.rise>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}.rise>:nth-child(2){animation-delay:.06s}.rise>:nth-child(3){animation-delay:.12s}.rise>:nth-child(4){animation-delay:.18s}.rise>:nth-child(n+5){animation-delay:.24s}.rise+.tabs{animation:up .5s .1s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pill,.slot,.row,.sm{transition:transform .16s ease,background-color .2s,border-color .2s}.pill:active,.slot:active,.row:active,.sm:active{transform:scale(.97)}
+@media(max-height:690px){html:not(.tab) .hm{gap:8px}html:not(.tab) .pn{gap:8px}html:not(.tab) .hm .z3{padding:6px 0}html:not(.tab) .qg{gap:6px}html:not(.tab) .hm .slot{height:38px}html:not(.tab) .lr .row:nth-child(2){display:none}html:not(.tab) .hm .pill,html:not(.tab) .hm .fb{height:46px}}
+@media(prefers-reduced-motion:reduce){.rise>*,.scr.enter,.rise+.tabs{animation:none}.cn .zc .zz,.cn>*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* window.name is set by the page that shows this app: "phone" or "tablet" */
+const LINK=window.parent!==window,TAB=window.name==='tablet',FM=LINK?1:2.5;
+const send=m=>{if(LINK)window.parent.postMessage(m,'*')};
+let LIVE=null,DRAW=null,SHOWN=0,HF='all';
+if(TAB)document.documentElement.classList.add('tab');
+/* ---------- data ---------- */
+const FACTORY=[
+ {id:1,name:'LOW PRESSURE',desc:'라이트 로스팅 · 싱글 오리진',temp:93.0,dose:18,target:40,steps:[{p:3,t:3,r:1},{p:3,t:42,r:0}]},
+ {id:2,name:'7 BAR',desc:'데일리 · 부드러운 산미와 단맛',temp:93.0,dose:18,target:38,steps:[{p:7,t:4,r:1},{p:7,t:27,r:0},{p:3.6,t:4,r:1}]},
+ {id:3,name:'BLOOMING',desc:'뜸들인 뒤 10 bar 본추출',temp:93.0,dose:18,target:36,steps:[{p:10,t:2,r:0},{p:3,t:5,r:0},{p:10,t:2,r:1},{p:10,t:17,r:0},{p:6,t:8,r:1}]},
+ {id:4,name:'E61',desc:'4 bar 프리인퓨전 · 정석 밸런스',temp:93.0,dose:18,target:36,steps:[{p:4,t:4,r:0},{p:9,t:4,r:1},{p:9,t:26,r:0}]},
+ {id:5,name:'LEVER',desc:'10 bar에서 1.2 bar로 디클라인',temp:92.5,dose:18,target:35,steps:[{p:10,t:8,r:1},{p:10,t:5,r:0},{p:1.2,t:21,r:1}]},
+ {id:6,name:'ZETA',desc:'다크 · 가는 분쇄 · 긴 불림',sig:1,temp:93.0,dose:18,target:40,steps:[{p:2,t:14,r:0},{p:8,t:5,r:1},{p:8,t:31,r:0}]}
+];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY='zeta-demo-v1';
+let S=null;
+function fresh(){
+ const s={connected:false,link:'Bluetooth',sel:6,presets:clone(FACTORY),lib:[],nextId:101,shots:[],nextShot:407,
+  machine:{brew:93.0,steam:125,auto:true,standby:30,water:'tank',clean:true}};
+ // seed history
+ const seed=[[5,'12월 20일','08:05',4],[1,'12월 20일','20:44',5],[4,'12월 21일','07:10',3],[3,'12월 21일','07:31',4],['paddle','12월 21일','07:55',4],[6,'12월 21일','08:12',5]];
+ seed.forEach(([pid,day,time,stars])=>{
+  let pr = pid==='paddle'?null:s.presets.find(p=>p.id===pid);
+  const res = simulateFull(pr?pr.steps:null, pr?pr.target:38.7, pr?pr.temp:93.2);
+  s.shots.unshift({id:s.nextShot++,pid:pr?pr.id:null,name:pr?pr.name:'레버 샷',paddle:!pr,day,clock:time,stars,dose:pr?pr.dose:18,
+   ...res, memo: pr?'':'에티오피아 구지 · 분쇄 2.8 · 단맛 좋음'});
+ });
+ return s;
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.presets){s.shots.concat(s.lib).forEach(q=>q.name=q.name.replace('패들','레버'));return s}}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}send({z:'save',S})}
+
+/* ---------- curve math ---------- */
+function buildPts(steps){
+ const pts=[[0,0]];let t=0,last=0;
+ steps.forEach(s=>{
+  if(s.r){t+=s.t;pts.push([t,s.p]);}
+  else{const j=Math.min(0.5,s.t*0.3);if(Math.abs(s.p-last)>0.01)pts.push([t+j,s.p]);t+=s.t;pts.push([t,s.p]);}
+  last=s.p;
+ });
+ return pts;
+}
+const totT=steps=>steps.reduce((a,s)=>a+s.t,0);
+function interp(pts,t){
+ if(t<=pts[0][0])return pts[0][1];
+ for(let i=1;i<pts.length;i++){if(t<=pts[i][0]){const[a,b]=[pts[i-1],pts[i]];const d=b[0]-a[0];return d<=0?b[1]:a[1]+(b[1]-a[1])*(t-a[0])/d;}}
+ return pts[pts.length-1][1];
+}
+function stepAt(steps,t){let acc=0;for(let i=0;i<steps.length;i++){acc+=steps[i].t;if(t<acc)return i;}return steps.length-1}
+function paddleTarget(t){const P=[[0,0],[2,1.5],[6,2.2],[9,3],[11,6.5],[13,8.6],[18,8.2],[22,7.4],[26,6.1],[30,4.8],[33.1,3.9]];return interp(P,t)}
+// Simulated machine: pump follows target with lag, flow from pressure, app scale integrates
+function makeSim(steps,target,temp){
+ const pts=steps?buildPts(steps):null;
+ const T=steps?totT(steps):33.1;
+ const tgt=t=>pts?interp(pts,t):paddleTarget(t);
+ let area=0;for(let t=0;t<T;t+=0.1)area+=tgt(t)*0.1*(t>3?1:0.25);
+ const k=target/area;
+ const st={t:0,p:0,f:0,w:0,temp:temp-0.2,T,pts,tgt,samples:[[0,0,0]],done:false,reason:''};
+ st.tick=function(){
+  const dt=0.1;st.t=+(st.t+dt).toFixed(2);
+  const tp=tgt(st.t);
+  st.p+= (tp-st.p)*0.32 + (Math.random()-.5)*0.06; if(st.p<0)st.p=0;
+  const fl=k*st.p*(st.t>3?1:0.25)*(1+(Math.random()-.5)*0.06);
+  st.f=fl; st.w+=fl*dt;
+  st.temp+= (temp-st.temp)*0.05+(Math.random()-.5)*0.03;
+  if(Math.round(st.t*10)%2===0)st.samples.push([st.t,+st.p.toFixed(2),+st.f.toFixed(2)]);
+  if(st.w>=target){st.done=true;st.reason='목표 무게 도달';}
+  else if(st.t>=T){st.done=true;st.reason='곡선 끝';}
+ };
+ return st;
+}
+function simulateFull(steps,target,temp){
+ const s=makeSim(steps,target,temp);let n=0;while(!s.done&&n<1200){s.tick();n++;}
+ const peak=Math.max(...s.samples.map(x=>x[1]));
+ return {time:+s.t.toFixed(1),out:+s.w.toFixed(1),temp:+s.temp.toFixed(1),peak:+peak.toFixed(1),samples:s.samples,target:steps?buildPts(steps):null};
+}
+
+/* ---------- graph ---------- */
+function graph(svg,o){
+ const W=svg.clientWidth||320,H=svg.clientHeight||160;
+ const L=o.noAxis?2:24,R=W-4,Tp=6,B=H-(o.noAxis?2:18);
+ const T=o.T,MP=o.maxP||12;
+ const x=t=>L+(t/T)*(R-L),y=p=>B-(p/MP)*(B-Tp);
+ const grid=o.dark?'#13394d':'#e5e5e5',lab=o.dark?'#68777f':'#666';
+ let h='';
+ if(!o.noAxis){
+  for(let p=0;p<=MP;p+=3)h+=`<line x1="${L}" x2="${R}" y1="${y(p)}" y2="${y(p)}" stroke="${grid}"/><text x="${L-6}" y="${y(p)+3.5}" text-anchor="end" font-size="12" font-weight="700" fill="${lab}" font-family="Figtree,sans-serif">${p}</text>`;
+  const stepX=T>60?20:10;
+  for(let t=0;t<=T+0.01;t+=stepX)h+=`<text x="${x(t)}" y="${H-3}" text-anchor="${t===0?'start':'middle'}" font-size="12" font-weight="700" fill="${lab}" font-family="Figtree,sans-serif">${t}${t+stepX>T?' s':''}</text>`;
+ }
+ (o.bands||[]).forEach(b=>{h+=`<rect x="${x(b.a)}" y="${Tp}" width="${Math.max(2,x(b.b)-x(b.a))}" height="${B-Tp}" fill="${b.c}" opacity=".16"/><rect x="${x(b.a)}" y="${B-3}" width="${Math.max(2,x(b.b)-x(b.a))}" height="3" fill="${b.c}"/>`});
+ (o.series||[]).forEach(s=>{
+  if(!s.pts||s.pts.length<2)return;
+  const d=s.pts.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ');
+  if(s.fill)h+=`<path d="${d} L${x(s.pts[s.pts.length-1][0]).toFixed(1)} ${B} L${x(s.pts[0][0]).toFixed(1)} ${B}Z" fill="${s.color}" fill-opacity="${s.fill}"/>`;
+  h+=`<path class="${s.anim?'anim':''}" d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w||2.5}" stroke-linejoin="round" stroke-linecap="round" ${s.dash?`stroke-dasharray="${s.dash}"`:''}/>`;
+ });
+ if(o.nowT!=null)h+=`<line x1="${x(o.nowT)}" x2="${x(o.nowT)}" y1="${Tp}" y2="${B}" stroke="${o.dark?'#fff':'#000'}" stroke-width="1"/>`;
+ (o.handles||[]).forEach((q,i)=>{h+=`<circle data-h="${i}" cx="${Math.min(x(q[0]),R-8)}" cy="${y(q[1])}" r="${o.selH===i?13:10}" fill="${o.selH===i?'#249edc':'#fff'}" stroke="${o.selH===i?'#fff':'#249edc'}" stroke-width="3"/><circle data-h="${i}" cx="${Math.min(x(q[0]),R-8)}" cy="${y(q[1])}" r="24" fill="transparent"/>`;});
+ svg.innerHTML=h;
+ svg._map={x,y,L,R,Tp,B,T,MP};
+ svg.querySelectorAll('path.anim').forEach(p=>{const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .9s ease-out';p.style.strokeDashoffset=0;});
+}
+function spark(pts,T,color,w,h){
+ const x=t=>(t/T)*w,y=p=>h-2-(p/11)*(h-4);
+ return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${pts.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+let app=$('#app');
+const allProfiles=()=>[...S.presets,...S.lib];
+const prof=id=>allProfiles().find(p=>p.id===+id);
+const fmt=(v,d=1)=>(+v).toFixed(d);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+function ask(b){if(b.dataset.sure)return true;const t=b.textContent;b.dataset.sure=1;b.textContent='한 번 더 누르면 바로 실행돼요';b.style.color='#c0392b';setTimeout(()=>{delete b.dataset.sure;b.textContent=t;b.style.color='#666'},2500);return false}
+function go(h){location.hash=h}
+const ICON={
+ ai:'<path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.800-5.200L4 11l5.200-1.800z"/><path d="M18.500 16v4M16.500 18h4"/>',
+ drop:'<path d="M12 3.500c3.500 4.200 5.800 7 5.800 10.200a5.800 5.800 0 0 1-11.600 0C6.200 10.500 8.500 7.700 12 3.500z"/>',
+ brew:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2.5M12 3.5v2.5"/>',
+ prof:'<path d="M3 20h18"/><path d="M3 16h4v-5h5V6h5v6h4"/>',
+ hist:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ mach:'<path d="M2.500 15.500L4 5.300C4.300 3 6 3 6 5.300V7"/><rect x="4" y="7" width="17" height="8" rx="1.200"/><path d="M9.500 6h5v4.500h-5zM12 3.500V8M17 10h2M6 15.500v3h13v-3M3.500 18.500h18V21h-18z"/>'
+};
+const ic=n=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+function tabs(on){
+ if(TAB)return'';
+ const t=[['home','brew','추출'],['profiles','prof','프로파일'],['history','hist','기록'],['machine','mach','머신']];
+ return `<nav class="tabs">${t.map(([h,i,l])=>`<a href="#${h}" class="${on===h?'on':''}"><i>${ic(i)}</i>${l}</a>`).join('')}</nav>`;
+}
+function setStatus(dark){try{window.ZetaNative&&ZetaNative.statusBar(dark?'#042130':'#ffffff',!dark)}catch(e){}}
+
+/* ---------- screens ---------- */
+let SIM=null,TIMER=null,SPEED=2,EDIT=null;
+function stopTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}}
+
+// QUIET: same screen, only its content changed -> no entry animation, keep scroll position
+let QUIET=false;
+function render(){
+ stopTimer();
+ const quiet=QUIET;QUIET=false;
+ const old=app.querySelector('.scr');const top=quiet&&old?old.scrollTop:0;
+ const h=(location.hash||'#home').slice(1);const [name,arg]=h.split('/');
+ if(!S.connected&&!OFF&&name!=='connect'){go('connect');return}
+ if(OFF&&name==='brew'){location.replace('#home');return}
+ setStatus(name==='brew');
+ DRAW=null;
+ if(TAB)return tablet(name,arg,quiet);
+ ({connect:vConnect,home:vHome,brew:vBrew,profiles:vProfiles,edit:vEdit,history:vHistory,shot:vShot,ai:vAi,machine:vMachine}[name]||vHome)(arg);
+ const sc=app.querySelector('.scr');
+ if(sc){if(quiet)sc.scrollTop=top;else sc.classList.add(RISE?'rise':'enter');RISE=0}
+}
+let SIDE=null,MAIN=null,LASTL='';
+const at=(el,f,a)=>{app=el;f(a)};
+function tablet(name,arg,quiet){
+ const root=$('#app');
+ if(name==='connect'){SIDE=MAIN=null;root.className='';return at(root,vConnect)}
+ if(!MAIN){root.innerHTML='<nav id="rail"><a href="#machine" class="lg zm">'+zeta(OFF)+'<small>ZETA</small><em role="status"></em></a><div id="rn"></div><p class="fg"><span><b>●</b> 머신</span><span><b>●</b> 저울</span></p></nav><aside id="ls"></aside><main id="mn"></main>';SIDE=$('#ls');MAIN=$('#mn')}
+ const sec={home:'home',brew:'home',profiles:'profiles',edit:'profiles',ai:'profiles',history:'history',shot:'history',machine:'machine'}[name]||'home';
+ $('#rn').innerHTML=[['home','brew','추출'],['profiles','prof','프로파일'],['history','hist','기록'],['machine','mach','머신']].map(([k,i,l])=>`<a href="#${k}" class="${k===sec?'on':''}">${ic(i)}${l}</a>`).join('');paintState();
+ root.className=sec+(sec==='home'&&(name==='brew'||LIVE)?' live':'');const y=SIDE.querySelector('.scr')?.scrollTop||0,same=LASTL===sec;LASTL=sec;
+ if(sec==='home'){SIDE.innerHTML='';at(MAIN,name==='brew'||LIVE?vBrew:vHome)}
+ else if(name==='ai'){SHOWN=0;at(SIDE,vProfiles,'');at(MAIN,vAi)}
+ else if(sec==='profiles'){const lib=arg==='lib'||(name==='edit'&&+arg>100),id=name==='edit'?+arg:lib?(S.lib[0]||{}).id:S.sel<100?S.sel:6;SHOWN=id;at(SIDE,vProfiles,lib?'lib':'');if(id)at(MAIN,vEdit,id);else MAIN.innerHTML='<div class="scr"></div>'}
+ else if(sec==='history'){if(name==='history'&&arg)HF=arg;const s=name==='shot'?S.shots.find(x=>x.id===+arg):S.shots[0];SHOWN=s?s.id:0;at(SIDE,vHistory);if(s)at(MAIN,vShot,s.id);else MAIN.innerHTML='<div class="scr"></div>'}
+ else{SIDE.innerHTML='';at(MAIN,vMachine)}
+ const sc=SIDE.querySelector('.scr');if(sc&&same)sc.scrollTop=y;if(!quiet)MAIN.querySelector('.scr')?.classList.add(RISE?'rise':'enter');RISE=0;
+}
+function refresh(){QUIET=true;render()}
+function swap(h){QUIET=true;location.replace(h)}
+window.addEventListener('hashchange',render);
+
+function vConnect(){
+ const off=OFF;
+ app.innerHTML=`<div class="scr cn">
+ <div><h1 class="h1">${off?'제타와':'제타를'}<br><span>${off?'연결이 끊겼어요':'찾았어요'}</span></h1></div>
+ <div class="zc">${zeta(!off)}</div>
+ <div class="ci"><b>EL ROCIO ZETA</b><span>ZT-0142 · 신호 강함</span></div>
+ <div class="seg wide" id="lk" style="--k:${S.link==='Wi-Fi'?1:0}"><button data-l="Bluetooth">Bluetooth</button><button data-l="Wi-Fi">Wi-Fi</button><i></i></div>
+ <button class="pill p" id="cn">${off?'다시 연결':'연결'}</button>
+ <button class="lnk" id="demo"${LINK&&!off?' hidden':''}>${off?'연결 없이 둘러보기 ›':'머신 없이 둘러보기 ›'}</button></div>`;
+ const mk=()=>{$('#lk').style.setProperty('--k',S.link==='Wi-Fi'?1:0);$('#lk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.link))};mk();
+ $('#lk').onclick=e=>{const l=e.target.dataset.l;if(!l)return;S.link=l;save();mk()};
+ const sc=app.querySelector('.scr'),z=app.querySelector('.zz');
+ if(off)setTimeout(()=>z.classList.add('bk'),380);
+ const done=()=>{OFF=false;S.connected=true;save();RISE=1;go('home')};
+ $('#cn').onclick=()=>{if(sc.classList.contains('join'))return;sc.classList.add('join');z.classList.remove('bk');
+  /* it turns to face you, then the phone lets it fade away and the tablet parks it in the menu */
+  const wait=calm()?200:1250;setTimeout(()=>{if(!z.isConnected)return;if(TAB){const r=z.getBoundingClientRect();z.style.transform=`translate(${44-r.left-r.width/2}px,${57-r.top-r.height/2}px) scale(${74/r.width})`}else{z.style.transform='scale(1.18)';z.style.opacity=0}},wait);
+  setTimeout(()=>{if(!z.isConnected)return;done();send({z:'linked'})},wait+(TAB?640:560))};
+ $('#demo').onclick=()=>{if(off){go('home');return}done()};
+}
+
+/* Concept: the pressure curve is the hero.
+   1 one curve per screen, and it is the biggest thing on it
+   2 the headline names the coffee, its second line gives the numbers; never the brand or "ready"
+   3 the ZETA mark: on the phone only while connecting, on the tablet small in the menu. Back turned = not connected
+   4 one filled blue button per screen; navy only while coffee is running */
+let HEAT={k:'ready',skin:'b'},OFF=false;
+const zeta=back=>`<span class="zz ${HEAT.skin==='w'?'w':''} ${back?'bk':''}" role="img" aria-label="엘로치오 제타"></span>`;
+function paintState(){
+ const R=document;R.documentElement.classList.toggle('off',OFF);R.documentElement.classList.toggle('skw',HEAT.skin==='w');const wait=!OFF&&HEAT.k!=='ready',p=prof(S.sel)||S.presets[5];
+ R.querySelectorAll('.zz').forEach(e=>{e.classList.toggle('w',HEAT.skin==='w');if(!e.closest('.zc'))e.classList.toggle('bk',OFF)});
+ R.querySelectorAll('.zm').forEach(e=>{e.classList.toggle('wait',wait);e.querySelector('em').textContent=OFF?'연결 끊김':wait?(HEAT.k==='cool'?'식히는 중':'예열 중'):''});
+ const u=R.querySelector('#un');if(u&&!u.dataset.busy){u.disabled=false;u.textContent=OFF?'다시 연결':'연결 끊기'}
+ paintFlush();const z=R.querySelector('#z1');if(!z)return;
+ z.innerHTML=OFF?'–':wait?`${fmt(HEAT.now)}<small>→ ${fmt(HEAT.set)}°</small>`:fmt(HEAT.set||S.machine.brew)+'<small>°C</small>';z.style.color=wait?'#b8500f':'';
+ R.querySelector('#z2').innerHTML=OFF?'–':S.machine.steam+'<small>°C</small>';R.querySelector('#z3').innerHTML=OFF?'–':'0.0<small>g</small>';
+ const rp=R.querySelector('#rp');if(rp)rp.disabled=OFF||wait||FL>0;const g=R.querySelector('#go');if(g.dataset.busy)return;g.disabled=wait||FL>0;R.querySelector('#gol').textContent=FL>0?'플러시 중':OFF?'제타 다시 연결':wait?(HEAT.k==='cool'?'온도 낮추는 중':'예열 중'):'추출 시작';
+}
+const gone=()=>{OFF=true;S.connected=false;save();if(TAB)paintState();else go('connect')};
+function unlink(){gone();send({z:'unlink'})}
+function relink(b){if(!OFF||b.dataset.busy)return;b.dataset.busy=1;b.disabled=true;(b.querySelector('#gol')||b).textContent='연결하는 중…';setTimeout(()=>{OFF=false;S.connected=true;save();send({z:'linked'});delete b.dataset.busy;b.disabled=false;paintState()},900)}
+const mark=()=>`<a href="#machine" class="zm" aria-label="제타 상태, 머신 화면으로">${zeta(OFF)}<em role="status"></em></a>`;
+const peak=q=>fmt(Math.max(...q.steps.map(s=>s.p))).replace('.0','');
+
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* the pressed button grows until it is the next screen */
+let RISE=0;
+function flood(from,run,to){
+ RISE=1;if(calm())return run();
+ const host=TAB&&MAIN?MAIN:document.querySelector('#app'),H=host.getBoundingClientRect(),ok=from&&from.isConnected,r=ok?from.getBoundingClientRect():{left:H.left+H.width*.35,right:H.left+H.width*.65,top:H.bottom-50,bottom:H.bottom-10};
+ const px=v=>Math.max(0,v).toFixed(1)+'px',a='inset('+px(r.top-H.top)+' '+px(H.right-r.right)+' '+px(H.bottom-r.bottom)+' '+px(r.left-H.left)+' round 28px)',z='inset(0px 0px 0px 0px round 0px)';
+ const c0=ok&&from.classList.contains('w')?'#fff':'#249edc',f=document.createElement('div');f.className='fl';host.appendChild(f);
+ f.animate([{clipPath:a,background:c0,easing:'cubic-bezier(.6,0,.15,1)'},{clipPath:z,background:c0,offset:.68},{clipPath:z,background:to}],{duration:760,fill:'forwards'});
+ setTimeout(()=>{run();setTimeout(()=>f.remove(),300)},760);
+}
+const brewTo=TAB?'#fff':'#042130';
+const startBrew=b=>flood(b,()=>go('brew'),brewTo);
+/* the stop button first shows the result, then opens into it */
+function endBrew(d,why){
+ const b=document.querySelector('#stop'),to='#shot/'+d.id;if(!b){toast('추출 끝 · '+why);location.replace(to);return}
+ b.style.pointerEvents='none';b.textContent=fmt(d.out)+' g · '+fmt(d.time)+' s';const st=$('#st');if(st)st.textContent='추출 끝 · '+why;
+ setTimeout(()=>{if(b.isConnected&&!LIVE)flood(b,()=>{JUST=d.id;location.replace(to)},'#fff')},900);
+}
+/* a drawn shot as ramp steps, the way the machine replays it */
+function stepsOf(s){const pts=s.samples.map(q=>[q[0],q[1]]),o=[];let l=0;for(let t=4;t<s.time+3.99;t+=4){const e=Math.min(t,s.time);if(e-l<.5)break;o.push({p:Math.round(interp(pts,e)*10)/10,t:Math.max(1,Math.round(e-l)),r:1});l=e}return o}
+/* the real ZETA group head and lever, 31 rendered frames from 0 (6 o'clock) to 9 bar (8 o'clock) */
+const ARC='M327.4 467.6L305.9 466.8L284.6 464.1L263.6 459.8L243.3 453.8L223.6 446.1L204.9 437L187.3 426.4L170.8 414.4L155.8 401.3L142.2 387.1L130.1 371.9L119.7 355.9';
+const lvv=c=>'<div class="lvv '+(c||'')+'" role="img" aria-label="제타 레버. 6시가 0 bar, 왼쪽으로 돌려 8시가 9 bar"><svg viewBox="0 0 600 540"><path class="d0" d="'+ARC+'"/><path class="d1" d="'+ARC+'" pathLength="1"/><text x="327" y="516" text-anchor="middle">0</text><text x="62" y="372" text-anchor="middle">9 bar</text></svg><i></i></div>';
+function setLever(e,p){const k=Math.max(0,Math.min(1,p/9));e.style.setProperty('--y',(Math.round(k*30)/30*100).toFixed(3)+'%');e.style.setProperty('--d',1-k)}
+/* shows the move three times, then rests at 0 */
+function leverHint(e){if(!e)return;if(calm())return setLever(e,0);const t0=performance.now(),f=()=>{if(!e.isConnected)return;const t=(performance.now()-t0)/1000-.7,u=t%4.4,s=x=>x*x*(3-2*x);if(t>13.2)return setLever(e,0);setLever(e,t<0?0:9*(u<1.5?s(u/1.5):u<2.2?1:u<3.4?1-s((u-2.2)/1.2):0));requestAnimationFrame(f)};setLever(e,0);f()}
+/* group flush: one tap runs it, a second tap stops it */
+let FL=0,FT=0,JUST=0;
+const flushBtn=()=>'<button class="fb"><i></i>'+ic('drop')+'<span></span></button>';
+function paintFlush(){document.querySelectorAll('.fb').forEach(b=>{const n=S.machine.fl||5;b.classList.toggle('on',FL>0);b.disabled=OFF;b.style.setProperty('--f',FL>0?1-FL/n:0);b.querySelector('span').textContent=FL>0?'멈추기 '+Math.ceil(FL):'플러시';b.setAttribute('aria-label',FL>0?'플러시 멈추기':'플러시 '+n+'초 시작')})}
+function setFlush(v){FL=Math.max(0,v);paintState()}
+function flush(){
+ if(OFF||LIVE)return;const n=S.machine.fl||5;clearInterval(FT);
+ if(FL>0){send({z:'flush',s:0});return setFlush(0)}
+ setFlush(n);if(LINK)return send({z:'flush',s:n});
+ const t=Date.now();FT=setInterval(()=>{setFlush(n-(Date.now()-t)/1000);if(!FL)clearInterval(FT)},100);
+}
+document.addEventListener('click',e=>{if(e.target.closest('.fb'))flush()});
+function vHome(){
+ const rec=S.shots.filter(s=>s.paddle).slice(0,TAB?3:2),best=S.shots.find(s=>s.paddle&&s.time>=15&&s.out>=10),L=S.hm==='lever';
+ const lever='<section class="pn lv" aria-label="레버 추출"><h1 class="h1">레버<br><span>돌린 만큼 그대로</span></h1>'+
+ '<div class="dial">'+lvv()+'</div>'+
+ '<p class="lh">제타의 레버를 왼쪽으로 돌리면 바로 시작해요.</p>'+
+ '<div class="qh"><span class="eb">최근 레버 샷</span><a href="#history/paddle" class="lnk">모두 보기 ›</a></div>'+
+ '<div class="lr">'+(rec.map(s=>'<button class="row" data-s="'+s.id+'">'+spark(s.samples.map(q=>[q[0],q[1]]),Math.max(...s.samples.map(q=>q[0])),'#249edc',52,30)+'<span class="tx"><b>#'+s.id+'</b><span>'+fmt(s.out)+' g · '+fmt(s.time)+' s · 최고 '+fmt(s.peak)+' bar</span></span></button>').join('')||'<p class="lh">아직 없어요. 레버로 내리면 여기에 쌓여요.</p>')+'</div>'+
+ '<div class="act">'+(TAB?'':flushBtn())+'<button class="pill o" id="rp" '+(best?'':'hidden')+'>'+(best?'#'+best.id:'')+' 그대로 내리기</button></div></section>';
+ const z3='<div class="z3"><div><span>추출</span><b id="z1"></b></div><div><span>스팀</span><b id="z2"></b></div><div><span>저울</span><b id="z3"></b></div></div>';
+ const pro='<section class="pn pf" aria-label="프로파일 추출">'+(TAB?'<header class="ph"><h1 class="h1" id="hn"></h1><div class="hr">'+z3+flushBtn()+'</div></header>':'<h1 class="h1" id="hn"></h1>')+'<div class="hc"><svg class="g" id="pv" role="img" aria-label="압력 곡선"></svg></div><div class="qh"><span class="eb">퀵 슬롯</span><a id="he" class="lnk">곡선 고치기 ›</a></div><div class="qg" id="slots">'+S.presets.map(q=>'<button class="slot '+(q.id===S.sel?'on':'')+'" data-id="'+q.id+'" aria-pressed="'+(q.id===S.sel)+'"><i>0'+q.id+'</i><b>'+esc(q.name)+'</b></button>').join('')+'</div><div class="act">'+(TAB?'':flushBtn())+'<button class="pill p" id="go"><span id="gol"></span></button></div></section>';
+ app.innerHTML='<div class="scr hm">'+(TAB?'<div class="two">'+lever+pro+'</div>'
+  :'<div class="seg wide" id="hs" role="tablist"><button role="tab" data-m="prof">프로파일</button><button role="tab" data-m="lever">레버</button><i></i></div>'+z3+'<div class="trk" id="tk">'+pro+lever+'</div>')+'</div>'+tabs('home');
+ leverHint(app.querySelector('.lvv'));PV=null;homeCard();paintState();
+ if(!TAB){const tk=$('#tk'),hs=$('#hs'),mark=()=>{const k=tk.clientWidth?Math.min(1,Math.max(0,tk.scrollLeft/tk.clientWidth)):0,m=k>.5?'lever':'prof';hs.style.setProperty('--k',k);hs.querySelectorAll('button').forEach(b=>{const o=b.dataset.m===m;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});if(S.hm!==m){S.hm=m;save()}};
+  if(L)tk.scrollLeft=tk.clientWidth;mark();tk.addEventListener('scroll',mark,{passive:true});
+  hs.onclick=e=>{const m=e.target.dataset.m;if(m)tk.scrollTo({left:m==='lever'?tk.clientWidth:0,behavior:calm()?'auto':'smooth'})}}
+ $('#slots').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=+b.dataset.id;if(id===S.sel)return;pickSel(id);
+  $('#slots').querySelectorAll('.slot').forEach(s=>{const on=+s.dataset.id===id;s.classList.toggle('on',on);s.setAttribute('aria-pressed',on)});homeCard();paintState()};
+ app.querySelector('.lr').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go('shot/'+b.dataset.s)};
+ $('#go').onclick=()=>OFF?relink($('#go')):startBrew($('#go'));
+ $('#rp').onclick=()=>{const s=best,q={id:0,name:'레버 샷 #'+s.id,steps:stepsOf(s),target:s.out,temp:s.temp,dose:s.dose};flood($('#rp'),()=>{if(LINK){LIVE=fresh1(q);send({z:'start',id:0,n:q.name,s:q.steps,g:q.target,c:q.temp})}go('brew')},brewTo)};
+}
+/* picking a slot bends the old curve into the new one */
+let PV=null,PVN=0;
+function homeCard(){
+ const p=prof(S.sel)||S.presets[5],T=totT(p.steps),pts=buildPts(p.steps),sv=$('#pv'),was=PV,n=++PVN;PV={T,pts};
+ $('#hn').innerHTML=esc(p.name)+'<br><span>'+peak(p)+' bar · '+T+'초 · '+fmt(p.target).replace('.0','')+' g</span>';$('#he').href='#edit/'+p.id;
+ const put=(T,pts,an)=>graph(sv,{T,series:[{pts,color:'#249edc',w:4,fill:.14,anim:an}]});
+ if(!was||calm())return put(T,pts,was?0:1);
+ const t0=performance.now(),N=90,step=()=>{if(n!==PVN||!sv.isConnected)return;const u=Math.min(1,(performance.now()-t0)/420),e=1-Math.pow(1-u,3);if(u>=1)return put(T,pts);const TT=was.T+(T-was.T)*e,o=[];for(let i=0;i<=N;i++){const k=i/N,a=interp(was.pts,k*was.T),b=interp(pts,k*T);o.push([k*TT,a+(b-a)*e])}put(TT,o);requestAnimationFrame(step)};step();
+}
+function pickSel(id){S.sel=id;const p=prof(id);if(LINK&&p)S.machine.brew=p.temp;save();if(p)send({z:'sel',id,c:p.temp})}
+
+const fresh1=(p,free)=>({prof:free?{id:0,name:'매뉴얼',steps:[],target:0,dose:18}:p,free:!!free,t:0,p:0,f:0,w:0,temp:p?p.temp:93,T:free?30:totT(p.steps),pts:free?null:buildPts(p.steps),samples:[[0,0,0]],man:false,pad:0});
+const setSpd=v=>{SPEED=v;const e=$('#spd');if(e)[...e.children].forEach(b=>b.classList.toggle('on',+b.dataset.v===v))};
+/* messages from the machine */
+if(LINK)addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data||{};
+ if(m.z==='init'){if(m.S){S=m.S;S.shots.concat(S.lib).forEach(q=>q.name=q.name.replace('패들','레버'))}m.P.forEach((q,i)=>Object.assign(S.presets[i],{steps:q.s,target:q.g,temp:q.c}));SPEED=m.speed;
+  if(m.live){S.connected=true;LIVE=fresh1(m.live.free?null:{id:m.live.id,name:m.live.n,steps:m.live.s,target:m.live.g,temp:m.live.c,dose:18},m.live.free);LIVE.samples=m.live.a;go('brew');return render()}
+  if(m.again&&S.connected){send({z:'linked'});return render()}
+  S.connected=false;location.hash==='#connect'?render():go('connect');setTimeout(()=>$('#cn')&&$('#cn').click(),1000)}
+ else if(m.z==='off')gone()
+ else if(m.z==='s'){if(OFF)return;if(FL)FL=0;if(!LIVE){if(!m.free)return;LIVE=fresh1(null,true);SHOWN=0;location.hash==='#brew'?render():flood($('.dial'),()=>{if(LIVE)go('brew')},brewTo)}
+  Object.assign(LIVE,{t:m.t,p:m.p,f:m.f,w:m.w,temp:m.c,man:m.man,pad:m.pad});const l=LIVE.samples;if(m.t-l[l.length-1][0]>=.19)l.push([+m.t.toFixed(2),+m.p.toFixed(2),+m.f.toFixed(2)]);if(DRAW)DRAW()}
+ else if(m.z==='speed')setSpd(m.v);
+ else if(m.z==='fl')setFlush(m.left);
+ else if(m.z==='st'){HEAT=m;paintState()}
+ else if(m.z==='cancel'){LIVE=null;if(location.hash==='#brew')location.replace('#home');else render()}
+ else if(m.z==='done'){if(!LIVE)return;const s=LIVE,n=new Date();LIVE=null;const d={id:S.nextShot++,pid:s.free?null:s.prof.id,name:s.free?'레버 샷':s.prof.name,paddle:s.free,day:`${n.getMonth()+1}월 ${n.getDate()}일`,clock:`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`,stars:0,dose:s.prof.dose||18,time:+m.t.toFixed(1),out:+m.w.toFixed(1),temp:+m.c.toFixed(1),peak:+Math.max(...s.samples.map(x=>x[1])).toFixed(1),samples:s.samples,target:s.pts,memo:''};
+  S.shots.unshift(d);save();endBrew(d,m.why);if(S.aiAuto&&d.time>=8)getTip(d.id)}
+ else if(m.z==='ai'){const r=WAIT[m.id];if(r){delete WAIT[m.id];r(m)}}
+});
+function vBrew(){
+ if(LINK&&!LIVE){const q=prof(S.sel)||S.presets[5];LIVE=fresh1(q);send({z:'start',id:q.id,n:q.name,s:q.steps,g:q.target,c:q.temp})}
+ const p=LINK?LIVE.prof:prof(S.sel)||S.presets[5],free=LINK&&LIVE.free;
+ SIM=LINK?LIVE:makeSim(p.steps,p.target,S.machine.brew);
+ let T=SIM.T;
+ app.innerHTML=`<div class="scr ${TAB?'bw':'dark'}" style="gap:14px">
+ <header style="display:flex;align-items:flex-end;justify-content:space-between">
+ <div style="display:flex;flex-direction:column;gap:8px"><span class="eb" id="st" style="color:#249edc">● 추출 중</span>
+ <h1 class="h1" style="${TAB?'':'color:#fff;'}font-size:28px;text-transform:uppercase">${free?'레버':esc(p.name)}<br><span>${free?'직접 내리는 중':'목표 '+fmt(p.target).replace('.0','')+' g'}</span></h1></div>
+ <div style="text-align:right;display:flex;flex-direction:column;gap:2px;align-items:flex-end"><div class="spd" id="spd">${[1,2,4].map(v=>`<button data-v="${v}" class="${SPEED===v?'on':''}">${v}×</button>`).join('')}</div>
+ <b class="fg" style="font-size:44px;font-weight:900;line-height:1" id="tm">0.0<small style="font-size:16px;color:#b4bcc1"> s</small></b></div></header>
+ <section style="border-radius:12px;background:#031d2a;padding:12px 12px 8px;display:flex;flex-direction:column;gap:6px">
+ <div style="display:flex;justify-content:space-between;font-size:12px;color:#b4bcc1"><span class="eb">압력 bar</span><span style="display:flex;gap:10px"><span><b style="color:#249edc">━</b> 실제</span><span>┅ 목표</span><span><b style="color:${TAB?'#c2417c':'#c4e8f8'}">━</b> 유량${FM>1?'×2.5':''}</span></span></div>
+ <svg class="g" id="lg" style="height:230px"></svg></section>
+ <section style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+ <div class="num"><span>압력</span><b id="np">0.0<small> bar</small></b></div><div class="num"><span>유량</span><b id="nf">0.0<small> ml/s</small></b></div>
+ <div class="num"><span>온도</span><b id="nt">${fmt(S.machine.brew)}<small> °C</small></b></div><div class="num"><span>앱 저울</span><b id="nw">0.0<small> g</small></b></div></section>
+ <section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:4px;height:8px" id="bar">${p.steps.map((s,i)=>`<span data-i="${i}" style="flex:${s.t};border-radius:4px;background:#13394d"></span>`).join('')}</div>
+ <div class="fg" id="sd" style="font-size:12px;font-weight:800;color:#fff"></div></section>
+ <div style="border-radius:8px;background:#11567f;padding:12px 14px;font-size:14px;line-height:18px">${free?'<div class="li">'+lvv("sm")+'<span>제타의 레버를 따라가고 있어요. 0 bar로 돌리면 추출이 끝나요.</span></div>':`목표 ${fmt(p.target)} g에 닿으면 앱이 추출을 멈춰요. 머신 레버를 움직이면 그 순간부터 손으로 조절돼요.`}</div>
+ <button class="pill ${TAB?'p':'w'}" id="stop" style="margin-top:auto"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="${TAB?'#fff':'#11567f'}"/></svg>추출 멈추기</button>
+ </div>`;
+ const lg=$('#lg');
+ $('#spd').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;SPEED=v;setSpd(v);send({z:'speed',v});if(!LINK)startTimer()};
+ const draw=()=>{
+  const s=SIM;if(!lg.isConnected)return;if(free)T=Math.max(30,s.t+5);else T=Math.max(SIM.T,s.t);
+  graph(lg,{T,dark:!TAB,nowT:s.t,series:[
+   {pts:s.pts,color:TAB?'#8b999f':'#68777f',w:1.5,dash:'6 5'},
+   {pts:s.samples.map(q=>[q[0],q[2]*FM]),color:TAB?'#c2417c':'#c4e8f8',w:TAB?2:1.5},
+   {pts:s.samples.map(q=>[q[0],q[1]]),color:'#249edc',w:3.2,fill:.18}]});
+  $('#tm').innerHTML=fmt(s.t)+'<small style="font-size:16px;color:#b4bcc1"> s</small>';
+  $('#np').innerHTML=fmt(s.p)+'<small> bar</small>';$('#nf').innerHTML=fmt(s.f)+'<small> ml/s</small>';
+  $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
+  if(free){const l=app.querySelector('.lvv')||document.querySelector('.lvv.sm');if(l)setLever(l,s.pad||0)}if(free||s.man){$('#st').textContent=free?'● 매뉴얼 추출 중':'● 추출 중 · 레버로 조절';$('#sd').textContent=`레버 ${fmt(s.pad||0)} bar`;if(free)return}
+  const si=stepAt(p.steps,s.t);let acc=0;for(let i=0;i<si;i++)acc+=p.steps[i].t;
+  const cur=p.steps[si],left=Math.max(0,acc+cur.t-s.t);
+  if(!s.man)$('#st').textContent=`● 추출 중 · STEP ${si+1} / ${p.steps.length}`;
+  [...$('#bar').children].forEach((b,i)=>{const pct=i<si?100:i>si?0:Math.min(100,(s.t-acc)/cur.t*100);b.style.background=`linear-gradient(90deg,#249edc ${pct}%,${TAB?'#dbe6ec':'#13394d'} ${pct}%)`});
+  if(!s.man)$('#sd').textContent=`${si+1} · ${cur.r?'서서히 ':''}${fmt(cur.p)} bar${cur.r?'로':' 유지'} · ${fmt(left)}초 남음`;
+ };
+ function startTimer(){stopTimer();TIMER=setInterval(()=>{for(let i=0;i<2;i++){if(!SIM.done)SIM.tick()}draw();if(SIM.done)finish(SIM.reason)},200/SPEED)}
+ function finish(reason){
+  stopTimer();const s=SIM;
+  const now=new Date();const shot={id:S.nextShot++,pid:p.id,name:p.name,paddle:false,day:`${now.getMonth()+1}월 ${now.getDate()}일`,stars:0,dose:p.dose};
+  Object.assign(shot,{time:+s.t.toFixed(1),clock:`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`,out:+s.w.toFixed(1),temp:+s.temp.toFixed(1),peak:+Math.max(...s.samples.map(x=>x[1])).toFixed(1),samples:s.samples,target:s.pts,memo:''});
+  S.shots.unshift(shot);save();endBrew(shot,reason);
+ }
+ $('#stop').onclick=()=>{if(LINK)return send({z:'stop'});if(!SIM.done){SIM.done=true;finish('직접 멈춤')}};
+ DRAW=draw;draw();if(!LINK)startTimer();
+}
+
+function vProfiles(arg){
+ const tab=arg==='lib'?'lib':'preset';
+ const list=tab==='lib'?S.lib:S.presets;
+ app.innerHTML=`<div class="scr">
+ <div class="top"><h1 class="h1">프로파일<br><span>${tab==='lib'?'MY '+S.lib.length:'PRESET 6'}</span></h1><button class="sm" id="new">+ 새로 만들기</button></div>
+ <div class="seg"><button class="${tab==='preset'?'on':''}" onclick="${tab==='preset'?'':"swap('#profiles')"}">머신 프리셋 · 6</button><button class="${tab==='lib'?'on':''}" onclick="${tab==='lib'?'':"swap('#profiles/lib')"}">내 라이브러리 · ${S.lib.length}</button></div>
+ <a href="#ai" class="aigo ${location.hash==='#ai'?'on':''}">${ic('ai')}<span><b>AI로 레시피 만들기</b><span>원두와 맛으로 곡선 초안 받기</span></span><i>›</i></a>
+ <div style="display:flex;flex-direction:column;gap:8px" id="pl">
+ ${list.length?list.map(q=>{const T=totT(q.steps);return `<button class="row ${q.id===(TAB?SHOWN:S.sel)?'on':''}" data-id="${q.id}">${q.id<100?`<span class="no">0${q.id}</span>`:''}<span class="tx"><b>${q.name}${q.sig?' <span class="tag" style="background:#11567f;color:#fff">SIGNATURE</span>':''}</b><span>${q.desc||q.steps.length+'단계'}</span></span><span class="rt">${spark(buildPts(q.steps),T,'#249edc',84,30)}<span class="fg" style="font-size:12px;font-weight:800;color:#666">${T}초 · ${fmt(Math.max(...q.steps.map(s=>s.p)))} bar</span></span></button>`}).join('')
+ :`<div style="padding:28px 16px;text-align:center;border-radius:12px;border:1.5px dashed #a0bbcc;font-size:14px;line-height:21px">아직 저장한 프로파일이 없어요.<br>새로 만들거나 레버 샷에서 가져와 보세요.</div>`}
+ </div>
+ <a href="#history" style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:8px 16px;border-radius:12px;border:1.5px dashed #a0bbcc"><span style="display:flex;flex-direction:column;gap:2px"><b class="fg" style="font-size:14px;font-weight:800;color:#000">레버 샷으로 만들기</b><span style="font-size:12px;color:#535862">기록에서 손으로 내린 샷을 열고 ‘프로파일로 저장’</span></span><span class="lnk">›</span></a>
+ </div>${tabs('profiles')}`;
+ $('#pl').onclick=e=>{const b=e.target.closest('[data-id]');if(b)go('edit/'+b.dataset.id)};
+ $('#new').onclick=()=>{const id=S.nextId++;S.lib.push({id,name:'내 프로파일 '+(S.lib.length+1),desc:'',temp:93,dose:18,target:40,steps:[{p:3,t:8,r:0},{p:9,t:4,r:1},{p:9,t:20,r:0}]});save();go('edit/'+id)};
+}
+
+function vEdit(id){
+ const src=prof(id);if(!src){go('profiles');return}
+ if(!EDIT||EDIT.id!==src.id)EDIT={id:src.id,p:clone(src),sel:0,dirty:false};
+ const E=EDIT,p=E.p;
+ const isPreset=p.id<100;
+ let axisT=Math.max(20,Math.ceil((totT(p.steps)+4)/10)*10);
+ app.innerHTML=`<div class="scr" style="gap:12px">
+ <div style="display:flex;justify-content:space-between;align-items:center;min-height:30px"><a href="#profiles${isPreset?'':'/lib'}" class="lnk" id="back">‹ 프로파일</a>
+ <button class="sm" id="try">미리 내려보기</button></div>
+ <div style="display:flex;flex-direction:column;gap:8px"><span class="eb">${isPreset?'Preset 0'+p.id+' · 수정 중':'내 라이브러리 · 수정 중'}${E.dirty?' · 저장 안 됨':''}</span>
+ ${isPreset?`<h1 class="h1">${p.name}<br><span>압력 곡선</span></h1>`:`<input id="nm" class="h1" value="${p.name.replace(/"/g,'&quot;')}" style="border:0;border-bottom:1px solid #11567f;background:transparent;outline:none;width:100%;padding:2px 0;-webkit-user-select:text;user-select:text"><span class="h1" style="color:#249edc">압력 곡선</span>`}</div>
+ <div class="ribbon">점을 끌어서 압력·시간을 바꿔요. 앱에서 그린 곡선을 머신 펌프가 그대로 따라가요.</div>
+ <section class="card" style="padding:12px 12px 8px"><svg class="g" id="eg" style="height:190px"></svg>
+ <div class="fg" id="hint" style="font-size:12px;font-weight:800;color:#666;text-align:center;margin-top:4px"></div></section>
+ <section id="steps"></section>
+ <button class="lnk" id="add" style="align-self:flex-start">+ 단계 추가</button>
+ <section style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="prm"></section>
+ <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:6px">
+ <button class="pill p" id="sv">저장${S.link?'하고 머신에 보내기':''}</button>
+ ${isPreset?`<button class="lnk" id="rst" style="text-align:center;color:#666">공장 값으로 되돌리기</button>`:`<button class="lnk" id="rm" style="text-align:center;color:#666">이 프로파일 지우기</button>`}</div></div>`;
+ const eg=$('#eg');
+ function drawG(){
+  const pts=buildPts(p.steps);let acc=0;const hs=p.steps.map(s=>{acc+=s.t;return[acc,s.p]});
+  graph(eg,{T:axisT,series:[{pts,color:'#249edc',w:3,fill:.1}],handles:hs,selH:E.sel});
+  const s=p.steps[E.sel];$('#hint').textContent=s?`${E.sel+1}단계 · ${fmt(s.p)} bar · ${s.t} s · ${s.r?'서서히':'바로'} — 총 ${totT(p.steps)} s`:'';
+ }
+ function drawSteps(){
+  $('#steps').innerHTML=`<div class="stp" style="min-height:22px;border:0"><span></span><span class="eb" style="font-size:12px">압력</span><span class="eb" style="font-size:12px">시간</span><span class="eb" style="font-size:12px">넘어가기</span><span></span></div>`+
+  p.steps.map((s,i)=>`<div class="stp ${E.sel===i?'sel':''}" data-i="${i}"><span class="k">${i+1}</span>
+  <div class="nb"><button data-a="p-">−</button><b>${fmt(s.p)}<small>bar</small></b><button data-a="p+">+</button></div>
+  <div class="nb"><button data-a="t-">−</button><b>${s.t}<small>s</small></b><button data-a="t+">+</button></div>
+  <button class="rp ${s.r?'on':''}" data-a="r">${s.r?'서서히':'바로'}</button>
+  <button class="del" data-a="x" ${p.steps.length<2?'disabled style="opacity:.2"':''}>×</button></div>`).join('');
+ }
+ function drawPrm(){
+  $('#prm').innerHTML=[['temp','온도','°C',0.1,1],['dose','도징','g',0.5,1],['target','목표 · 앱 저울','g',0.5,1]].map(([k,l,u,st])=>`<div style="display:flex;flex-direction:column;gap:4px"><span class="fg" style="font-size:12px;font-weight:800;color:#666">${l}</span><div class="nb" style="border-bottom:1px solid #11567f;padding-bottom:4px"><button data-k="${k}" data-d="-${st}">−</button><b>${fmt(p[k])}<small>${u}</small></b><button data-k="${k}" data-d="${st}">+</button></div></div>`).join('');
+ }
+ const dirty=()=>{if(!E.dirty){E.dirty=true;const e=$('#steps').parentNode.querySelector('.eb');if(e)e.textContent+=' · 저장 안 됨'}};
+ const all=()=>{drawG();drawSteps();drawPrm()};
+ all();
+ $('#steps').onclick=e=>{
+  const row=e.target.closest('[data-i]');if(!row)return;const i=+row.dataset.i;const a=e.target.dataset.a;const s=p.steps[i];
+  E.sel=i;
+  if(a==='p-')s.p=Math.max(0,+(s.p-0.5).toFixed(1));if(a==='p+')s.p=Math.min(12,+(s.p+0.5).toFixed(1));
+  if(a==='t-')s.t=Math.max(1,s.t-1);if(a==='t+')s.t=Math.min(60,s.t+1);
+  if(a==='r')s.r=s.r?0:1;
+  if(a==='x'&&p.steps.length>1){p.steps.splice(i,1);E.sel=Math.max(0,i-1)}
+  if(a)dirty();
+  axisT=Math.max(axisT,Math.ceil((totT(p.steps)+4)/10)*10);
+  drawG();drawSteps();
+ };
+ $('#prm').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const d=+e.target.dataset.d;const lim={temp:[85,97],dose:[7,25],target:[10,80]}[k];p[k]=Math.min(lim[1],Math.max(lim[0],+(p[k]+d).toFixed(1)));dirty();drawPrm()};
+ $('#add').onclick=()=>{const l=p.steps[p.steps.length-1];p.steps.push({p:l?l.p:6,t:5,r:1});E.sel=p.steps.length-1;axisT=Math.max(axisT,Math.ceil((totT(p.steps)+4)/10)*10);dirty();drawG();drawSteps()};
+ // drag handles
+ let drag=null;
+ eg.addEventListener('pointerdown',e=>{const h=e.target.dataset.h;if(h==null)return;drag=+h;E.sel=drag;eg.setPointerCapture(e.pointerId);drawG();drawSteps();e.preventDefault()});
+ eg.addEventListener('pointermove',e=>{
+  if(drag==null)return;const m=eg._map;const r=eg.getBoundingClientRect();
+  const t=(e.clientX-r.left-m.L)/(m.R-m.L)*m.T;const pr=(m.B-(e.clientY-r.top))/(m.B-m.Tp)*m.MP;
+  let start=0;for(let i=0;i<drag;i++)start+=p.steps[i].t;
+  const s=p.steps[drag];s.t=Math.max(1,Math.min(60,Math.round(t-start)));s.p=Math.max(0,Math.min(12,Math.round(pr*10)/10));
+  dirty();drawG();
+ });
+ const end=()=>{if(drag!=null){drag=null;axisT=Math.max(20,Math.ceil((totT(p.steps)+4)/10)*10);drawG();drawSteps()}};
+ eg.addEventListener('pointerup',end);eg.addEventListener('pointercancel',end);
+ if($('#nm'))$('#nm').oninput=e=>{p.name=e.target.value||'이름 없음';dirty()};
+ const commit=()=>{const arr=isPreset?S.presets:S.lib;const i=arr.findIndex(q=>q.id===p.id);arr[i]=clone(p);E.dirty=false;save();if(isPreset)send({z:'preset',i:p.id-1,s:p.steps,g:p.target,c:p.temp});if(S.sel===p.id)pickSel(p.id)};
+ $('#sv').onclick=()=>{commit();toast(isPreset?`프리셋 0${p.id}에 저장 · 머신으로 보냄`:'내 라이브러리에 저장');EDIT=null;if(TAB){location.replace('#edit/'+p.id);refresh()}else history.back()};
+ $('#try').onclick=()=>{commit();S.sel=p.id;save();EDIT=null;startBrew($('#try'))};
+ if($('#rst'))$('#rst').onclick=()=>{E.p=clone(FACTORY.find(f=>f.id===p.id));E.sel=0;E.dirty=true;refresh();toast('공장 값을 불러왔어요 · 저장하면 적용돼요')};
+ if($('#rm'))$('#rm').onclick=()=>{if(!ask($('#rm')))return;S.lib=S.lib.filter(q=>q.id!==p.id);if(S.sel===p.id)S.sel=6;save();EDIT=null;location.replace('#profiles/lib')};
+ $('#back').onclick=e=>{EDIT=null};
+}
+
+function vHistory(arg){
+ const f=arg||(TAB?HF:'all');HF=f;
+ let list=S.shots.filter(s=>f==='all'||(f==='preset'&&!s.paddle)||(f==='paddle'&&s.paddle)||(f==='star'&&s.stars>=4));
+ const days=[...new Set(list.map(s=>s.day))];
+ const avg=S.shots.length?(S.shots.reduce((a,s)=>a+s.time,0)/S.shots.length):0;
+ app.innerHTML=`<div class="scr">
+ <div class="top"><h1 class="h1">기록<br><span>SHOT ${S.shots.length?S.shots[0].id:0}</span></h1><span style="font-size:12px;text-align:right;line-height:16px">모두 ${S.shots.length}잔<br>평균 ${fmt(avg)} s</span></div>
+ <div class="seg" id="hf">${[['all','전체'],['preset','프로파일'],['paddle','레버 샷'],['star','★ 4+']].map(([k,l])=>`<button data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>
+ <div id="hl" style="display:flex;flex-direction:column;gap:6px">
+ ${days.map(d=>`<span class="eb" style="margin-top:6px">${d}</span>`+list.filter(s=>s.day===d).map(s=>{
+  const T=Math.max(...s.samples.map(q=>q[0]));
+  return `<button class="row ${TAB&&s.id===SHOWN?'on':''}" data-id="${s.id}" style="min-height:62px">${spark(s.samples.map(q=>[q[0],q[1]]),T,s.paddle?'#11567f':'#249edc',52,32)}<span class="tx"><b>${s.name} ${s.paddle?'<span class="tag">MANUAL</span>':''}<i style="font-style:normal;font-size:12px;font-weight:800;color:#666">#${s.id}</i></b><span>${fmt(s.dose)} → ${fmt(s.out)} g · ${fmt(s.time)} s · ${fmt(s.temp)} °C</span></span><span class="rt"><b>${s.stars?'★ '+s.stars:'–'}</b>${s.clock||''}</span></button>`}).join('')).join('')||'<p style="text-align:center">해당하는 기록이 없어요</p>'}
+ </div></div>${tabs('history')}`;
+ $('#hf').onclick=e=>{const k=e.target.dataset.f;if(k&&k!==f)swap('#history/'+k)};
+ $('#hl').onclick=e=>{const b=e.target.closest('[data-id]');if(b)go('shot/'+b.dataset.id)};
+}
+
+function vShot(id){
+ const s=S.shots.find(x=>x.id===+id);if(!s){go('history');return}
+ const T=Math.max(Math.ceil(Math.max(...s.samples.map(q=>q[0]))/10)*10,s.target?Math.ceil(s.target[s.target.length-1][0]/10)*10:0);
+ app.innerHTML=`<div class="scr">
+ <a href="#history" class="lnk" onclick="history.back();return false">‹ 기록</a>
+ <div style="display:flex;flex-direction:column;gap:8px"><span class="eb">#${s.id} · ${s.day} ${s.clock||''}</span>
+ <h1 class="h1">${s.name}<br><span>${s.paddle?'손으로 내림':fmt(s.out)+' g 추출'}</span></h1></div>
+ ${JUST===s.id?'<div class="act jf">'+flushBtn()+'<span>다음 잔 전에 그룹을 헹궈 주세요.</span></div>':""}<div id="stars" style="display:flex;gap:4px">${[1,2,3,4,5].map(n=>`<button data-n="${n}" style="font-size:28px;color:${n<=s.stars?'#249edc':'#cfd6db'}">★</button>`).join('')}</div>
+ <section class="card" style="padding:12px 12px 8px;display:flex;flex-direction:column;gap:6px">
+ <div style="display:flex;gap:12px;font-size:12px"><span><b style="color:${s.paddle?'#11567f':'#249edc'}">━</b> 압력${s.paddle?' (레버)':''}</span>${s.target?'<span>┅ 목표 곡선</span>':''}<span><b style="color:#a0bbcc">━</b> 유량${FM>1?'×2.5':''}</span></div>
+ <svg class="g" id="sg" style="height:170px"></svg></section>
+ <section class="card aic" id="tip" data-id="${s.id}"></section>
+ <section style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+ ${[['도징',fmt(s.dose),'g'],['추출 · 앱 저울',fmt(s.out),'g'],['비율','1:'+(s.out/s.dose).toFixed(2),''],['시간',fmt(s.time),'s'],['온도',fmt(s.temp),'°C'],['최고 압력',fmt(s.peak),'bar']].map(c=>`<div class="stat"><span>${c[0]}</span><b>${c[1]}<small> ${c[2]}</small></b></div>`).join('')}</section>
+ <div style="display:flex;flex-direction:column;gap:2px"><span class="eb" style="font-size:12px">메모</span><input class="uline" id="memo" placeholder="원두, 분쇄도, 맛…" value="${(s.memo||'').replace(/"/g,'&quot;')}"></div>
+ <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:4px">
+ <button class="pill ${s.pid?"o":"p"}" id="tp">이 곡선을 프로파일로 저장</button>
+ ${s.pid?`<button class="pill p" id="again">이대로 다시 내리기</button>`:''}
+ <button class="lnk" id="dl" style="text-align:center;color:#666">이 기록 지우기</button></div></div>`;
+ graph($('#sg'),{T,series:[
+  s.target?{pts:s.target,color:'#9aa6ad',w:1.5,dash:'6 5'}:null,
+  {pts:s.samples.map(q=>[q[0],q[2]*FM]),color:'#a0bbcc',w:1.5},
+  {pts:s.samples.map(q=>[q[0],q[1]]),color:s.paddle?'#11567f':'#249edc',w:3,fill:.08,anim:1}].filter(Boolean)});
+ paintTip(s.id);paintFlush();
+ $('#stars').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;s.stars=n;save();$('#stars').querySelectorAll('button').forEach(b=>b.style.color=+b.dataset.n<=n?'#249edc':'#cfd6db')};
+ $('#memo').onchange=e=>{s.memo=e.target.value;save();toast('메모 저장')};
+ $('#tp').onclick=()=>{
+  // simplify actual curve into ramp steps
+  const pts=s.samples.map(q=>[q[0],q[1]]);const steps=[];let lastT=0;
+  for(let t=4;t<=s.time+0.01;t+=4){const tt=Math.min(t,s.time);const pv=interp(pts,tt);steps.push({p:Math.round(pv*10)/10,t:Math.max(1,Math.round(tt-lastT)),r:1});lastT=tt}
+  const nid=S.nextId++;S.lib.push({id:nid,name:(s.paddle?'레버 샷 #':s.name+' #')+s.id,desc:'#'+s.id+' 곡선에서 만듦',temp:s.temp,dose:s.dose,target:s.out,steps});save();
+  toast('내 라이브러리에 저장 · 다듬어 보세요');go('edit/'+nid);
+ };
+ if($('#again'))$('#again').onclick=()=>{if(prof(s.pid)){S.sel=s.pid;save();startBrew($('#again'))}};
+ $('#dl').onclick=()=>{if(!ask($('#dl')))return;S.shots=S.shots.filter(x=>x.id!==s.id);save();TAB?go('history'):history.back()};
+}
+
+/* ---------- Claude: shot tips and recipe drafts ----------
+   The page around this app asks Claude with the viewer's own account and hands the answer back.
+   Answers are checked and shown as text; a recipe is only a draft until the person saves it. */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plain=(s,n)=>String(s??'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const WAIT={};let ASK=1;
+const claudeAsk=q=>new Promise(r=>{if(!LINK)return r({none:1});const id=ASK++;WAIT[id]=r;send({z:'ai',id,q});setTimeout(()=>{if(WAIT[id]){delete WAIT[id];r({err:'timeout'})}},90000)});
+const aiErr=c=>({not_granted:'클로드 사용을 허용하면 팁을 받을 수 있어요.',rate_limited:'지금은 클로드 사용 한도에 닿았어요. 잠시 뒤에 다시 눌러 주세요.',timeout:'답이 늦어지고 있어요. 다시 눌러 주세요.',shape:'답이 레시피 범위를 벗어나서 쓰지 않았어요. 다시 눌러 주세요.'}[c]||'클로드의 답을 받지 못했어요. 다시 눌러 주세요.');
+const LIMITS='머신 한계: 압력 0~10 bar(0.1 단위), 구간 2~6개, 구간 시간 1~60초(정수), 전체 15~70초, 온도 85~97°C, 도징 14~22 g, 목표 무게 15~60 g. r은 1이면 그 압력까지 서서히 변하고 0이면 바로 바뀌어 유지된다.';
+const SHAPE='{"name":"영문이나 한글 20자 이내","why":"이 곡선을 고른 이유 두 문장 이내","temp":93,"dose":18,"target":36,"steps":[{"p":3,"t":8,"r":0}]}';
+/* out of range means the draft is refused, never quietly changed */
+function draftOf(v){
+ const n=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b;
+ if(!v||!Array.isArray(v.steps)||v.steps.length<2||v.steps.length>6)return null;
+ if(!v.steps.every(s=>s&&n(s.p,0,10)&&n(s.t,1,60)))return null;
+ const steps=v.steps.map(s=>({p:Math.round(s.p*10)/10,t:Math.round(s.t),r:s.r?1:0})),T=totT(steps);
+ if(T<15||T>70||!n(v.temp,85,97)||!n(v.dose,14,22)||!n(v.target,15,60))return null;
+ return{name:plain(v.name,24)||'AI 레시피',why:plain(v.why,180),temp:Math.round(v.temp*10)/10,dose:Math.round(v.dose*10)/10,target:Math.round(v.target),steps};
+}
+const TASTE=['좋았어요','시었어요','썼어요','싱거웠어요','너무 진했어요'];
+const TIPBUSY={},TIPERR={};
+function shotPrompt(s){
+ const near=[];let last=-1;for(const q of s.samples)if(q[0]-last>=.95){near.push(q.map(x=>Math.round(x*10)/10));last=q[0]}
+ const pr=s.pid?prof(s.pid):null;
+ return `너는 에스프레소 바리스타 코치다. 아래 한 잔의 측정값만 근거로 한국어 팁을 써라. 존댓말, 각 문장은 45자 이내, 쉬운 말.
+맛은 사용자가 고른 것만 믿고 추측하지 마라. 분쇄도와 퍽 상태는 측정값이 아니니 가능성으로만 말해라. 처음 5~8초에 유량이 올랐다가 떨어지는 것은 헤드스페이스가 차는 정상 흐름이다.
+샷: ${JSON.stringify({name:s.name,paddle:!!s.paddle,dose_g:s.dose,out_g:s.out,time_s:s.time,temp_c:s.temp,taste:s.taste||'말하지 않음',memo:String(s.memo||'').slice(0,200)})}
+측정값 [초, bar, ml/s]: ${JSON.stringify(near)}
+목표 곡선 [초, bar]: ${JSON.stringify(s.target||null)}
+${pr?'레시피 구간: '+JSON.stringify(pr.steps):''}
+${LIMITS}
+JSON만 답해라: {"good":{"a":시작초,"b":끝초,"t":"좋았던 구간 설명"},"odd":{"a":시작초,"b":끝초,"t":"이상한 구간 설명"} 또는 이상이 없으면 null,"next":"다음 잔에 바꿀 것 딱 하나","recipe":곡선이나 온도나 목표 무게를 바꾸라는 팁이면 ${SHAPE} 형식의 바뀐 레시피, 분쇄처럼 레시피 밖이면 null}`;
+}
+function tipOf(v,s){
+ const seg=o=>{if(!o||typeof o.a!=='number'||typeof o.b!=='number')return null;const a=Math.max(0,o.a),b=Math.min(s.time,o.b),t=plain(o.t,120);return t&&b>a?{a:Math.round(a),b:Math.round(b),t}:null};
+ const good=seg(v&&v.good),next=plain(v&&v.next,140);if(!good||!next)return null;
+ return{good,odd:seg(v.odd),next,recipe:draftOf(v.recipe)};
+}
+/* shown only where Claude cannot be reached, and labelled as an example */
+function tipSample(s){
+ const q=s.samples,at=t=>q.reduce((a,b)=>Math.abs(b[0]-t)<Math.abs(a[0]-t)?b:a);let g=[Math.min(10,s.time/3),s.time],best=1e9;
+ for(let t=9;t+8<=s.time;t++){const w=q.filter(x=>x[0]>=t&&x[0]<=t+8).map(x=>x[2]),d=Math.max(...w)-Math.min(...w);if(d<best){best=d;g=[t,t+8]}}
+ let odd=null;if(s.target)for(let t=2;t<s.time-2;t++){const d=at(t)[1]-interp(s.target,t);if(Math.abs(d)>1&&(!odd||Math.abs(d)>odd.d))odd={a:Math.max(0,t-1),b:t+2,d:Math.abs(d),t:`목표보다 압력이 ${fmt(Math.abs(d))} bar ${d>0?'높았어요':'낮았어요'}`}}
+ const p=s.pid&&prof(s.pid),mk=(name,f)=>{if(!p)return null;const r=clone(p);f(r);return draftOf({name,why:'예시로 만든 수정안이에요.',temp:r.temp,dose:r.dose||18,target:r.target,steps:r.steps})};
+ const N={'시었어요':['온도를 1°C 올려 보세요.',mk('온도 +1°C',r=>r.temp+=1)],'썼어요':['온도를 1°C 내려 보세요.',mk('온도 -1°C',r=>r.temp-=1)],'싱거웠어요':['목표 무게를 4 g 줄여 보세요.',mk('목표 -4 g',r=>r.target-=4)],'너무 진했어요':['목표 무게를 4 g 늘려 보세요.',mk('목표 +4 g',r=>r.target+=4)],'좋았어요':['그대로 한 잔 더 내려서 같은 맛인지 보세요.',null]}[s.taste]||['맛을 고르면 다음에 바꿀 것을 더 정확히 알려드려요.',null];
+ return{good:{a:Math.round(g[0]),b:Math.round(g[1]),t:'유량이 고르게 이어졌어요'},odd:odd&&{a:odd.a,b:odd.b,t:odd.t},next:N[0],recipe:N[1],sample:1};
+}
+async function getTip(id){
+ const s=S.shots.find(x=>x.id===id);if(!s||TIPBUSY[id])return;TIPBUSY[id]=1;delete TIPERR[id];paintTip(id);
+ const r=await claudeAsk(shotPrompt(s));delete TIPBUSY[id];
+ if(r.none)s.ai=tipSample(s);else if(r.err)TIPERR[id]=r.err;else{const t=tipOf(r.v,s);if(t)s.ai=t;else TIPERR[id]='bad'}
+ save();paintTip(id);
+}
+const shotGraph=(s,T)=>graph($('#sg'),{T,bands:s.ai?[{...s.ai.good,c:'#249edc'},s.ai.odd&&{...s.ai.odd,c:'#e07a2f'}].filter(Boolean):[],series:[
+  s.target?{pts:s.target,color:'#9aa6ad',w:1.5,dash:'6 5'}:null,
+  {pts:s.samples.map(q=>[q[0],q[2]*FM]),color:'#a0bbcc',w:1.5},
+  {pts:s.samples.map(q=>[q[0],q[1]]),color:s.paddle?'#11567f':'#249edc',w:3,fill:.08}].filter(Boolean)});
+function paintTip(id){
+ const el=document.querySelector(`#tip[data-id="${id}"]`),s=S.shots.find(x=>x.id===id);if(!el||!s)return;
+ const a=s.ai,busy=TIPBUSY[id],row=(c,l,o)=>`<div class="tl3"><i style="background:${c}"></i><div><span>${l}${o.a!=null?` · ${o.a}~${o.b}초`:''}</span><b>${esc(o.t)}</b></div></div>`;
+ el.innerHTML=`<div class="aih"><b>${ic('ai')}AI 추출 팁</b>${a?`<span class="tag">${a.sample?'예시 답변':'클로드'}</span>`:''}</div>
+ <div class="chips" id="ts">${TASTE.map(t=>`<button class="${s.taste===t?'on':''}" aria-pressed="${s.taste===t}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>
+ ${busy?'<p class="aiw" role="status">클로드가 이 샷을 보고 있어요…</p>':a?row('#249edc','좋았던 구간',a.good)+(a.odd?row('#e07a2f','이상한 구간',a.odd):row('#a0bbcc','이상한 구간',{t:'눈에 띄는 이상은 없었어요'}))+row('#042130','다음 잔에 바꿀 것',{t:a.next}):`<p class="aiw">맛을 고르고 누르면, 이 샷의 압력·유량·온도를 보고 세 줄로 알려줘요.</p>`}
+ ${TIPERR[id]?`<p class="aiw" role="alert" style="color:#b3401a">${aiErr(TIPERR[id])}</p>`:''}
+ <div class="aib">${a&&a.recipe&&!busy?'<button class="sm" id="ap">바꾼 레시피 보기</button>':''}<button class="sm" id="gt" ${busy?'disabled':''}>${a?'다시 받기':'클로드에게 팁 받기'}</button></div>
+ ${a?`<div class="aia"><span>추출이 끝나면 자동으로 받기</span><button class="tg ${S.aiAuto?'on':''}" id="aa" role="switch" aria-checked="${!!S.aiAuto}" aria-label="추출이 끝나면 자동으로 팁 받기"></button></div>`:''}`;
+ el.querySelector('#ts').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.taste=s.taste===b.textContent?'':b.textContent;save();paintTip(id)};
+ el.querySelector('#gt').onclick=()=>getTip(id);
+ if(a&&a.recipe&&el.querySelector('#ap'))el.querySelector('#ap').onclick=()=>{AIF.d=clone(a.recipe);AIF.sample=a.sample;AIF.err='';AIF.from='#'+s.id+' '+s.name;go('ai')};
+ if(el.querySelector('#aa'))el.querySelector('#aa').onclick=()=>{S.aiAuto=!S.aiAuto;save();paintTip(id)};
+ const g=$('#sg');if(g&&g._map&&a)shotGraph(s,g._map.T);
+}
+/* recipe drafts */
+const AIF={bean:'',roast:'중배전',taste:['단맛'],dose:18,note:'',d:null,sample:0,busy:false,err:'',from:''};
+const ROAST=['약배전','중배전','강배전'],WANT=['단맛','산미','묵직한 바디','깔끔함','부드러움'];
+const steptxt=steps=>{let t=0;return steps.map((s,i)=>{const a=t;t+=s.t;return`<div class="ds"><span class="k">${i+1}</span><span>${a}~${t}초</span><b>${fmt(s.p)} bar${s.r?'로 서서히':' 유지'}</b></div>`}).join('')};
+function draftSample(f){
+ const l=f.roast==='약배전',d=f.roast==='강배전',body=f.taste.includes('묵직한 바디'),soft=f.taste.includes('부드러움')||f.taste.includes('깔끔함');
+ const top=d?7:l?8.5:body?9:8,pre=l?12:d?6:8;
+ const steps=[{p:l?2.5:3,t:pre,r:0},{p:top,t:4,r:1},{p:top,t:body?16:12,r:0},{p:soft?3.5:5,t:12,r:1}];
+ return{name:(l?'라이트':d?'다크':'미디엄')+' '+f.taste[0],why:'예시 답변이에요. 고른 배전도와 맛으로 정해 둔 규칙에서 만들었어요.',temp:l?94:d?90:93,dose:f.dose,target:Math.round(f.dose*(l?2.3:body?1.8:2)),steps};
+}
+async function getDraft(more){
+ const f=AIF;if(f.busy)return;f.busy=true;f.err='';refresh();
+ const q=`너는 가변압 에스프레소 머신의 레시피를 만드는 바리스타다. 한국어로 답해라.
+원두: ${JSON.stringify(f.bean.slice(0,120)||'말하지 않음')}, 배전도: ${f.roast}, 원하는 맛: ${f.taste.join(', ')||'균형'}, 도징: ${f.dose} g
+${more&&f.d?`지금 초안: ${JSON.stringify(f.d)}\n고칠 점: ${JSON.stringify(f.note.slice(0,200))}\n고칠 점만 반영하고 나머지는 유지해라.`:'압력 곡선 하나를 새로 만들어라.'}
+${LIMITS}
+원두에 대해 확실하지 않은 사실은 말하지 마라. JSON만 답해라: ${SHAPE}`;
+ const r=await claudeAsk(q);f.busy=false;
+ if(r.none){f.d=more&&f.d?f.d:draftSample(f);f.sample=1;if(more)f.err='offline'}
+ else if(r.err)f.err=r.err;else{const d=draftOf(r.v);if(d){f.d=d;f.sample=0;f.note='';f.from=''}else f.err='shape'}
+ if(location.hash==='#ai')refresh();else toast(f.err?'레시피 초안을 받지 못했어요':'레시피 초안이 준비됐어요');
+}
+function vAi(){
+ const f=AIF,d=f.d;
+ const form=`<section class="card aif"><label class="eb" for="ab">원두</label><input class="uline" id="ab" maxlength="120" placeholder="예: 에티오피아 구지 내추럴" value="${esc(f.bean)}">
+ <span class="eb">배전도</span><div class="chips" id="ar">${ROAST.map(t=>`<button class="${f.roast===t?'on':''}" aria-pressed="${f.roast===t}">${t}</button>`).join('')}</div>
+ <span class="eb">원하는 맛</span><div class="chips" id="aw">${WANT.map(t=>`<button class="${f.taste.includes(t)?'on':''}" aria-pressed="${f.taste.includes(t)}">${t}</button>`).join('')}</div>
+ <div style="display:flex;align-items:center;justify-content:space-between"><span class="eb">도징</span><div class="nb" id="ad" style="width:150px"><button data-d="-.5" aria-label="도징 줄이기">−</button><b>${fmt(f.dose)}<small>g</small></b><button data-d=".5" aria-label="도징 늘리기">+</button></div></div>
+ <button class="pill ${d?'o':'p'}" id="ag" ${f.busy?'disabled':''}>${f.busy?'클로드가 만들고 있어요…':d?'새 초안 받기':'클로드에게 초안 받기'}</button></section>`;
+ const out=d?`<section class="card aid"><div class="aih"><b>${esc(d.name)}</b><span class="tag">${f.sample?'예시 답변':'클로드 초안'}</span></div>
+ ${f.from?`<span style="font-size:12px;color:#666">${esc(f.from)} 샷에서 바꾼 레시피</span>`:''}<p class="aiw">${esc(d.why)}</p>
+ <svg class="g" id="ag2" style="height:170px"></svg>
+ <div class="d4">${[['시간',totT(d.steps),'s'],['온도',fmt(d.temp),'°C'],['도징',fmt(d.dose),'g'],['목표',d.target,'g']].map(c=>`<div class="stat"><span>${c[0]}</span><b>${c[1]}<small> ${c[2]}</small></b></div>`).join('')}</div>
+ <div>${steptxt(d.steps)}</div>
+ <div style="display:flex;gap:8px;align-items:center"><input class="uline" id="an" maxlength="200" placeholder="고칠 점, 예: 끝을 더 부드럽게" aria-label="고칠 점" value="${esc(f.note)}"><button class="sm" id="am" ${f.busy?'disabled':''}>고치기</button></div>
+ <button class="pill p" id="as" ${f.busy?'disabled':''}>저장하고 다듬기</button></section>`
+ :`<section class="aie">${ic('ai')}<b>${f.busy?'원두와 맛에 맞는 곡선을 그리고 있어요':'초안이 여기에 그려져요'}</b><span>저장하기 전에는 라이브러리에 들어가지 않아요. 클로드가 머신을 직접 움직이지도 않아요.</span></section>`;
+ app.innerHTML=`<div class="scr aiv"><a href="#profiles" class="lnk" id="back">‹ 프로파일</a><h1 class="h1">AI 레시피<br><span>${d?'초안 확인':'원두와 맛으로'}</span></h1>
+ ${f.err?`<p class="aiw" role="alert" style="color:#b3401a">${f.err==='offline'?'여기서는 클로드에 연결되지 않아 초안을 고칠 수 없어요.':aiErr(f.err)}</p>`:''}<div class="ai2">${d&&!TAB?out+form:form+out}</div></div>${tabs('profiles')}`;
+ if(d)graph($('#ag2'),{T:Math.max(20,Math.ceil(totT(d.steps)/10)*10),series:[{pts:buildPts(d.steps),color:'#249edc',w:3.2,fill:.14,anim:1}]});
+ $('#ab').oninput=e=>f.bean=e.target.value;
+ const mark=(el,on)=>el.querySelectorAll('button').forEach(b=>{const o=on(b.textContent);b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ $('#ar').onclick=e=>{const b=e.target.closest('button');if(b){f.roast=b.textContent;mark($('#ar'),t=>t===f.roast)}};
+ $('#aw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;f.taste=f.taste.includes(t)?f.taste.filter(x=>x!==t):[...f.taste,t].slice(-2);if(!f.taste.length)f.taste=[t];mark($('#aw'),x=>f.taste.includes(x))};
+ $('#ad').onclick=e=>{const k=+e.target.dataset.d;if(!k)return;f.dose=Math.min(22,Math.max(14,f.dose+k));$('#ad b').innerHTML=fmt(f.dose)+'<small>g</small>'};
+ $('#ag').onclick=()=>getDraft(false);
+ if(d){$('#an').oninput=e=>f.note=e.target.value;$('#am').onclick=()=>{if(!f.note.trim()){toast('고칠 점을 적어 주세요');$('#an').focus();return}getDraft(true)};
+  $('#as').onclick=()=>{const id=S.nextId++;S.lib.push({id,name:d.name,desc:f.sample?'AI 예시로 만듦':'클로드와 만듦',temp:d.temp,dose:d.dose,target:d.target,steps:clone(d.steps)});save();f.d=null;f.from='';toast('내 라이브러리에 저장했어요');go('edit/'+id)}}
+}
+
+function vMachine(){
+ const m=S.machine;
+ app.innerHTML=`<div class="scr">
+ <div class="top"><h1 class="h1">머신<br><span>ZT-0142</span></h1></div>
+ <section class="card" style="padding:8px 16px 8px 8px;display:flex;align-items:center;gap:8px">${TAB?'':'<div style="width:76px;flex:none">'+zeta(OFF)+'</div>'}
+ <div style="flex:1;padding-left:${TAB?8:0}px;display:flex;flex-direction:column;gap:3px"><b class="fg" style="font-size:16px;font-weight:900;color:#000">EL ROCIO ZETA</b><span style="font-size:12px">${S.link} · 펌웨어 1.0.3 · ${1278+S.shots.length}잔</span></div>
+ <button class="sm" id="un"></button></section>
+ <section class="card" style="padding:4px 16px" id="bo">
+ ${[['brew','추출 보일러',0.1,1],['steam','스팀 보일러',1,0]].map(([k,l,st,d],i)=>`${i?'<div style="height:1px;background:#e5e5e5"></div>':''}<div style="display:flex;align-items:center;gap:10px;min-height:52px"><span style="flex:1;font-size:14px;color:#1a1a1a">${l}</span><div class="nb" style="width:150px"><button data-k="${k}" data-d="-${st}" style="width:34px;height:34px;border-radius:17px">−</button><b style="font-size:20px" id="v-${k}">${fmt(m[k],d)}<small>°C</small></b><button data-k="${k}" data-d="${st}" style="width:34px;height:34px;border-radius:17px">+</button></div></div>`).join('')}</section>
+ <section class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="eb">자동 켜기 · 끄기</span><button class="tg ${m.auto?'on':''}" id="au" aria-label="자동 켜기 끄기"></button></div>
+ <div class="sch" style="display:flex;justify-content:space-between;font-size:14px;color:#1a1a1a;transition:opacity .2s;opacity:${m.auto?1:.4}"><span>평일 월–금</span><b class="fg" style="font-weight:900;color:#000">07:00 – 23:00</b></div>
+ <div class="sch" style="display:flex;justify-content:space-between;font-size:14px;color:#1a1a1a;transition:opacity .2s;opacity:${m.auto?1:.4}"><span>주말 토–일</span><b class="fg" style="font-weight:900;color:#000">08:30 – 23:30</b></div>
+ <span style="font-size:12px">${S.link==='Wi-Fi'?'Wi-Fi로 연결돼 있어 동작해요':'Wi-Fi로 연결됐을 때만 동작해요'} · 켜고 약 4분 뒤 준비</span></section>
+ <span class="eb">스탠바이</span>
+ <div class="seg" id="sb">${[15,30,60,0].map(v=>`<button data-v="${v}" class="${m.standby===v?'on':''}">${v?v+'분':'끄기'}</button>`).join('')}</div>
+ <span class="eb">급수</span>
+ <div class="seg" id="wt"><button data-v="tank" class="${m.water==='tank'?'on':''}">물통 2.4 L · 72%</button><button data-v="direct" class="${m.water==='direct'?'on':''}">직수</button></div>
+ <span class="eb">플러시</span>
+ <div class="act fr">${flushBtn()}<div class="seg" id="fs">${[3,5,8].map(v=>`<button data-v="${v}" class="${(m.fl||5)===v?'on':''}">${v}초</button>`).join('')}</div></div>
+ <span class="eb">관리</span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" data-t="온도 보정을 시작했어요">온도 보정</button><button class="sm" id="cl">청소 알림 ${m.clean?'켬':'끔'}</button></div>
+ <button class="lnk" id="reset" style="text-align:left;color:#666;margin-top:8px">데모 처음 상태로 되돌리기</button>
+ </div>${tabs('machine')}`;
+ // every control below changes only its own element
+ paintState();$('#un').onclick=()=>OFF?relink($('#un')):unlink();
+ $('#bo').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const lim={brew:[85,97],steam:[110,135]}[k];m[k]=Math.min(lim[1],Math.max(lim[0],+(m[k]+ +e.target.dataset.d).toFixed(1)));save();send({z:'temp',brew:m.brew,steam:m.steam});
+  $('#v-'+k).innerHTML=fmt(m[k],k==='brew'?1:0)+'<small>°C</small>'};
+ $('#au').onclick=()=>{m.auto=!m.auto;save();$('#au').classList.toggle('on',m.auto);app.querySelectorAll('.sch').forEach(r=>r.style.opacity=m.auto?1:.4)};
+ const pick=(el,v)=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+ $('#sb').onclick=e=>{const v=e.target.dataset.v;if(v==null)return;m.standby=+v;save();pick($('#sb'),v)};
+ $('#fs').onclick=e=>{const v=+e.target.dataset.v;if(!v||FL>0)return;m.fl=v;save();pick($('#fs'),v);paintFlush()};
+ $('#wt').onclick=e=>{const v=e.target.dataset.v;if(!v)return;m.water=v;save();pick($('#wt'),v)};
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toast(b.dataset.t);if(b.dataset.t.includes('플러시'))send({z:'flush'})});
+ $('#cl').onclick=()=>{m.clean=!m.clean;save();$('#cl').textContent='청소 알림 '+(m.clean?'켬':'끔')};
+ $('#reset').onclick=()=>{if(!ask($('#reset')))return;try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.connected=true;send({z:'reset'});save();location.replace('#home')};
+}
+
+S=load();if(!S){S=fresh();if(!LINK)save();}
+if(LINK)send({z:'hello'});else render();
+</script>
+</body>
+</html>
