@@ -171,6 +171,9 @@ html:not(.tab) .dark>section:nth-of-type(1){flex:1;min-height:200px}html:not(.ta
 .pill,.slot,.row,.sm{transition:transform .16s ease,background-color .2s,border-color .2s}.pill:active,.slot:active,.row:active,.sm:active{transform:scale(.97)}
 @media(max-height:690px){html:not(.tab) .hm{gap:8px}html:not(.tab) .pn{gap:8px}html:not(.tab) .hm .z3{padding:6px 0}html:not(.tab) .qg{gap:6px}html:not(.tab) .hm .slot{height:38px}html:not(.tab) .lr .row:nth-child(2){display:none}html:not(.tab) .hm .pill,html:not(.tab) .hm .fb{height:46px}}
 @media(prefers-reduced-motion:reduce){.rise>*,.scr.enter,.rise+.tabs{animation:none}.cn .zc .zz,.cn>*{transition:none!important}}
+.lv{position:relative}.tpb{cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}.tpb b{text-decoration:underline;text-decoration-color:#249edc;text-decoration-thickness:2px;text-underline-offset:4px}.tpb:focus-visible{outline:2px solid #249edc;outline-offset:3px}
+.lt{position:absolute;right:28px;top:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-height:44px}.lt span{font-size:14px;color:#4a5f6b}.lt b{font:900 20px Figtree,sans-serif;color:#042130;white-space:nowrap}.lt small{font-size:12px;font-weight:700;margin-left:2px}
+.tpop{position:fixed;z-index:8;width:232px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 32px rgba(3,29,42,.28),0 0 0 1px #dbe6ec;color:#042130;animation:in .14s ease}.tpop .r{display:flex;align-items:center;justify-content:space-between}.tpop button{width:48px;height:48px;border-radius:24px;border:1.5px solid #249edc;color:#11567f;font-size:24px;font-weight:700;line-height:1;background:#fff}.tpop button:disabled{opacity:.35}.tpop b{font:900 26px Figtree,sans-serif}.tpop b small{font-size:14px;margin-left:2px}.tpop p{margin:8px 0 0;text-align:center;font-size:12px;color:#4a5f6b}
 </style>
 </head>
 <body>
@@ -391,7 +394,7 @@ function paintState(){
  R.querySelectorAll('.zz').forEach(e=>{e.classList.toggle('w',HEAT.skin==='w');if(!e.closest('.zc'))e.classList.toggle('bk',OFF)});
  R.querySelectorAll('.zm').forEach(e=>{e.classList.toggle('wait',wait);e.querySelector('em').textContent=OFF?'연결 끊김':wait?(HEAT.k==='cool'?'식히는 중':'예열 중'):''});
  const u=R.querySelector('#un');if(u&&!u.dataset.busy){u.disabled=false;u.textContent=OFF?'다시 연결':'연결 끊기'}
- paintFlush();const z=R.querySelector('#z1');if(!z)return;
+ paintFlush();paintPop();const lt=R.querySelector('#lt');if(lt)lt.innerHTML=OFF?'–':fmt(HEAT.set||S.machine.brew)+'<small>°C</small>';const z=R.querySelector('#z1');if(!z)return;
  z.innerHTML=OFF?'–':wait?`${fmt(HEAT.now)}<small>→ ${fmt(HEAT.set)}°</small>`:fmt(HEAT.set||S.machine.brew)+'<small>°C</small>';z.style.color=wait?'#b8500f':'';
  R.querySelector('#z2').innerHTML=OFF?'–':S.machine.steam+'<small>°C</small>';R.querySelector('#z3').innerHTML=OFF?'–':'0.0<small>g</small>';
  const rp=R.querySelector('#rp');if(rp)rp.disabled=OFF||wait||FL>0;const g=R.querySelector('#go');if(g.dataset.busy)return;g.disabled=wait||FL>0;R.querySelector('#gol').textContent=FL>0?'플러시 중':OFF?'제타 다시 연결':wait?(HEAT.k==='cool'?'온도 낮추는 중':'예열 중'):'추출 시작';
@@ -442,23 +445,38 @@ function flush(){
  const t=Date.now();FT=setInterval(()=>{setFlush(n-(Date.now()-t)/1000);if(!FL)clearInterval(FT)},100);
 }
 document.addEventListener('click',e=>{if(e.target.closest('.fb'))flush()});
+/* one boiler: the lever pours at whatever the machine is set to */
+function setBrew(v){const m=S.machine;m.brew=m.lev=Math.min(97,Math.max(85,+(+v).toFixed(1)));if(!LINK)HEAT.set=m.brew;save();send({z:'temp',brew:m.brew,steam:m.steam});paintPop()}
+let POP=null;
+function paintPop(){if(!POP)return;const t=S.machine.brew,b=POP.querySelectorAll('button');b[0].disabled=t<=85;b[1].disabled=t>=97;POP.querySelector('b').innerHTML=fmt(t)+'<small>°C</small>';
+ const now=LINK&&LIVE?LIVE.temp:LINK&&HEAT.now!=null?HEAT.now:t;POP.querySelector('p').textContent=Math.abs(now-t)>.25?'지금 '+fmt(now)+'° · '+(now<t?'데우는 중':'식히는 중'):'준비됐어요'}
+function shutPop(){if(POP){POP.remove();POP=null}}
+function tempPop(a){if(POP)return shutPop();if(OFF)return;const r=a.getBoundingClientRect(),d=POP=document.createElement('div');d.className='tpop';d.setAttribute('role','dialog');d.setAttribute('aria-label','레버 추출 온도');
+ d.innerHTML='<div class="r"><button aria-label="온도 내리기">−</button><b aria-live="polite"></b><button aria-label="온도 올리기">+</button></div><p></p>';document.body.appendChild(d);
+ d.style.left=Math.max(10,Math.min(innerWidth-242,r.left+r.width/2-116))+'px';const h=d.offsetHeight;d.style.top=(r.bottom+8+h>innerHeight-8?r.top-8-h:r.bottom+8)+'px';
+ const b=d.querySelectorAll('button');b[0].onclick=()=>setBrew(S.machine.brew-.5);b[1].onclick=()=>setBrew(S.machine.brew+.5);paintPop()}
+document.addEventListener('click',e=>{const a=e.target.closest('.tpb');if(a)return tempPop(a);if(POP&&!e.target.closest('.tpop'))shutPop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shutPop();else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tpb')){e.preventDefault();tempPop(e.target)}});
+addEventListener('hashchange',shutPop);
+const TPA='role="button" tabindex="0" aria-label="추출 온도 바꾸기"';
+const slotNo=id=>id===6?1:id===1?6:id,inOrder=()=>[...S.presets].sort((a,b)=>slotNo(a.id)-slotNo(b.id));
 function vHome(){
  const rec=S.shots.filter(s=>s.paddle).slice(0,TAB?3:2),best=S.shots.find(s=>s.paddle&&s.time>=15&&s.out>=10),L=S.hm==='lever';
- const lever='<section class="pn lv" aria-label="레버 추출"><h1 class="h1">레버<br><span>돌린 만큼 그대로</span></h1>'+
+ const lever='<section class="pn lv" aria-label="레버 추출"><h1 class="h1">레버<br><span>돌린 만큼 그대로</span></h1>'+(TAB?'<div class="lt tpb" '+TPA+'><span>온도</span><b id="lt"></b></div>':'')+
  '<div class="dial">'+lvv()+'</div>'+
  '<p class="lh">제타의 레버를 왼쪽으로 돌리면 바로 시작해요.</p>'+
  '<div class="qh"><span class="eb">최근 레버 샷</span><a href="#history/paddle" class="lnk">모두 보기 ›</a></div>'+
  '<div class="lr">'+(rec.map(s=>'<button class="row" data-s="'+s.id+'">'+spark(s.samples.map(q=>[q[0],q[1]]),Math.max(...s.samples.map(q=>q[0])),'#249edc',52,30)+'<span class="tx"><b>#'+s.id+'</b><span>'+fmt(s.out)+' g · '+fmt(s.time)+' s · 최고 '+fmt(s.peak)+' bar</span></span></button>').join('')||'<p class="lh">아직 없어요. 레버로 내리면 여기에 쌓여요.</p>')+'</div>'+
  '<div class="act">'+(TAB?'':flushBtn())+'<button class="pill o" id="rp" '+(best?'':'hidden')+'>'+(best?'#'+best.id:'')+' 그대로 내리기</button></div></section>';
- const z3='<div class="z3"><div><span>추출</span><b id="z1"></b></div><div><span>스팀</span><b id="z2"></b></div><div><span>저울</span><b id="z3"></b></div></div>';
- const pro='<section class="pn pf" aria-label="프로파일 추출">'+(TAB?'<header class="ph"><h1 class="h1" id="hn"></h1><div class="hr">'+z3+flushBtn()+'</div></header>':'<h1 class="h1" id="hn"></h1>')+'<div class="hc"><svg class="g" id="pv" role="img" aria-label="압력 곡선"></svg></div><div class="qh"><span class="eb">퀵 슬롯</span><a id="he" class="lnk">곡선 고치기 ›</a></div><div class="qg" id="slots">'+S.presets.map(q=>'<button class="slot '+(q.id===S.sel?'on':'')+'" data-id="'+q.id+'" aria-pressed="'+(q.id===S.sel)+'"><i>0'+q.id+'</i><b>'+esc(q.name)+'</b></button>').join('')+'</div><div class="act">'+(TAB?'':flushBtn())+'<button class="pill p" id="go"><span id="gol"></span></button></div></section>';
+ const z3='<div class="z3"><div id="zt"><span>추출</span><b id="z1"></b></div><div><span>스팀</span><b id="z2"></b></div><div><span>저울</span><b id="z3"></b></div></div>';
+ const pro='<section class="pn pf" aria-label="프로파일 추출">'+(TAB?'<header class="ph"><h1 class="h1" id="hn"></h1><div class="hr">'+z3+flushBtn()+'</div></header>':'<h1 class="h1" id="hn"></h1>')+'<div class="hc"><svg class="g" id="pv" role="img" aria-label="압력 곡선"></svg></div><div class="qh"><span class="eb">퀵 슬롯</span><a id="he" class="lnk">곡선 고치기 ›</a></div><div class="qg" id="slots">'+inOrder().map(q=>'<button class="slot '+(q.id===S.sel?'on':'')+'" data-id="'+q.id+'" aria-pressed="'+(q.id===S.sel)+'"><i>0'+slotNo(q.id)+'</i><b>'+esc(q.name)+'</b></button>').join('')+'</div><div class="act">'+(TAB?'':flushBtn())+'<button class="pill p" id="go"><span id="gol"></span></button></div></section>';
  app.innerHTML='<div class="scr hm">'+(TAB?'<div class="two">'+lever+pro+'</div>'
   :'<div class="seg wide" id="hs" role="tablist"><button role="tab" data-m="prof">프로파일</button><button role="tab" data-m="lever">레버</button><i></i></div>'+z3+'<div class="trk" id="tk">'+pro+lever+'</div>')+'</div>'+tabs('home');
  leverHint(app.querySelector('.lvv'));PV=null;homeCard();paintState();
- if(!TAB){const tk=$('#tk'),hs=$('#hs'),mark=()=>{const k=tk.clientWidth?Math.min(1,Math.max(0,tk.scrollLeft/tk.clientWidth)):0,m=k>.5?'lever':'prof';hs.style.setProperty('--k',k);hs.querySelectorAll('button').forEach(b=>{const o=b.dataset.m===m;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});if(S.hm!==m){S.hm=m;save()}};
+ if(!TAB){const tk=$('#tk'),hs=$('#hs'),mark=()=>{const k=tk.clientWidth?Math.min(1,Math.max(0,tk.scrollLeft/tk.clientWidth)):0,m=k>.5?'lever':'prof';hs.style.setProperty('--k',k);hs.querySelectorAll('button').forEach(b=>{const o=b.dataset.m===m;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});const zt=$('#zt');zt.classList.toggle('tpb',m==='lever');if(m==='lever'){zt.setAttribute('role','button');zt.tabIndex=0;zt.setAttribute('aria-label','추출 온도 바꾸기')}else{['role','tabindex','aria-label'].forEach(k=>zt.removeAttribute(k));shutPop()}if(S.hm!==m){S.hm=m;if(m==='lever')setBrew(S.machine.lev||93);else pickSel(S.sel);save();paintState()}};
   if(L)tk.scrollLeft=tk.clientWidth;mark();tk.addEventListener('scroll',mark,{passive:true});
   hs.onclick=e=>{const m=e.target.dataset.m;if(m)tk.scrollTo({left:m==='lever'?tk.clientWidth:0,behavior:calm()?'auto':'smooth'})}}
- $('#slots').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=+b.dataset.id;if(id===S.sel)return;pickSel(id);
+ $('#slots').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=+b.dataset.id;if(id===S.sel&&(prof(id)||{}).temp===S.machine.brew)return;pickSel(id);
   $('#slots').querySelectorAll('.slot').forEach(s=>{const on=+s.dataset.id===id;s.classList.toggle('on',on);s.setAttribute('aria-pressed',on)});homeCard();paintState()};
  app.querySelector('.lr').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go('shot/'+b.dataset.s)};
  $('#go').onclick=()=>OFF?relink($('#go')):startBrew($('#go'));
@@ -510,7 +528,7 @@ function vBrew(){
  <svg class="g" id="lg" style="height:230px"></svg></section>
  <section style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
  <div class="num"><span>압력</span><b id="np">0.0<small> bar</small></b></div><div class="num"><span>유량</span><b id="nf">0.0<small> ml/s</small></b></div>
- <div class="num"><span>온도</span><b id="nt">${fmt(S.machine.brew)}<small> °C</small></b></div><div class="num"><span>앱 저울</span><b id="nw">0.0<small> g</small></b></div></section>
+ <div class="num ${free?'tpb':''}" ${free?TPA:''}><span>온도</span><b id="nt">${fmt(S.machine.brew)}<small> °C</small></b></div><div class="num"><span>앱 저울</span><b id="nw">0.0<small> g</small></b></div></section>
  <section style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:4px;height:8px" id="bar">${p.steps.map((s,i)=>`<span data-i="${i}" style="flex:${s.t};border-radius:4px;background:#13394d"></span>`).join('')}</div>
  <div class="fg" id="sd" style="font-size:12px;font-weight:800;color:#fff"></div></section>
  <div style="border-radius:8px;background:#11567f;padding:12px 14px;font-size:14px;line-height:18px">${free?'<div class="li">'+lvv("sm")+'<span>제타의 레버를 따라가고 있어요. 0 bar로 돌리면 추출이 끝나요.</span></div>':`목표 ${fmt(p.target)} g에 닿으면 앱이 추출을 멈춰요. 머신 레버를 움직이면 그 순간부터 손으로 조절돼요.`}</div>
@@ -526,7 +544,7 @@ function vBrew(){
    {pts:s.samples.map(q=>[q[0],q[1]]),color:'#249edc',w:3.2,fill:.18}]});
   $('#tm').innerHTML=fmt(s.t)+'<small style="font-size:16px;color:#b4bcc1"> s</small>';
   $('#np').innerHTML=fmt(s.p)+'<small> bar</small>';$('#nf').innerHTML=fmt(s.f)+'<small> ml/s</small>';
-  $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
+  $('#nt').innerHTML=fmt(s.temp)+'<small> °C</small>';paintPop();$('#nw').innerHTML=fmt(s.w)+'<small> g</small>';
   if(free){const l=app.querySelector('.lvv')||document.querySelector('.lvv.sm');LAST=s.pad||0;if(l)setLever(l,LAST)}if(free||s.man){$('#st').textContent=free?'● 매뉴얼 추출 중':'● 추출 중 · 레버로 조절';$('#sd').textContent=`레버 ${fmt(s.pad||0)} bar`;if(free)return}
   const si=stepAt(p.steps,s.t);let acc=0;for(let i=0;i<si;i++)acc+=p.steps[i].t;
   const cur=p.steps[si],left=Math.max(0,acc+cur.t-s.t);
@@ -547,13 +565,13 @@ function vBrew(){
 
 function vProfiles(arg){
  const tab=arg==='lib'?'lib':'preset';
- const list=tab==='lib'?S.lib:S.presets;
+ const list=tab==='lib'?S.lib:inOrder();
  app.innerHTML=`<div class="scr">
  <div class="top"><h1 class="h1">프로파일<br><span>${tab==='lib'?'MY '+S.lib.length:'PRESET 6'}</span></h1><button class="sm" id="new">+ 새로 만들기</button></div>
  <div class="seg"><button class="${tab==='preset'?'on':''}" onclick="${tab==='preset'?'':"swap('#profiles')"}">머신 프리셋 · 6</button><button class="${tab==='lib'?'on':''}" onclick="${tab==='lib'?'':"swap('#profiles/lib')"}">내 라이브러리 · ${S.lib.length}</button></div>
  <a href="#ai" class="aigo ${location.hash==='#ai'?'on':''}">${ic('ai')}<span><b>AI로 레시피 만들기</b><span>원두와 맛으로 곡선 초안 받기</span></span><i>›</i></a>
  <div style="display:flex;flex-direction:column;gap:8px" id="pl">
- ${list.length?list.map(q=>{const T=totT(q.steps);return `<button class="row ${q.id===(TAB?SHOWN:S.sel)?'on':''}" data-id="${q.id}">${q.id<100?`<span class="no">0${q.id}</span>`:''}<span class="tx"><b>${q.name}${q.sig?' <span class="tag" style="background:#11567f;color:#fff">SIGNATURE</span>':''}</b><span>${q.desc||q.steps.length+'단계'}</span></span><span class="rt">${spark(buildPts(q.steps),T,'#249edc',84,30)}<span class="fg" style="font-size:12px;font-weight:800;color:#666">${T}초 · ${fmt(Math.max(...q.steps.map(s=>s.p)))} bar</span></span></button>`}).join('')
+ ${list.length?list.map(q=>{const T=totT(q.steps);return `<button class="row ${q.id===(TAB?SHOWN:S.sel)?'on':''}" data-id="${q.id}">${q.id<100?`<span class="no">0${slotNo(q.id)}</span>`:''}<span class="tx"><b>${q.name}${q.sig?' <span class="tag" style="background:#11567f;color:#fff">SIGNATURE</span>':''}</b><span>${q.desc||q.steps.length+'단계'}</span></span><span class="rt">${spark(buildPts(q.steps),T,'#249edc',84,30)}<span class="fg" style="font-size:12px;font-weight:800;color:#666">${T}초 · ${fmt(Math.max(...q.steps.map(s=>s.p)))} bar</span></span></button>`}).join('')
  :`<div style="padding:28px 16px;text-align:center;border-radius:12px;border:1.5px dashed #a0bbcc;font-size:14px;line-height:21px">아직 저장한 프로파일이 없어요.<br>새로 만들거나 레버 샷에서 가져와 보세요.</div>`}
  </div>
  <a href="#history" style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:8px 16px;border-radius:12px;border:1.5px dashed #a0bbcc"><span style="display:flex;flex-direction:column;gap:2px"><b class="fg" style="font-size:14px;font-weight:800;color:#000">레버 샷으로 만들기</b><span style="font-size:12px;color:#535862">기록에서 손으로 내린 샷을 열고 ‘프로파일로 저장’</span></span><span class="lnk">›</span></a>
@@ -629,7 +647,7 @@ function vEdit(id){
  eg.addEventListener('pointerup',end);eg.addEventListener('pointercancel',end);
  if($('#nm'))$('#nm').oninput=e=>{p.name=e.target.value||'이름 없음';dirty()};
  const commit=()=>{const arr=isPreset?S.presets:S.lib;const i=arr.findIndex(q=>q.id===p.id);arr[i]=clone(p);E.dirty=false;save();if(isPreset)send({z:'preset',i:p.id-1,s:p.steps,g:p.target,c:p.temp});if(S.sel===p.id)pickSel(p.id)};
- $('#sv').onclick=()=>{commit();toast(isPreset?`프리셋 0${p.id}에 저장 · 머신으로 보냄`:'내 라이브러리에 저장');EDIT=null;if(TAB){location.replace('#edit/'+p.id);refresh()}else history.back()};
+ $('#sv').onclick=()=>{commit();toast(isPreset?`프리셋 0${slotNo(p.id)}에 저장 · 머신으로 보냄`:'내 라이브러리에 저장');EDIT=null;if(TAB){location.replace('#edit/'+p.id);refresh()}else history.back()};
  $('#try').onclick=()=>{commit();S.sel=p.id;save();EDIT=null;startBrew($('#try'))};
  if($('#rst'))$('#rst').onclick=()=>{E.p=clone(FACTORY.find(f=>f.id===p.id));E.sel=0;E.dirty=true;refresh();toast('공장 값을 불러왔어요 · 저장하면 적용돼요')};
  if($('#rm'))$('#rm').onclick=()=>{if(!ask($('#rm')))return;S.lib=S.lib.filter(q=>q.id!==p.id);if(S.sel===p.id)S.sel=6;save();EDIT=null;location.replace('#profiles/lib')};

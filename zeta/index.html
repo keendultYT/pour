@@ -428,7 +428,7 @@ addEventListener('message',e=>{if(!link.on||e.source!==ifr.contentWindow)return;
  else if(m.z==='reset'){FACT.forEach((p,i)=>Object.assign(P[i],copy(p)))}
  else if(m.z==='sel'){if(m.id<7)cur=m.id-1;M.brew=num(m.c,80,100)}
  else if(m.z==='preset'&&P[m.i])Object.assign(P[m.i],{s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)});
- else if(m.z==='temp'){M.brew=num(m.brew,80,100);M.steam=num(m.steam,100,140)}
+ else if(m.z==='temp'){M.brew=num(m.brew,80,100);M.steam=num(m.steam,100,140);if(B&&B.live&&B.free)B.c=B.m.T=M.brew}
  else if(m.z==='pad'){if(m.up)grab=lock=false;else if(!link.off){grab=true;turn(num(m.v,0,9))}}
  else if(m.z==='speed')pace(num(m.v,1,4));
  else if(m.z==='start'){if(B&&B.live)return;over={id:m.id,n:String(m.n),s:st(m.s),g:num(m.g,5,120),c:num(m.c,80,100)};M.now=over.c;paddle=0;pad();brew(false)}
@@ -460,7 +460,7 @@ setInterval(()=>{const d=M.brew-M.now;if(Math.abs(d)>.01){M.now=Math.abs(d)<.1?M
 /* brew */
 let over=null; /* profile sent by the app */
 function brew(free,seed){const p=free?{n:'레버 추출',s:[S(0,30)]}:over||P[Math.min(cur,5)];if(free&&!seed){paddle=0;pad()}
- B={n:p.n,g:free?null:p.g,c:M.brew=free?PAD.c:p.c,s:copy(p.s),free,man:false,m:sim0(M.now,free?PAD.c:p.c),last:0,go:!free,T:0,live:true,id:free?0:over?over.id:cur+1};bview=0;if(link.on){cancelAnimationFrame(raf);return run()}
+ B={n:p.n,g:free?null:p.g,c:M.brew=free?(link.on?M.brew:PAD.c):p.c,s:copy(p.s),free,man:false,m:sim0(M.now,free?(link.on?M.brew:PAD.c):p.c),last:0,go:!free,T:0,live:true,id:free?0:over?over.id:cur+1};bview=0;if(link.on){cancelAnimationFrame(raf);return run()}
  if(!M.pro){show('brew',`<svg class="ab" style="left:150px;top:18px" width="340" height="340"><circle cx="170" cy="170" r="154" fill="none" stroke="var(--btn)" stroke-width="24"/><circle id="sr" cx="170" cy="170" r="154" fill="none" stroke="var(--pr)" stroke-width="24" stroke-linecap="round" pathLength="1" transform="rotate(-90 170 170)"/></svg><div class="ab k" id="sl" style="left:0;right:0;top:104px;text-align:center;font-size:26px"></div><div class="ab big" id="sn" style="left:0;right:0;top:146px;text-align:center;font-size:108px"></div><div class="ab" id="sm" style="left:0;right:0;top:260px;text-align:center;font-weight:800;font-size:24px;color:var(--sub)"></div><div class="row" style="top:384px"><button class="bt w" data-a="stop">정지</button><button class="bt" data-a="ret" id="sb" hidden>레시피로 돌아가기</button></div>`);on({stop:()=>B.m.t<1?home():done(),ret:()=>{B.man=false;hint()}});B.goto=()=>{};if(seed)while(B.m.t<seed)tick(B.m,at(B.s,B.m.t).p,.1);return run()}
  const tile=(l,k,u)=>`<div><span class="k">${l}</span><div class="big"><span data-k="${k}"></span><span class="u">${u}</span></div></div>`;
  show('brew',`<div class="ab" id="bb" style="left:0;right:0;top:0;height:364px;overflow:hidden"><div class="trk" style="left:0;top:0">
