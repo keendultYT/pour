@@ -12,7 +12,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || /\/ver\.json$/.test(url.pathname)) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || /\/ver\.json$|\.mp4$/.test(url.pathname)) return;   // 4.34 영상은 브라우저가 직접 받음 (저장 안 함)
   // 4.12 화면 파일은 늘 서버에 바뀌었는지 물어봄 (GitHub Pages는 10분 동안 예전 파일을 그대로 쓰게 해서 업데이트가 늦게 보였음). 안 바뀌었으면 다시 받지 않음
   const page = req.mode === 'navigate' || /\.(html|js|json)$/.test(url.pathname);
   e.respondWith(
