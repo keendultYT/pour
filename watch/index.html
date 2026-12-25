@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0d10">
 <title>Pour 워치 (시험판) · 설치 안내</title>
-<link rel="icon" href="../icon-192.png">
+<link rel="icon" href="../app-192.png">
 <style>
 @font-face{font-family:Pretendard;src:url(../fonts/pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#0b0d10;--card:#14181d;--line:#222831;--txt:#eef1f5;--sub:#a3adbb;--acc:#ff8a1f;--teal:#2dd4bf;--amber:#fbbf24}
@@ -26,7 +26,7 @@ ol{margin:0;padding-left:22px}ol li{margin:6px 0}
 ol li::marker{color:var(--acc);font-weight:700}
 ul{margin:0;padding-left:20px}ul li{margin:4px 0}
 b{color:#fff}
-.path{font-weight:700;color:#fff;background:rgba(255,255,255,.07);border-radius:6px;padding:0 6px;white-space:nowrap}
+.path{font-weight:700;color:#fff;background:rgba(255,255,255,.07);border-radius:6px;padding:0 6px}
 .note{font-size:14px;color:var(--sub);margin-top:8px}
 .warn{border-color:rgba(251,191,36,.35)}
 .warn strong{color:var(--amber)}
@@ -48,20 +48,21 @@ footer a{color:var(--sub)}
 <body>
 <main>
 <header>
-  <img src="../icon-192.png" alt="">
+  <img src="../app-192.png" alt="">
   <h1>Pour 워치<span class="tag">시험판</span></h1>
 </header>
-<p class="lead">추출하는 동안 Pour 화면을 손목으로 옮겨요. 무게, 시간, 유량이 워치에 나오고, 멈출 때·초과했을 때·다음 푸어 5초 전에 진동으로 알려줘요.</p>
+<p class="lead">추출하는 동안 무게, 시간, 유량이 워치에 나오고, 멈출 때, 넘었을 때, 다음 푸어 5초 전에 진동으로 알려 줘요.</p>
 
 <div class="card">
-  <a class="dl" href="pour-watch-0.6.apk" download>APK 내려받기</a>
-  <div class="meta">버전 0.6 · 2.0MB · Wear OS 3 이상</div>
+  <a class="dl" href="pour-watch-1.8.apk" download>APK 내려받기</a>
+  <div class="meta">버전 1.8 · 2.1MB · Wear OS 3 이상</div>
 </div>
 
 <h2>이런 구조예요</h2>
 <div class="card">
   <p style="margin:0">저울 → <b>폰의 Pour</b> → <b>워치</b></p>
-  <p class="note">저울은 지금처럼 폰의 Pour에 연결하고, Pour가 추출 상태를 워치로 보내요. 레시피·기록·저울 연결은 모두 Pour가 그대로 해요.</p>
+  <p class="note">저울은 지금처럼 폰의 Pour에 연결하고, Pour가 추출 상태를 워치로 보내요. 레시피, 기록, 저울 연결은 모두 Pour가 그대로 해요.</p>
+  <p class="note">폰 없이 쓰려면 워치 앱에서 <b>저울 바로 연결</b>을 눌러요. 워치가 저울에 바로 붙어 무게와 시간을 보여 줘요.</p>
 </div>
 
 <h2>준비물</h2>
@@ -107,35 +108,35 @@ footer a{color:var(--sub)}
 
 <div class="card step"><div class="num">5</div><div>
   <h3>설치</h3>
-  <p style="margin:0"><b>Custom APK</b> (또는 Install APK) → 받아 둔 <b>pour-watch-0.6.apk</b> 선택 → <b>Install</b>. Success가 뜨면 끝이에요.</p>
+  <p style="margin:0"><b>Custom APK</b> (또는 Install APK) → 받아 둔 <b>pour-watch-1.8.apk</b> 선택 → <b>Install</b>. Success가 뜨면 끝이에요.</p>
   <p class="note">설치가 끝나면 배터리를 위해 워치의 무선 디버깅은 꺼 두셔도 돼요.</p>
 </div></div>
 
 <h2>Pour와 연결하기</h2>
 
 <div class="card step"><div class="num">1</div><div>
-  <h3>Pour에서 워치 연결 켜기</h3>
-  <p style="margin:0">아직 시험 기능이라 숨겨져 있어요. Pour <b>홈 화면 맨 아래 버전 줄</b>(Pour v3.xx · 마지막 수정…)을 빠르게 <b>7번</b> 누르면 "워치 연결(시험)을 켰어요"가 떠요.</p>
+  <h3>워치 앱 켜기</h3>
+  <p style="margin:0">워치에서 <b>Pour 워치 (시험)</b>을 열고 <b>Pour 연결</b>을 누르세요. 처음 한 번 블루투스 권한을 허용하면, 점이 차오르는 그림이 되풀이돼요. 폰을 기다리는 중이라는 뜻이에요.</p>
 </div></div>
 
 <div class="card step"><div class="num">2</div><div>
-  <h3>워치 앱 켜기</h3>
-  <p style="margin:0">워치에서 <b>Pour 워치 (시험)</b>을 여세요. 처음 한 번 블루투스 권한을 허용하면, Pour 로고에 물이 차오르는 애니메이션이 반복돼요. 연결을 기다리는 중이라는 뜻이에요.</p>
+  <h3>Pour에서 워치 찾기</h3>
+  <p style="margin:0">폰에서 Pour를 열고 <span class="path">저울 화면 → 화면 설정</span>의 <b>워치 연결</b>을 눌러요. <b>워치 찾기</b>를 누르고 목록에서 워치를 고르세요. 저울이 연결돼 있으면 저울 이름을 눌러도 워치 연결이 나와요.</p>
 </div></div>
 
 <div class="card step"><div class="num">3</div><div>
-  <h3>연결</h3>
-  <p style="margin:0">Pour에서 레시피를 고르고 추출 화면으로 가면 저울 버튼 옆에 <b>워치</b> 버튼이 생겨요. 저울을 먼저 연결하고, 워치 버튼을 눌러 목록에서 워치를 고르세요. 워치가 톡 울리고 계기판으로 바뀌면 끝이에요.</p>
+  <h3>추출하기</h3>
+  <p style="margin:0">워치가 톡 울리고 화면이 바뀌면 끝이에요. 저울을 연결하고 평소처럼 내리면 워치에 같이 보여요. 다음부터는 워치에서 앱만 열어 두면 저절로 붙어요.</p>
+  <p class="note">저절로 붙는 기능은 폰의 크롬 버전에 따라 안 될 수 있어요. 그때는 워치 찾기를 다시 눌러 주세요.</p>
 </div></div>
 
 <h2>워치에서 보이는 것</h2>
 <div class="card">
   <table>
-    <tr><td>가운데</td><td>무게 · 그 아래 시간 | 유량</td></tr>
-    <tr><td>차오르는 물</td><td>이번 푸어 목표(점선)까지 얼마나 찼는지</td></tr>
-    <tr><td>바깥 링</td><td>청록 붓는 중 · 노랑 기다림 · 주황 초과 · 하늘 드로다운 · 초록 완료</td></tr>
-    <tr><td>카운트다운</td><td>다음 푸어 5초 전부터 숫자 5 → 1</td></tr>
-    <tr><td>완료</td><td>무게 그래프 위에 최종 무게 · 총 시간 | 평균 유량</td></tr>
+    <tr><td>가운데</td><td>무게, 그 아래 시간과 유량</td></tr>
+    <tr><td>점 링</td><td>이번 푸어 목표까지 얼마나 찼는지</td></tr>
+    <tr><td>글자</td><td>지금 할 일과 남은 g</td></tr>
+    <tr><td>완료</td><td>최종 무게, 총 시간, 평균 유량</td></tr>
   </table>
 </div>
 
@@ -153,11 +154,11 @@ footer a{color:var(--sub)}
 
 <h2>자주 묻는 것</h2>
 <div class="card">
-  <details><summary>목록에 워치가 안 보여요</summary><p>워치에서 Pour 워치 앱이 열려 있어야 해요(물이 차오르는 애니메이션). 앱을 껐다 켠 뒤 다시 눌러 보세요. 크롬이 '근처 기기' 권한을 물으면 허용하세요.</p></details>
-  <details><summary>추출 중에 워치 연결이 끊겼어요</summary><p>Pour 추출은 그대로 계속돼요. 워치 버튼을 다시 눌러 연결하면 이어서 보여요.</p></details>
-  <details><summary>새 버전은 어떻게 받나요?</summary><p>이 페이지에서 새 APK를 받아 같은 방법으로 설치하면 덮어써져요. 지우지 않아도 돼요.</p></details>
+  <details><summary>목록에 워치가 안 보여요</summary><p>워치에서 <b>Pour 연결</b>을 눌러 점이 차오르는 화면이 떠 있어야 해요. 앱을 껐다 켠 뒤 다시 눌러 보세요. 크롬이 '근처 기기' 권한을 물으면 허용하세요.</p></details>
+  <details><summary>추출 중에 워치 연결이 끊겼어요</summary><p>Pour 추출은 그대로 계속돼요. 보통 저절로 다시 붙고, 안 붙으면 워치 연결에서 워치 찾기를 다시 눌러요.</p></details>
+  <details><summary>새 버전은 어떻게 받나요?</summary><p>워치 앱 첫 화면 아래의 <b>업데이트 확인</b>을 눌러요. 0.6처럼 업데이트 확인이 없는 예전 버전은 이 페이지에서 새 APK를 받아 같은 방법으로 설치하면 덮어써져요.</p></details>
   <details><summary>설치가 '서명이 다르다'며 실패해요</summary><p>예전 시험 버전이 깔려 있는 경우예요. 워치에서 Pour 워치 (시험)을 지우고 다시 설치하세요.</p></details>
-  <details><summary>워치 연결 기능을 다시 숨기고 싶어요</summary><p>Pour 홈 맨 아래 버전 줄을 다시 7번 누르면 꺼져요.</p></details>
+  <details><summary>진동을 끄고 싶어요</summary><p>Pour의 워치 연결에서 <b>진동</b>을 끄면 돼요.</p></details>
 </div>
 
 <div class="card warn" style="margin-top:28px">
