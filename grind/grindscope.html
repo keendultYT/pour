@@ -420,6 +420,7 @@ nav.tabs button>span{line-height:34px}nav.tabs button[aria-selected="true"],nav.
 nav.tabs .cnt{font-size:12px;font-weight:600}
 header.ttlh .mid{margin-left:auto;flex:none;width:36px;height:40px;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer}header.ttlh .mid svg{width:21px;height:21px;display:block}
 html body header.ttlh{max-width:440px;margin:0 auto;padding-left:16px;padding-right:16px;box-sizing:border-box;width:100%}html body .segwrap{max-width:440px;box-sizing:border-box}
+html body main,html body .status,html body .gsub{max-width:440px;box-sizing:border-box}   /* 4.43 폴드 겉화면보다 넓고 태블릿보다 좁은 창(441~699px)에서 본문만 넓게 퍼지던 것: 다른 메뉴와 같은 폭으로 */
 @media (max-width:350px){nav.tabs{gap:0}}
 @media (prefers-color-scheme:dark){html:not([data-cs="light"]):not([data-theme="light"]) nav.tabs::before{background:color-mix(in srgb,var(--ink) 15%,var(--panel))}}html[data-cs="dark"] nav.tabs::before,html[data-theme="dark"] nav.tabs::before{background:color-mix(in srgb,var(--ink) 15%,var(--panel))}
 @media (prefers-reduced-motion:reduce){nav.tabs::before,nav.tabs button{transition:none}}
