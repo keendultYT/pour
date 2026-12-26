@@ -412,6 +412,35 @@ nav.tabs button{height:34px;box-sizing:border-box}
 nav.tabs button>span{display:inline;line-height:20px}nav.tabs .cnt{line-height:1}nav.tabs .mid{padding:6px 2px 8px;line-height:0}nav.tabs .mid svg{width:20px;height:20px}
 /* 3.86 html.iosb: 브라우저가 홈 표시줄 자리를 이미 비워 둔 아이폰(Bluefy) */
 html.iosb .gbks{padding-bottom:10px}html.iosb .savebar{bottom:68px}html.iosb .toast{bottom:110px}html.iosb .cmpfloat{bottom:78px}html.iosb body{padding-bottom:96px}
+/* 4.41 소메뉴 = 각진 칸, 넓은 화면 = 왼쪽 큰 메뉴 (Pour 다른 화면과 같은 자리·크기) */
+nav.tabs{position:relative;display:flex;gap:0;align-items:stretch;height:40px;box-sizing:border-box;margin:0 0 12px;padding:3px;border:0;border-radius:12px;background:color-mix(in srgb,var(--line) 85%,transparent);isolation:isolate}
+nav.tabs::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n,3));border-radius:9px;background:var(--panel);box-shadow:0 1px 2.5px rgba(0,0,0,.16);transform:translateX(calc(var(--i,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
+nav.tabs button,nav.tabs button[aria-selected="true"]{flex:1 1 0;min-width:0;height:34px;padding:0 4px;font-size:15px;line-height:34px;font-weight:600;color:var(--ink);opacity:1;border-radius:9px;text-align:center;box-shadow:none;background:none;transition:color .2s,transform .15s}
+nav.tabs button>span{line-height:34px}nav.tabs button[aria-selected="true"],nav.tabs button[aria-selected="true"]>span{color:var(--accent)}nav.tabs button:active{transform:scale(.96)}
+nav.tabs .cnt{font-size:12px;font-weight:600}
+header.ttlh .mid{margin-left:auto;flex:none;width:36px;height:40px;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer}header.ttlh .mid svg{width:21px;height:21px;display:block}
+html body header.ttlh{max-width:440px;margin:0 auto;padding-left:16px;padding-right:16px;box-sizing:border-box;width:100%}html body .segwrap{max-width:440px;box-sizing:border-box}
+@media (max-width:350px){nav.tabs{gap:0}}
+@media (prefers-color-scheme:dark){html:not([data-cs="light"]):not([data-theme="light"]) nav.tabs::before{background:color-mix(in srgb,var(--ink) 15%,var(--panel))}}html[data-cs="dark"] nav.tabs::before,html[data-theme="dark"] nav.tabs::before{background:color-mix(in srgb,var(--ink) 15%,var(--panel))}
+@media (prefers-reduced-motion:reduce){nav.tabs::before,nav.tabs button{transition:none}}
+:root{--sd:100px}@media (min-width:1000px){:root{--sd:184px}}
+@media (min-width:700px) and (min-height:540px),(min-width:640px) and (min-height:460px) and (orientation:landscape){
+  html body{padding-left:var(--sd);padding-bottom:calc(24px + var(--sab,env(safe-area-inset-bottom,0px)))}
+  html body main,html body .segwrap,html body .status,html body .gsub{max-width:1100px}
+  html body header.ttlh{position:static;max-width:1100px;margin:0 auto;padding-left:16px;padding-right:16px;border:0}
+  header.ttlh h1.gtt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html body .segwrap{position:relative;margin-top:-40px;pointer-events:none}nav.tabs{width:280px;margin:0 0 14px}
+  html body .gbks{left:0;top:0;bottom:0;transform:none;width:var(--sd);box-sizing:border-box;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:calc(max(14px,var(--sat,env(safe-area-inset-top,0px))) + 50px) 8px 14px;background:var(--panel);border:0;border-right:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-y:auto}
+  .gbks::before{content:"POUR";position:absolute;top:max(14px,var(--sat,env(safe-area-inset-top,0px)));left:0;right:0;text-align:center;font-size:27px;font-weight:700;letter-spacing:-.045em;line-height:40px;color:var(--ink)}
+  .gbks a{flex:none;height:64px;justify-content:center;gap:5px;border-radius:14px;font-size:14px;font-weight:600;color:var(--ink)}
+  .gbks a em{width:25px;height:25px;margin:0}
+  .gbks a.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}.gbks a.on::before{display:none}
+  .savebar{left:var(--sd);bottom:0}.toast,html.iosb .toast{left:calc(50% + var(--sd)/2);bottom:calc(40px + var(--sab,env(safe-area-inset-bottom,0px)))}.cmpfloat,html.iosb .cmpfloat{bottom:20px}
+}
+@media (min-width:1000px) and (min-height:460px){
+  html body .gbks{gap:4px;padding-left:12px;padding-right:12px}.gbks::before{text-align:left;left:26px;font-size:29px}
+  .gbks a{flex-direction:row;justify-content:flex-start;gap:12px;height:54px;padding:0 14px;font-size:16px}
+}
 html[data-pt="0"]{--pt-hi:#ff8a1f;--pt-hiink:#14171c;--pt-bg:#0b0d10;--pt-card:#14181d;--pt-well:#0f1318;--pt-raise:#1d232b;--pt-chip:#232b35;--pt-l1:#222831;--pt-l2:#2a323d;--pt-l3:#3b4656;--pt-txt:#eef1f5;--pt-t1:#e5e7eb;--pt-t2:#cbd5e1;--pt-sub:#a3adbb;--pt-acc:#2dd4bf;--pt-accline:#2f6b55;--pt-btn:#ff8a1f;--pt-btnink:#14171c;--pt-bkr:#34d399;--pt-bkg:#60a5fa;--pt-togon:#fbbf24}
 html[data-pt="5"]{--pt-hi:#4aa3ff;--pt-hiink:#062520;--pt-bg:#0b0b0b;--pt-card:#141414;--pt-well:#101010;--pt-raise:#1e1e1e;--pt-chip:#232323;--pt-l1:#242424;--pt-l2:#2a2a2a;--pt-l3:#3a3a3a;--pt-txt:#f5f5f5;--pt-t1:#ececec;--pt-t2:#cfcfcf;--pt-sub:#a0a0a0;--pt-acc:#4aa3ff;--pt-accline:#3a3a3a;--pt-btn:#303030;--pt-btnink:#f5f5f5;--pt-bkr:#f5f5f5;--pt-bkg:#f5f5f5;--pt-togon:#f5f5f5}
 html[data-pt="6"]{--pt-hi:#b9b0e2;--pt-hiink:#062520;--pt-bg:#1b1621;--pt-card:#251f2d;--pt-well:#201a27;--pt-raise:#2e2738;--pt-chip:#342c3f;--pt-l1:#2d2637;--pt-l2:#3a3146;--pt-l3:#4f4462;--pt-txt:#efeef3;--pt-t1:#e5e3ec;--pt-t2:#cbc6d8;--pt-sub:#aaa3bc;--pt-acc:#b9b0e2;--pt-accline:#594d7c;--pt-btn:#7b6cb8;--pt-btnink:#ffffff;--pt-bkr:#cdb47c;--pt-bkg:#b9b0e2;--pt-togon:#cdb47c}
@@ -450,10 +479,10 @@ html.emb{overscroll-behavior-y:contain}html.emb #btnInstall{display:none}
 <!-- Cloudflare Web Analytics (3.05 방문·유입 경로, 쿠키 없음) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e9ff4fe56a64a13b5f8936502f16f5a"}'></script>
 </head>
 <body>
-<header class="ttlh"><h1 class="gtt">POUR</h1><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
+<header class="ttlh"><h1 class="gtt">POUR</h1><button class="mid" id="tbCam" type="button" aria-label="촬영"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></button><button class="install hidden" id="btnInstall" type="button">＋ 앱 설치</button></header>
 <div class="gsub" hidden><button class="probtn" id="proTog" type="button" aria-pressed="false" title="모든 기능 · 레시피북과 같이 바뀌어요"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></svg></em>모든 기능</button></div>
 <button type="button" class="cmpfloat" id="cmpFloat" hidden>비교 →</button>
-<div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em>분석</button><button data-tab="records" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 3.5h6v2.4H9z"/><path d="M8.6 10.5h6.8M8.6 14h6.8M8.6 17.5h3.8"/></svg></em><span>기록<i class="cnt" id="recCount"></i></span></button><button class="mid" id="tbCam" type="button" aria-label="촬영"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6A1.6 1.6 0 0 1 5.6 7H8l1.5-2.2h5L16 7h2.4A1.6 1.6 0 0 1 20 8.6v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.6z"/><circle cx="12" cy="13" r="3.4"/></svg></button><button data-tab="compare" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5v-7M10.5 19.5V5.5M15.5 19.5v-9.5M20 19.5H4"/></svg></em>비교</button><button data-tab="grinders" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2h10l-1.6-3.4H8.6z"/><rect x="7.8" y="10.2" width="8.4" height="9.6" rx="1.6"/><path d="M12 6.8V4.2h5.5"/><circle cx="18.6" cy="4.2" r="1.2"/></svg></em>그라인더</button></nav></div>
+<div class="segwrap"><nav class="tabs"><button data-tab="analyze" aria-selected="true"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em>분석</button><button data-tab="records" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 3.5h6v2.4H9z"/><path d="M8.6 10.5h6.8M8.6 14h6.8M8.6 17.5h3.8"/></svg></em><span>기록<i class="cnt" id="recCount"></i></span></button><button data-tab="compare" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5v-7M10.5 19.5V5.5M15.5 19.5v-9.5M20 19.5H4"/></svg></em>비교</button><button data-tab="grinders" aria-selected="false"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2h10l-1.6-3.4H8.6z"/><rect x="7.8" y="10.2" width="8.4" height="9.6" rx="1.6"/><path d="M12 6.8V4.2h5.5"/><circle cx="18.6" cy="4.2" r="1.2"/></svg></em>그라인더</button></nav></div>
 <nav class="gbks" id="gBooks"><a href="../?scale" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14"/><path d="M12 5.5v2.5"/><rect x="3.8" y="8" width="16.4" height="12" rx="3"/><path d="M8 16.5a4 4 0 0 1 8 0"/><path d="M12 16.5l2-2.4"/></svg></em><span>저울</span></a><a href="../?book" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.6 1.6-1.3 3.8-1.8 8-1.6V5c-4.2-.2-6.4.3-8 1.6z"/><path d="M12 6.6V19.6"/></svg></em><span>레시피북</span></a><a href="../?bean" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(38 12 12)"><ellipse cx="12" cy="12" rx="6.2" ry="9"/><path d="M12 3.4c-2.3 2.6-2.3 5.8 0 8.6s2.3 6 0 8.6"/></g></svg></em><span>원두/물</span></a><a href="#" class="on" data-cur="1" aria-current="page"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/><circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="8.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="12.6" r=".9" fill="currentColor" stroke="none"/></svg></em><span>입자 분석</span></a><a href="../?cup" class=""><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5h12v3.5a6 6 0 0 1-12 0z"/><path d="M17 10.5h1.6a2.4 2.4 0 0 1 0 4.8H16.4M8.5 3.8v2.6M11 3.2v3.2M13.5 3.8v2.6"/></svg></em><span>커핑</span></a></nav>
 <div class="status" id="status">⏳ 앱 준비 중…</div>
 <main>
@@ -3641,9 +3670,16 @@ function renderGuide() {
   $('#status').dataset.quiet = show ? '1' : '';
 }
 $('#guideClose').onclick = () => { lsSet('gs_guide_off', '1'); renderGuide(); toast('안내를 닫았어요 · 정확하게 찍는 법에서 다시 볼 수 있어요'); };
+/* 4.41 고른 칸이 미끄러져 옮겨 감. 숨은 칸(비교)은 빼고 셈 */
+function segGo() {
+  const t = $('nav.tabs'), B = [...t.children].filter(b => getComputedStyle(b).display !== 'none');
+  t.style.setProperty('--n', B.length); t.style.setProperty('--i', Math.max(0, B.findIndex(b => b.getAttribute('aria-selected') === 'true')));
+}
+addEventListener('resize', segGo); new MutationObserver(segGo).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(segGo).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 function switchTab(name) {
   $('#status').hidden = name !== 'analyze';
   for (const b of $$('nav.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === name);
+  segGo();
   for (const n of ['analyze', 'records', 'compare', 'grinders']) $('#tab-' + n).classList.toggle('hidden', n !== name);
   if (name === 'grinders') renderGrinders();
   if (typeof updCmpFloat === 'function') setTimeout(updCmpFloat, 0);
@@ -3653,6 +3689,7 @@ function switchTab(name) {
   window.scrollTo(0, 0);
 }
 for (const b of $$('nav.tabs button[data-tab]')) b.onclick = () => switchTab(b.dataset.tab);
+segGo();
 
 /* ══ 그라인더 탭 (2.50): 내 그라인더 맞추기(다이얼) + 그라인더 커뮤니티 ══ */
 const GRD = { base: '', val: null, cfgOpen: false, comm: null, commAt: 0, open: '', q: '' };
