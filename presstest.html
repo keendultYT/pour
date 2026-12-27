@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Pour 압력센서 신호 시험 — 제작: 킨덜트 (Keendult) · youtube.com/@keendult · © 2026 · 무단 수정·복제·재배포 금지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>압력센서 신호 시험</title>
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0b0d10;--card:#14171b;--well:#1b1e23;--line:rgba(255,255,255,.1);--txt:#f2efe9;--t2:rgba(242,239,233,.66);--sub:rgba(242,239,233,.45);--acc:#ff8a1f;--teal:#3ccfb4;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);touch-action:manipulation}
+body{margin:0 auto;max-width:640px;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));background:var(--bg);color:var(--txt);font:15px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--t2);font-size:13px;margin:0 0 14px}
+ol{margin:0 0 14px;padding-left:20px;color:var(--t2);font-size:14px}
+ol b{color:var(--txt);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:14px;font-weight:600;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#14171c;flex:1}
+button:disabled{opacity:.4}
+input{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--txt);padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.k{font-size:12px;color:var(--sub)}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.st{font-size:13px;color:var(--t2)}
+.st.on{color:var(--teal)}.st.bad{color:var(--bad)}
+#info{font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--t2);white-space:pre-wrap;word-break:break-all;margin:0}
+#log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--well);border-radius:10px;padding:8px 10px;max-height:52vh;overflow:auto;white-space:pre;margin:0}
+#log .w{color:var(--teal)}#log .c{color:var(--sub)}#log .n{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2e35;color:var(--txt);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{margin-top:20px;font-size:12px;color:var(--sub)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .card{margin:0}
+.two b{display:block;font-size:34px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.two button{width:100%;margin-top:8px;padding:0 6px}
+#g{display:block;width:100%;height:120px}
+textarea{font:inherit;width:100%;height:72px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--txt);padding:10px 12px;resize:vertical;margin-top:8px}
+details{margin:14px 0}summary{color:var(--t2);font-size:14px;cursor:pointer;padding:10px 0}
+#log{max-height:34vh}
+#bSend{flex:1 0 100%}.row #bCopy,.row #bSave{flex:1}
+</style>
+</head>
+<body>
+<h1>압력센서 신호 시험</h1>
+<p class="sub">부쿠 압력센서가 보내는 신호를 그대로 받아 보는 시험 페이지예요. <b>결과 보내기</b>를 누를 때만 결과가 만든 사람에게 가요.</p>
+<ol>
+ <li>압력센서를 켜고 <b>부쿠 앱은 닫아</b> 주세요. 한 번에 한 앱만 연결돼요</li>
+ <li><b>센서 연결</b>을 눌러 목록에서 골라요. 저울도 있으면 <b>저울 연결</b>도 해 주세요</li>
+ <li>연결하고 <b>5초쯤 그대로</b> 둔 다음, 평소처럼 한 샷 내려요</li>
+ <li>커피가 다 떨어지면 컵을 들고 <b>결과 보내기</b>를 눌러 주세요</li>
+</ol>
+
+<div class="two">
+ <div class="card"><div class="k">압력 (bar)</div><b id="bar">–</b><div class="st" id="stP">연결 전</div><button class="main" id="cP">센서 연결</button></div>
+ <div class="card"><div class="k">저울 (g) · 없어도 돼요</div><b id="wt">–</b><div class="st" id="stS">연결 전</div><button id="cS">저울 연결</button></div>
+</div>
+<div class="row"><button id="cAll">센서가 목록에 없으면: 전체 기기 보기</button></div>
+<div class="card"><div class="k">지금까지 받은 압력 <span id="pk"></span></div><svg id="g" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="압력 그래프"><path d="M0 99.5H300" stroke="rgba(255,255,255,.14)"/><path id="gp" fill="none" stroke="#ff8a1f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+
+<div class="card">
+ <div class="k">쓰는 머신 (적어 주시면 결과에 같이 들어가요)</div>
+ <input id="model" maxlength="60" placeholder="예: 카페랏 로봇" autocomplete="off" aria-label="쓰는 머신">
+ <textarea id="memo" maxlength="300" placeholder="이상했던 점이나 부쿠 앱에서 본 숫자 (안 적어도 돼요)" aria-label="메모"></textarea>
+</div>
+
+<div class="row">
+ <button class="main" id="bSend">결과 보내기</button>
+ <button id="bCopy">결과 복사</button>
+ <button id="bSave">파일로 저장</button>
+</div>
+<div class="st" id="sendSt">보내는 것: 기기 이름 · 머신 · 메모 · 받은 신호 · 브라우저 종류. 내 이름이나 위치는 안 보내요.</div>
+
+<details><summary>자세한 신호 보기</summary>
+<pre id="info">–</pre>
+<div class="row"><button id="bClr">신호 지우고 다시</button></div>
+<pre id="log"></pre>
+</details>
+<p class="foot">제작 킨덜트</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const U=u=>typeof u==='number'?'0000'+u.toString(16).padStart(4,'0')+'-0000-1000-8000-00805f9b34fb':u;   // 아이폰 Bluefy는 짧은 숫자를 못 받음
+const short=u=>{const m=/^0000([0-9a-f]{4})-0000-1000-8000-00805f9b34fb$/.exec(u);return m?m[1].toUpperCase():u;};
+const SVCS=[0x0fff,0x0ffe,0xffe0,0xfff0,0x00ee,0x00dd,0xffb0,0xff00,0xff10,0x181d,0x180f,0x180a,'49535343-fe7d-4ae5-8fa9-9fafd205e455','06c31822-8682-4744-9211-febc93e3bece','6e400001-b5a3-f393-e0a9-e50e24dcca9e'].map(U);
+const PN=['BOOKOO_EM','bookoo_em','Bookoo_EM'],SN=['BOOKOO','Bookoo','bookoo','FELICITA','ACAIA','LUNAR','PEARL','PYXIS','TIMEMORE','Timemore','Microbalance','DiFluid','Decent','Eureka','CFS-','Varia','AKU','BM-ESP'];
+const START=[2,0x0C,1,0,0,0,0x0F];
+const dev={},info={P:[],S:[]};let L=[],N={P:0,S:0},t0=performance.now(),peak=0;
+const now=()=>(performance.now()-t0)/1000,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400);}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+function st(k,m,c){const e=$('st'+k);e.textContent=m;e.className='st'+(c?' '+c:'');}
+const note=(k,m)=>{info[k].push(m);$('info').textContent=['[센서]',...info.P,'','[저울]',...info.S].join('\n');};
+const mark=(k,m)=>L.push({t:now(),k,m,n:1});
+// 부쿠 공개 문서: 압력 02 1B .. [4][5] ÷100 bar · 저울 03 0B .. [6] 부호 [7..9] ÷100 g
+const barOf=b=>b.length>=6&&b[0]===2&&b[1]===0x1b?(b[4]*256+b[5])/100:null;
+const gOf=b=>b.length>=10&&b[0]===3&&b[1]===0x0b?(b[6]===0x2d||b[6]===1?-1:1)*(b[7]*65536+b[8]*256+b[9])/100:null;
+function onData(k,ch,b){
+  N[k]++;const v=k==='P'?barOf(b):gOf(b);
+  if(v!=null){if(k==='P'){$('bar').textContent=v.toFixed(1);if(v>peak)peak=v;}else $('wt').textContent=v.toFixed(1);}
+  else if($(k==='P'?'bar':'wt').textContent==='–')st(k,'신호는 오는데 숫자로 못 읽었어요. 그대로 보내 주세요');
+  const h=hex(b);let p=null;for(let i=L.length-1;i>=0&&i>L.length-6;i--)if(L[i].k===k){p=L[i];break;}
+  if(p&&p.h===h&&p.ch===ch){p.n++;p.e=now();}else L.push({t:now(),k,ch,h,v,n:1});
+  if(L.length>12000)L.splice(0,2000);
+  later();
+}
+let rq=0;const later=()=>{if(!rq)rq=setTimeout(()=>{rq=0;render();},120);};
+function render(){
+  $('pk').textContent=peak?`· 가장 높을 때 ${peak.toFixed(1)}bar`:'';
+  const a=L.filter(l=>l.k==='P'&&l.v!=null);
+  if(a.length>1){const e=now(),s=Math.max(a[0].t,e-60),w=Math.max(10,e-s),top=Math.max(10,peak);let d='';for(const l of a){if((l.e||l.t)<s)continue;const y=(99-l.v/top*96).toFixed(1);d+=`${d?'L':'M'}${(Math.max(0,l.t-s)/w*300).toFixed(1)} ${y}`;if(l.e)d+=`L${(Math.max(0,l.e-s)/w*300).toFixed(1)} ${y}`;}$('gp').setAttribute('d',d);}else $('gp').setAttribute('d','');
+  $('log').textContent=L.slice(-120).map(line).join('\n');
+}
+const line=l=>l.m?`${l.t.toFixed(2)} ${l.k} # ${l.m}`:`${l.t.toFixed(2)} ${l.k} ${l.ch} ${l.h}${l.n>1?` x${l.n}`:''}`;
+async function connect(k,all){
+  const bt=navigator.bluetooth;
+  if(!bt){toast(/iPhone|iPad/.test(navigator.userAgent)?'아이폰은 Bluefy 브라우저에서 열어 주세요':'안드로이드 폰의 크롬에서 열어 주세요');return;}
+  if(dev[k]&&dev[k].gatt.connected){try{dev[k].gatt.disconnect();}catch(_){}return;}
+  const btn=$('c'+k),nm=k==='P'?'센서':'저울';let step='기기 고르기';
+  try{
+    const f=k==='P'?[...PN.map(x=>({namePrefix:x})),{services:[U(0x0fff)]}]:[...SN.map(x=>({namePrefix:x})),...[0x0ffe,0xffe0,0xfff0].map(x=>({services:[U(x)]}))];
+    const d=await bt.requestDevice(all?{acceptAllDevices:true,optionalServices:SVCS}:{filters:f,optionalServices:SVCS});
+    btn.disabled=true;dev[k]=d;info[k]=[];note(k,`이름: ${d.name||'(이름 없음)'}${all?' (전체 기기 보기에서 고름)':''}`);
+    if(!d._l){d._l=1;d.addEventListener('gattserverdisconnected',()=>{if(dev[k]!==d)return;mark(k,'끊김');st(k,'연결이 끊겼어요','bad');btn.textContent=nm+' 연결';btn.classList.toggle('main',k==='P');});}
+    step='연결';st(k,'연결 중…');const srv=await d.gatt.connect();mark(k,'연결됨');
+    step='신호 찾기';const list=await srv.getPrimaryServices();let subs=0,cmd=null;const base=N[k];
+    for(const s of list){const sid=short(s.uuid);note(k,`서비스 ${sid}`);let cs=[];try{cs=await s.getCharacteristics();}catch(e){note(k,'  못 읽음: '+e.message);continue;}
+      for(const c of cs){const p=c.properties,cid=short(c.uuid);let x='';
+        if(p.read&&(sid==='180F'||/^2A(24|26|27|28|29)$/.test(cid)))try{const v=await c.readValue(),b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);x=' = '+(sid==='180F'?b[0]+'%':new TextDecoder().decode(b).replace(/\0+$/,''));}catch(_){}
+        note(k,`  ${cid} [${['read','write','writeWithoutResponse','notify','indicate'].filter(q=>p[q]).join(' ')}]${x}`);
+        if(sid==='0FFF'&&cid==='FF01')cmd=c;
+        if(p.notify||p.indicate)try{c.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value;onData(k,cid,new Uint8Array(v.buffer,v.byteOffset,v.byteLength));});await c.startNotifications();subs++;}catch(e){note(k,'    알림 못 켬: '+e.message);}}}
+    if(k==='P'){   // 시작 명령 없이도 오는지 먼저 보고, 그다음 문서대로 보냄
+      await sleep(2000);note(k,`시작 명령 전 2초 동안 ${N[k]-base}개`);
+      if(cmd)try{const u=new Uint8Array(START);await(cmd.writeValueWithResponse?cmd.writeValueWithResponse(u):cmd.writeValue(u));mark(k,'시작 명령 보냄');note(k,'시작 명령: 보냄');}catch(e){note(k,'시작 명령 실패: '+e.message);}else note(k,'명령 통로(FF01) 없음');}
+    await sleep(1500);const got=N[k]>base;
+    if(d.gatt.connected){st(k,got?'연결됨':subs?'연결됐는데 아직 신호가 없어요':'연결됐는데 신호 통로가 없어요',got?'on':'bad');btn.textContent='끊기';btn.classList.remove('main');}
+  }catch(e){
+    if(e&&e.name==='NotFoundError'){toast('고르지 않고 닫았어요');}
+    else{st(k,`${step}에서 멈췄어요. 이대로 결과 보내기를 눌러 주세요`,'bad');note(k,`오류(${step}): ${e&&e.name} ${e&&e.message}`);mark(k,`오류 ${step}`);try{dev[k].gatt.disconnect();}catch(_){}}
+  }
+  btn.disabled=false;
+}
+/* 서버가 64KB까지 받음: 샷 앞 8초부터 뒤 40초까지만, 그래도 길면 고르게 솎음 */
+function report(max){
+  const on=L.filter(l=>l.k==='P'&&l.v>=.3),a=on.length?on[0].t-8:-1,z=on.length?(on[on.length-1].e||on[on.length-1].t)+40:1e9;
+  const head=['[압력센서 신호 시험]',`머신: ${$('model').value.trim()||'(안 적음)'}`,`메모: ${$('memo').value.trim()||'(없음)'}`,`시간: ${new Date().toLocaleString('ko-KR')}`,`브라우저: ${navigator.userAgent}`,`받은 신호: 센서 ${N.P}개, 저울 ${N.S}개, 최고 ${peak.toFixed(2)}bar`,'','[센서]',...info.P,'','[저울]',...info.S,''];
+  let R=L.filter((l,i)=>l.m||i<20||l.t>=a&&l.t<=z),n=0,T;const make=()=>[...head,n?`(길어서 ${n}번 반으로 솎음)`:'(전부)',...R.map(line)].join('\n'),size=t=>new TextEncoder().encode(t).length;
+  T=make();while(max&&size(T)>max&&n<8){n++;const c={P:0,S:0};R=R.filter(l=>l.m||c[l.k]++%2===0);T=make();}
+  return T;
+}
+async function copy(){const t=report();try{await navigator.clipboard.writeText(t);toast('복사했어요. 붙여 넣어 보내 주세요');}
+  catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}toast(ok?'복사했어요. 붙여 넣어 보내 주세요':'복사가 안 돼요. 파일로 저장해 주세요');a.remove();}}
+async function send(){
+  if(!info.P.length&&!info.S.length){toast('먼저 센서를 연결해 주세요');return;}
+  const b=$('bSend');b.disabled=true;$('sendSt').textContent='보내는 중…';
+  try{const r=await fetch('https://pour-community.keendult.workers.dev/scale-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:('압력센서 '+$('model').value.trim()).trim(),name:(dev.P&&dev.P.name)||(dev.S&&dev.S.name)||'',ua:navigator.userAgent,text:report(60000)})}),j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){$('sendSt').textContent=`보냈어요 (번호 ${j.id||'–'}). 고마워요!`;toast('보냈어요');}else $('sendSt').textContent=`보내지 못했어요: ${j.message||'오류 '+r.status}. 결과 복사로 보내 주세요`;
+  }catch(_){$('sendSt').textContent='보내지 못했어요. 인터넷을 확인하거나 결과 복사로 보내 주세요';}
+  b.disabled=false;
+}
+$('cP').onclick=()=>connect('P');$('cS').onclick=()=>connect('S');$('cAll').onclick=()=>connect('P',true);
+$('bSend').onclick=send;$('bCopy').onclick=copy;
+$('bSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/plain'}));a.download='pressure-test.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+$('bClr').onclick=()=>{L=[];N={P:0,S:0};peak=0;t0=performance.now();render();toast('지웠어요');};
+let wl=null;const wake=async()=>{try{if(!document.hidden&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');}catch(_){}};addEventListener('click',wake,{once:true});document.addEventListener('visibilitychange',()=>{if(wl)wake();});
+window.__pt={report,L,get N(){return N}};
+</script>
+</body>
+</html>
