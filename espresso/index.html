@@ -15,15 +15,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Pretendar
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #1673d1;outline-offset:2px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100dvh;min-height:560px}
-#stage{position:relative;background:#15181b;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;background:#15181b;overflow:hidden}body[data-mode=fit] #stage,body[data-mode=edge] #stage{touch-action:none}body[data-mode=fit] #frame{cursor:crosshair}
+#zoomb{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(21,24,27,.88);color:#fff;font-weight:700;font-size:15px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 #stage.dz::after{content:"여기에 놓으세요";position:absolute;inset:14px;border:3px dashed var(--go);border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;background:rgba(21,24,27,.6)}
-#frame{position:relative;user-select:none;-webkit-user-select:none}#frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#frame{position:absolute;user-select:none;-webkit-user-select:none}#frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #over{pointer-events:none}#gl{touch-action:none}#gl.g{cursor:grabbing!important}body[data-mode=fit] #gl,body[data-mode=edge] #gl{pointer-events:none}
 .h{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;touch-action:none;cursor:move;border-radius:50%}
 .h::before{content:"";position:absolute;inset:13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #15181b,inset 0 0 0 1.5px #15181b}
 .h::after{content:"";position:absolute;left:22px;top:22px;width:4px;height:4px;border-radius:50%;background:var(--go)}
 .h.r::after{background:#fff}.h.k::after{background:#5cc8ff}
-#frame #loupe{inset:auto;top:10px;width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none}
+#loupe{position:absolute;top:10px;width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none}
 aside{overflow-y:auto;padding:26px 24px 32px;display:flex;flex-direction:column;gap:20px}
 h1{margin:0;font-size:27px;line-height:1.22;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h2{margin:0;font-size:16px;font-weight:750}
@@ -54,7 +55,7 @@ a{color:inherit;text-underline-offset:3px}
 </head>
 <body data-mode="load" data-sample="true">
 <div class="app">
-<main id="stage" aria-label="주방 사진"><div id="frame"><canvas id="photo"></canvas><canvas id="gl" tabindex="0" aria-label="머신을 끌어서 옮기세요. 화살표 키로 1cm씩 움직입니다"></canvas><canvas id="over"></canvas><canvas id="loupe" width="264" height="264" hidden></canvas></div></main>
+<main id="stage" aria-label="주방 사진"><div id="frame"><canvas id="photo"></canvas><canvas id="gl" tabindex="0" aria-label="머신을 끌어서 옮기세요. 화살표 키로 1cm씩 움직입니다"></canvas><canvas id="over"></canvas></div><canvas id="loupe" width="264" height="264" hidden></canvas><button id="zoomb" type="button" hidden>확대</button></main>
 <aside>
   <p id="msg" role="alert" hidden></p>
   <div class="intro">
@@ -65,18 +66,18 @@ a{color:inherit;text-underline-offset:3px}
   </div>
 
   <div class="fit">
-    <div class="box"><h1>종이 모서리에 점 맞추기</h1><p>점 네 개를 끌어서 종이의 네 모서리에 맞춰 주세요.</p></div>
+    <div class="box"><h1>종이 찾기</h1><p>사진 속 종이를 한 번 누르면 네 모서리를 자동으로 찾아 확대해요. 어긋난 점이 있으면 끌어서 맞춰 주세요.</p></div>
     <p id="fitmsg" class="note" role="status"></p>
+    <button class="b go" id="go" type="button" disabled>다음</button>
     <p id="lens" class="s" hidden></p>
     <div class="g"><h2>기준 물건</h2><div class="seg"><button type="button" data-ref="a4">A4 용지</button><button type="button" data-ref="own">직접 입력</button></div>
       <div id="turns" class="g"><p class="s">사진에 표시된 297mm가 종이의 긴 변인지 확인하세요. 반대라면 여기서 바꿔 주세요.</p><div class="seg"><button type="button" data-turn="auto">자동</button><button type="button" data-turn="wide">가로로 놓음</button><button type="button" data-turn="tall">세로로 놓음</button></div></div>
       <div id="own" class="g" hidden><p class="s">조리대에 평평하게 놓인 직사각형이면 돼요. 인덕션처럼 치수를 아는 물건의 크기를 넣어 주세요.</p><div class="two"><label class="s">가로 (mm)<input id="rw" type="number" inputmode="numeric" min="30" max="5000" value="590"></label><label class="s">앞뒤 (mm)<input id="rd" type="number" inputmode="numeric" min="30" max="5000" value="520"></label></div></div></div>
-    <button class="b go" id="go" type="button" disabled>다음</button>
     <label class="b lt">다른 사진 고르기<input class="file" type="file" accept="image/*"></label>
   </div>
 
   <div class="edge">
-    <div class="box"><h1>조리대 앞뒤 끝 맞추기</h1><p>노란 선은 조리대 앞선에, 파란 선은 벽과 만나는 뒤쪽 끝에 맞춰 주세요. 머신은 두 선 사이에서만 움직여요.</p></div>
+    <div class="box"><h1>조리대 앞뒤 끝 맞추기</h1><p>노란 선은 조리대 앞선에, 파란 선은 뒤쪽 끝에 맞춰 주세요. 벽 쪽에 턱이 있으면 턱 바로 아래가 끝이에요. 머신은 두 선 사이에서만 움직여요.</p></div>
     <p id="edgemsg" class="note" role="status"></p>
     <button class="b go" id="edgego" type="button" disabled>머신 놓기</button>
     <button class="b lt" id="edgeback" type="button">종이 다시 맞추기</button>
@@ -95,7 +96,7 @@ a{color:inherit;text-underline-offset:3px}
 
   <div>
     <details class="place-only"><summary>밝기 맞추기</summary><div><label>밝기<input id="light" type="range" min="-1.5" max="1.5" step=".05" value="0"></label><label>빛 방향<input id="sun" type="range" min="-90" max="90" value="-35"></label></div></details>
-    <details><summary>정확하게 찍는 방법</summary><div><ol><li>머신을 놓을 자리 가까이에 A4 용지를 평평하게 펴 주세요.</li><li>종이를 조리대 앞선과 나란히 놓으면 머신도 반듯하게 놓여요.</li><li>선 자세로 비스듬히 내려다보며, 종이의 네 모서리가 모두 보이게 찍어 주세요.</li><li>조리대 앞선부터 뒤쪽 벽까지 나오게 찍어 주세요.</li><li>자르거나 캡처한 사진 말고 원본을 올려 주세요. 0.5배 광각은 피하는 게 좋아요.</li></ol></div></details>
+    <details><summary>정확하게 찍는 방법</summary><div><ol><li>머신을 놓을 자리 가까이에 A4 용지를 평평하게 펴 주세요.</li><li>종이를 조리대 앞선과 나란히 놓으면 머신도 반듯하게 놓여요.</li><li>선 자세로 비스듬히 내려다보며, 종이의 네 모서리가 모두 보이게 찍어 주세요.</li><li>한두 걸음 물러나서 조리대 앞선과 뒤쪽 벽, 머신이 놓일 높이까지 나오게 찍어 주세요. 종이가 작게 나와도 괜찮아요.</li><li>자르거나 캡처한 사진 말고 원본을 올려 주세요. 0.5배 광각은 피하는 게 좋아요.</li></ol></div></details>
     <details><summary>크기 정보와 출처</summary><div>
       <table><thead><tr><th><span class="s">mm</span></th><th>가로</th><th>깊이</th><th>높이</th></tr></thead><tbody><tr><th>프리머스</th><td>235</td><td>490</td><td>400</td></tr><tr><th>제타</th><td>362</td><td>375</td><td>342</td></tr></tbody></table>
       <p>세 치수는 제조사가 공개한 값이에요. <a href="https://www.wpmcoffee.com/products/primus" target="_blank" rel="noopener">WPM</a>, <a href="https://elrocio.co.kr/index-2/elrocio-product/homecafe/zeta/" target="_blank" rel="noopener">엘로치오</a></p>
